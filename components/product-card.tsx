@@ -12,6 +12,7 @@ export function ProductCard({ product }: { product: Product }) {
   const { t, l, lang } = useT()
   const { reviews, categories } = useDB()
   const { avg, count } = getRating(reviews, product.id)
+  const displayedRating = count > 0 ? avg : (product.demoRating ?? 4.5)
   const category = categories.find((c) => c.id === product.categoryId)
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const soldOut = product.stock <= 0
@@ -56,9 +57,10 @@ export function ProductCard({ product }: { product: Product }) {
         <Link href={`/product/${product.id}`} className="font-medium leading-snug hover:underline underline-offset-4">
           {product.name}
         </Link>
+        <p className="mt-1 line-clamp-2 min-h-10 text-xs leading-relaxed text-muted-foreground">{l(product.description)}</p>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Stars value={avg} label={t('outOf5', { n: avg.toFixed(1) })} />
-          <span>({count})</span>
+          <Stars value={displayedRating} label={t('outOf5', { n: displayedRating.toFixed(1) })} />
+          {count > 0 ? <span>({count} avis)</span> : <span className="text-[10px] italic">{product.demoRating ? 'Note démo' : 'Pas encore noté'}</span>}
         </div>
         <div className="mt-1 flex items-baseline gap-2">
           <span className="font-semibold">{formatPrice(product.price, lang)}</span>
