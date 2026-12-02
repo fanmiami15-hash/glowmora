@@ -233,7 +233,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Baume relipidant pour les peaux très sèches à tendance atopique.",
       "en": "Relipidising balm for very dry, eczema-prone skin."
     },
-    "image": "/api/product-image?id=la-roche-posay-lipikar-baume-ap-m&brand=La%20Roche-Posay&name=Lipikar%20Baume%20AP%2BM",
+    "image": "https://harpersbazaar.com.ua/images/photos/43455/w2000/940047.webp",
     "stock": 33,
     "isNew": false,
     "isBestseller": true,
@@ -250,7 +250,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Gel moussant purifiant pour peaux grasses et sensibles.",
       "en": "Purifying foaming gel for oily and sensitive skin."
     },
-    "image": "/api/product-image?id=la-roche-posay-effaclar-purifying-foaming-gel&brand=La%20Roche-Posay&name=Effaclar%20Purifying%20Foaming%20Gel",
+    "image": "https://cgn-mig.farmaline.be/images/F00/000/809/F00000809-p1.jpg",
     "stock": 40,
     "isNew": false,
     "isBestseller": true,
@@ -267,7 +267,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Protection solaire SPF50+ avec fini matifiant pour peaux grasses.",
       "en": "SPF50+ sunscreen with a mattifying finish for oily skin."
     },
-    "image": "/api/product-image?id=la-roche-posay-anthelios-oil-control-spf50&brand=La%20Roche-Posay&name=Anthelios%20Oil%20Control%20SPF50%2B",
+    "image": "https://media.naheed.pk/catalog/product/cache/2f2d0cb0c5f92580479e8350be94f387/1/3/1300489-1.jpg",
     "stock": 14,
     "isNew": false,
     "isBestseller": false,
@@ -284,7 +284,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Sérum au rétinol et à la vitamine B3 pour lisser l’apparence des rides.",
       "en": "Retinol and vitamin B3 serum to smooth the look of wrinkles."
     },
-    "image": "/api/product-image?id=la-roche-posay-retinol-b3-serum&brand=La%20Roche-Posay&name=Retinol%20B3%20Serum",
+    "image": "https://wordpress-dermamedic.s3.us-east-1.amazonaws.com/2020/09/Retinolb3_1200x.webp",
     "stock": 21,
     "isNew": true,
     "isBestseller": true,
@@ -641,7 +641,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Lotion exfoliante à l’acide glycolique pour améliorer l’éclat.",
       "en": "Glycolic acid exfoliating toner to improve radiance."
     },
-    "image": "/api/product-image?id=the-ordinary-glycolic-acid-7-exfoliating-toner&brand=The%20Ordinary&name=Glycolic%20Acid%207%25%20Exfoliating%20Toner",
+    "image": "https://static.thcdn.com/productimg/960/960/14883606-9255232040298352.jpg",
     "stock": 36,
     "isNew": false,
     "isBestseller": true,
