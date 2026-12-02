@@ -10,7 +10,7 @@ import { ProductCard } from '@/components/product-card'
 import { Stars } from '@/components/stars'
 import { ReviewSection } from '@/components/product/review-section'
 import { formatPrice, useT } from '@/lib/i18n'
-import { addToCart, getRating, useDB, useHydrated } from '@/lib/store'
+import { addToCart, getDisplayRating, useDB, useHydrated } from '@/lib/store'
 
 export function ProductDetail({ id }: { id: string }) {
   const { t, l, lang } = useT()
@@ -26,7 +26,7 @@ export function ProductDetail({ id }: { id: string }) {
   }
 
   const category = categories.find((c) => c.id === product.categoryId)
-  const { avg, count } = getRating(reviews, product.id)
+  const { avg, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
   const related = products.filter((p) => p.categoryId === product.categoryId && p.id !== product.id).slice(0, 4)
   const soldOut = product.stock <= 0
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
@@ -67,7 +67,7 @@ export function ProductDetail({ id }: { id: string }) {
           <a href="#reviews" className="mt-4 flex w-fit items-center gap-2 text-sm hover:underline underline-offset-4">
             <Stars value={avg} label={t('outOf5', { n: avg.toFixed(1) })} />
             <span>{avg.toFixed(1)}</span>
-            <span className="text-muted-foreground">· {t('reviewsCount', { n: count })}</span>
+            <span className="text-muted-foreground">· {t('reviewsCount', { n: count })}{isSample ? ' · aperçu' : ''}</span>
           </a>
 
           <div className="mt-6 flex items-baseline gap-3">
