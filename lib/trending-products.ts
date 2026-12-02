@@ -13,7 +13,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Crème apaisante légère pensée pour les routines de soin quotidiennes.",
       "en": "Lightweight soothing cream designed for everyday skincare routines."
     },
-    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=dr-althea-345-relief-cream&brand=Dr.%20Althea&name=345%20Relief%20Cream%2050%20ml",
     "stock": 12,
     "isNew": true,
     "isBestseller": true,
@@ -30,7 +30,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Lotion exfoliante à l’acide glycolique pour une peau d’apparence plus lisse et lumineuse.",
       "en": "Glycolic acid exfoliating toner for smoother, brighter-looking skin."
     },
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=the-ordinary-glycolic-acid-7-toning-solution&brand=The%20Ordinary&name=Glycolic%20Acid%207%25%20Exfoliating%20Toner%20240%20ml",
     "stock": 19,
     "isNew": false,
     "isBestseller": true,
@@ -47,7 +47,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Essence hydratante à la mucine d’escargot pour une peau souple et confortable.",
       "en": "Hydrating snail mucin essence for soft, comfortable-looking skin."
     },
-    "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=cosrx-advanced-snail-96-mucin-essence&brand=COSRX&name=Advanced%20Snail%2096%20Mucin%20Power%20Essence%20100%20ml",
     "stock": 26,
     "isNew": false,
     "isBestseller": true,
@@ -64,7 +64,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Masques hydrogel au collagène pour un rituel soin nourrissant et repulpant.",
       "en": "Collagen hydrogel masks for a nourishing, plumping skincare ritual."
     },
-    "image": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=biodance-bio-collagen-real-deep-mask&brand=Biodance&name=Bio-Collagen%20Real%20Deep%20Mask%204-pack",
     "stock": 33,
     "isNew": false,
     "isBestseller": true,
@@ -81,7 +81,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Teinte liquide iconique pour les lèvres et les joues, au fini frais et naturel.",
       "en": "Iconic liquid lip and cheek tint with a fresh, natural-looking finish."
     },
-    "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=benefit-benetint&brand=Benefit&name=Benetint%20Rose-Tinted%20Lip%20%26%20Cheek%20Stain",
     "stock": 12,
     "isNew": false,
     "isBestseller": true,
@@ -98,7 +98,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Fond de teint fluide au fini lumineux et naturel, disponible en plusieurs teintes.",
       "en": "Fluid foundation with a radiant, natural-looking finish in multiple shades."
     },
-    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=armani-luminous-silk-foundation&brand=Giorgio%20Armani%20Beauty&name=Luminous%20Silk%20Foundation%2030%20ml",
     "stock": 19,
     "isNew": true,
     "isBestseller": true,
@@ -115,7 +115,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Fond de teint léger qui unifie le teint avec un fini lumineux.",
       "en": "Lightweight foundation that evens the complexion with a radiant finish."
     },
-    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=nars-light-reflecting-foundation&brand=NARS&name=Light%20Reflecting%20Foundation%2030%20ml",
     "stock": 26,
     "isNew": false,
     "isBestseller": true,
@@ -132,7 +132,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Baume lèvres nourrissant à la texture fondante et au fini brillant.",
       "en": "Nourishing lip balm with a buttery texture and glossy finish."
     },
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=summer-fridays-lip-butter-balm&brand=Summer%20Fridays&name=Lip%20Butter%20Balm",
     "stock": 33,
     "isNew": false,
     "isBestseller": true,
@@ -149,7 +149,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Gloss lèvres brillant pour un effet lissant et un confort quotidien.",
       "en": "Glossy lip finish with a smoothing look and everyday comfort."
     },
-    "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=maybelline-lifter-gloss&brand=Maybelline&name=Lifter%20Gloss",
     "stock": 12,
     "isNew": false,
     "isBestseller": true,
@@ -166,7 +166,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Pads exfoliants pour compléter une routine ciblant l’apparence des pores.",
       "en": "Exfoliating toner pads for routines targeting the look of pores."
     },
-    "image": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=medicube-zero-pore-pad-2&brand=Medicube&name=Zero%20Pore%20Pad%202.0%2070%20pads",
     "stock": 19,
     "isNew": false,
     "isBestseller": true,
@@ -183,7 +183,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Patch hydrocolloïde discret pour le soin localisé des imperfections.",
       "en": "Discreet hydrocolloid patches for targeted blemish care."
     },
-    "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=hero-mighty-patch-original&brand=Hero%20Cosmetics&name=Mighty%20Patch%20Original%2024%20patches",
     "stock": 26,
     "isNew": true,
     "isBestseller": true,
@@ -200,7 +200,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Mascara allongeant pour des cils définis et visiblement étirés.",
       "en": "Lengthening mascara for defined, visibly extended-looking lashes."
     },
-    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=maybelline-sky-high-mascara&brand=Maybelline&name=Lash%20Sensational%20Sky%20High%20Mascara",
     "stock": 33,
     "isNew": false,
     "isBestseller": true,
@@ -217,7 +217,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Eau de parfum ambrée et boisée au sillage distinctif.",
       "en": "Amber-woody Eau de Parfum with a distinctive trail."
     },
-    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=maison-francis-kurkdjian-baccarat-rouge-540&brand=Maison%20Francis%20Kurkdjian&name=Baccarat%20Rouge%20540%20Eau%20de%20Parfum",
     "stock": 12,
     "isNew": false,
     "isBestseller": true,
@@ -234,7 +234,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Parfum gourmand aux accents épicés, vanillés et chaleureux.",
       "en": "Gourmand fragrance with spicy, vanilla and warm accords."
     },
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=lattafa-khamrah&brand=Lattafa&name=Khamrah%20Eau%20de%20Parfum%20100%20ml",
     "stock": 19,
     "isNew": false,
     "isBestseller": true,
@@ -251,7 +251,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Parfum floral ambré qui associe fraîcheur et sensualité.",
       "en": "Amber floral fragrance balancing freshness and sensuality."
     },
-    "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=prada-paradoxe&brand=Prada&name=Paradoxe%20Eau%20de%20Parfum%2090%20ml",
     "stock": 26,
     "isNew": false,
     "isBestseller": true,
@@ -268,7 +268,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Parfum gourmand centré sur la vanille avec des facettes aromatiques.",
       "en": "Vanilla-led gourmand fragrance with aromatic facets."
     },
-    "image": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=burberry-goddess&brand=Burberry&name=Goddess%20Eau%20de%20Parfum%2050%20ml",
     "stock": 33,
     "isNew": true,
     "isBestseller": true,
@@ -285,7 +285,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Parfum floral audacieux mêlant lavande et fleur d’oranger.",
       "en": "Bold floral fragrance blending lavender and orange blossom."
     },
-    "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=ysl-libre-eau-de-parfum&brand=Yves%20Saint%20Laurent&name=Libre%20Eau%20de%20Parfum%2090%20ml",
     "stock": 12,
     "isNew": false,
     "isBestseller": true,
@@ -302,7 +302,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Crème solaire légère SPF50+ au fini confortable pour le quotidien.",
       "en": "Lightweight SPF50+ sunscreen with a comfortable everyday finish."
     },
-    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=beauty-of-joseon-relief-sun&brand=Beauty%20of%20Joseon&name=Relief%20Sun%20Rice%20%2B%20Probiotics%20SPF50%2B%2050%20ml",
     "stock": 19,
     "isNew": false,
     "isBestseller": true,
@@ -319,7 +319,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Crème corps nourrissante au parfum gourmand et chaleureux.",
       "en": "Nourishing body cream with a warm, gourmand scent."
     },
-    "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=sol-de-janeiro-brazilian-bum-bum-cream&brand=Sol%20de%20Janeiro&name=Brazilian%20Bum%20Bum%20Cream%20240%20ml",
     "stock": 26,
     "isNew": false,
     "isBestseller": true,
@@ -336,7 +336,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Soin lèvres nourrissant à la texture riche et brillante.",
       "en": "Nourishing lip treatment with a rich, glossy texture."
     },
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=rhode-peptide-lip-treatment&brand=rhode&name=Peptide%20Lip%20Treatment",
     "stock": 33,
     "isNew": false,
     "isBestseller": true,
@@ -353,7 +353,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Gloss iconique pour un éclat miroir et un fini confortable.",
       "en": "Iconic gloss for mirror-like shine and comfortable wear."
     },
-    "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=fenty-gloss-bomb-universal-lip-luminizer&brand=Fenty%20Beauty&name=Gloss%20Bomb%20Universal%20Lip%20Luminizer",
     "stock": 12,
     "isNew": true,
     "isBestseller": true,
@@ -370,7 +370,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Rouge à lèvres nude rosé au fini velouté.",
       "en": "Rosy nude lipstick with a velvety finish."
     },
-    "image": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=charlotte-tilbury-pillow-talk-lipstick&brand=Charlotte%20Tilbury&name=Matte%20Revolution%20Lipstick%20Pillow%20Talk",
     "stock": 19,
     "isNew": false,
     "isBestseller": true,
@@ -387,7 +387,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Huile capillaire multi-usage pour apporter douceur et brillance.",
       "en": "Multi-use hair oil designed to add softness and shine."
     },
-    "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=kerastase-elixir-ultime-oil&brand=K%C3%A9rastase&name=Elixir%20Ultime%20L%E2%80%99Huile%20Originale%2075%20ml",
     "stock": 26,
     "isNew": false,
     "isBestseller": true,
@@ -404,7 +404,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Soin pré-shampooing pour aider à renforcer l’apparence des cheveux abîmés.",
       "en": "Pre-shampoo treatment to help improve the look of damaged hair."
     },
-    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85",
+    "image": "/api/product-image?id=olaplex-no-3-hair-perfector&brand=Olaplex&name=No.3%20Hair%20Perfector%20100%20ml",
     "stock": 33,
     "isNew": false,
     "isBestseller": true,
