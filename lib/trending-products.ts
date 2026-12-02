@@ -183,7 +183,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Patch hydrocolloïde discret pour le soin localisé des imperfections.",
       "en": "Discreet hydrocolloid patches for targeted blemish care."
     },
-    "image": "/api/product-image?id=hero-mighty-patch-original&brand=Hero%20Cosmetics&name=Mighty%20Patch%20Original%2024%20patches",
+    "image": "https://magasiner.familiprix.com/medias/000000000000200059-754000000014100000000114436415-ml-ecomm-superZoom?context=bWFzdGVyfGltYWdlc3w5OTQ2NzB8aW1hZ2UvcG5nfGFEUTBMMmcxTVM4NU16a3dPREV6T1RNM05qazBMekF3TURBd01EQXdNREF3TURJd01EQTFPVjgzTlRRd01EQXdNREF3TVRReE1EQXdNREF3TURBeE1UUTBNelkwTVRWZmJXeGZaV052YlcxZmMzVndaWEphYjI5dHxlMDIyNjhjNjNmN2VlNjJkMjJjODc5ZmU5OGQ1MzI2NTQ0M2YyZDFjMDI3MTNlMWU2NmY5ODdjOTc4OTQ5ODAy",
     "stock": 26,
     "isNew": true,
     "isBestseller": true,
@@ -285,7 +285,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Parfum floral audacieux mêlant lavande et fleur d’oranger.",
       "en": "Bold floral fragrance blending lavender and orange blossom."
     },
-    "image": "/api/product-image?id=ysl-libre-eau-de-parfum&brand=Yves%20Saint%20Laurent&name=Libre%20Eau%20de%20Parfum%2090%20ml",
+    "image": "https://www.faces.ae/dw/image/v2/BJSM_PRD/on/demandware.static/-/Sites-faces-master-catalog/default/dwc4462a8a/product/3614272648418_main1/3614272648418_main1.jpg?sh=800&sw=800",
     "stock": 12,
     "isNew": false,
     "isBestseller": true,
