@@ -114,7 +114,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Soin contour des yeux hydratant pour aider à réduire l’apparence des poches et cernes.",
       "en": "Hydrating eye cream to help reduce the look of puffiness and dark circles."
     },
-    "image": "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=85",
+    "image": "https://allurify.pk/cdn/shop/files/CeraVe_Healing_Ointment56.webp?v=1758887488&width=3840",
     "stock": 17,
     "isNew": false,
     "isBestseller": false,
@@ -131,7 +131,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Baume protecteur multi-usage pour les zones très sèches et fragilisées.",
       "en": "Multi-purpose protective balm for very dry, compromised areas."
     },
-    "image": "/api/product-image?id=cerave-healing-ointment-50-g&brand=CeraVe&name=Healing%20Ointment%2050%20g",
+    "image": "https://allurify.pk/cdn/shop/files/CeraVe_Healing_Ointment56.webp?v=1758887488&width=3840",
     "stock": 24,
     "isNew": false,
     "isBestseller": true,
@@ -148,7 +148,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Sérum hydratant à l’acide hyaluronique et aux céramides.",
       "en": "Hydrating hyaluronic acid serum with ceramides."
     },
-    "image": "/api/product-image?id=cerave-hydrating-hyaluronic-acid-serum&brand=CeraVe&name=Hydrating%20Hyaluronic%20Acid%20Serum",
+    "image": "https://uk.lorealdermatologicalbeautypartnershop.com/on/demandware.static/-/Sites-master-ACD-GB/default/dw4bbcb22c/products/3606000560833_EN_1.jpg",
     "stock": 31,
     "isNew": true,
     "isBestseller": true,
@@ -301,7 +301,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Gel réparateur à la texture légère pour les marques superficielles.",
       "en": "Lightweight repairing gel for superficial skin marks."
     },
-    "image": "/api/product-image?id=la-roche-posay-cicaplast-gel-b5&brand=La%20Roche-Posay&name=Cicaplast%20Gel%20B5",
+    "image": "https://wells.pt/on/demandware.static/-/Sites-wells-master-catalog/default/dw2d15efbc/images/wells/669/6698395-TRATAMENTO-GEL-REPARADOR-CICAPLAST-LA-ROCHE-POSAY-P-01.jpg",
     "stock": 28,
     "isNew": false,
     "isBestseller": true,
@@ -386,7 +386,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Soin visage luxueux pour nourrir et améliorer l’éclat de la peau.",
       "en": "Luxury face cream to nourish and improve skin radiance."
     },
-    "image": "/api/product-image?id=chanel-sublimage-la-cr-me&brand=CHANEL&name=Sublimage%20La%20Cr%C3%A8me",
+    "image": "https://media.sephora.eu/content/dam/digital/pim/published/C/CHANEL/652392/307800-media_swatch.jpg?scaleHeight=750&scaleMode=fit&scaleWidth=750",
     "stock": 30,
     "isNew": false,
     "isBestseller": true,
@@ -454,7 +454,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Une composition fraîche et pétillante aux accents boisés.",
       "en": "A fresh, sparkling composition with woody accents."
     },
-    "image": "/api/product-image?id=chanel-chance-eau-fra-che-eau-de-parfum&brand=CHANEL&name=Chance%20Eau%20Fra%C3%AEche%20Eau%20de%20Parfum",
+    "image": "https://media.ulta.com/i/ulta/2613585?fmt=auto&h=800&w=800",
     "stock": 25,
     "isNew": false,
     "isBestseller": true,
@@ -709,7 +709,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Soin à l’acide azélaïque pour lisser et illuminer le teint.",
       "en": "Azelaic acid treatment to smooth and brighten the look of skin."
     },
-    "image": "/api/product-image?id=the-ordinary-azelaic-acid-suspension-10&brand=The%20Ordinary&name=Azelaic%20Acid%20Suspension%2010%25",
+    "image": "https://cosibella.cz/hpeciai/a1c7760f02c52f1379ddc0c9c709b48d/cze_pl_The-Ordinary-Azelaic-Acid-Suspension-10-Lehka-emulze-s-kyselinou-azelaovou-30-ml-766_6.webp",
     "stock": 31,
     "isNew": false,
     "isBestseller": true,
@@ -726,7 +726,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Nettoyant doux qui dissout le maquillage et les impuretés.",
       "en": "Gentle cleanser that dissolves makeup and impurities."
     },
-    "image": "/api/product-image?id=the-ordinary-squalane-cleanser&brand=The%20Ordinary&name=Squalane%20Cleanser",
+    "image": "https://media.douglas.de/medias/MdQkvc1221404-1-global.jpg?context=bWFzdGVyfGltYWdlc3w2MjUxM3xpbWFnZS9qcGVnfGFEWTNMMmc0TXk4Mk5ETXdOREF3TlRNME9UUXdOaTlOWkZGcmRtTXhNakl4TkRBMFh6RmZaMnh2WW1Gc0xtcHdad3wzMmYwZTkxZjFjNzk3YTZmZjhiODZhM2U4ODJhMDVjM2EwYTA4OGVlNTJmMDVhOThkYzdkODQ2NmQ5YzE3YmVm&grid=true",
     "stock": 38,
     "isNew": false,
     "isBestseller": false,
@@ -743,7 +743,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Sérum peptidique pour cibler plusieurs signes visibles du vieillissement.",
       "en": "Peptide serum targeting multiple visible signs of ageing."
     },
-    "image": "/api/product-image?id=the-ordinary-multi-peptide-ha-serum&brand=The%20Ordinary&name=Multi-Peptide%20%2B%20HA%20Serum",
+    "image": "https://www.sephora.com/productimages/sku/s2627198-main-zoom.jpg?imwidth=2000",
     "stock": 12,
     "isNew": false,
     "isBestseller": true,
@@ -760,7 +760,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Exfoliant puissant à utiliser avec précaution et selon les instructions.",
       "en": "Strong exfoliating solution to use carefully and as directed."
     },
-    "image": "/api/product-image?id=the-ordinary-aha-30-bha-2-peeling-solution&brand=The%20Ordinary&name=AHA%2030%25%20%2B%20BHA%202%25%20Peeling%20Solution",
+    "image": "https://media.sephora.eu/content/dam/digital/pim/published/T/THE_ORDINARY/P3921095/49606-media_principal.jpg",
     "stock": 19,
     "isNew": true,
     "isBestseller": true,
@@ -828,7 +828,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Mascara volumisant pour des cils définis et étoffés.",
       "en": "Volumising mascara for defined, fuller-looking lashes."
     },
-    "image": "/api/product-image?id=rare-beauty-perfect-strokes-universal-volumizing-mascara&brand=Rare%20Beauty&name=Perfect%20Strokes%20Universal%20Volumizing%20Mascara",
+    "image": "https://s2-marieclaire.glbimg.com/PbDFjML3yW8APVK5caWHN6tx2HA%3D/0x0%3A1200x1200/984x0/smart/filters%3Astrip_icc%28%29/i.s3.glbimg.com/v1/AUTH_51f0194726ca4cae994c33379977582d/internal_photos/bs/2024/8/l/zcbzhoRQWpyZXB8pXb9w/mascara-full-size-wand-2000x2000px-1000px.avif",
     "stock": 14,
     "isNew": true,
     "isBestseller": false,
@@ -862,7 +862,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Bronzer crème facile à estomper pour réchauffer le teint.",
       "en": "Blendable cream bronzer stick to warm up the complexion."
     },
-    "image": "/api/product-image?id=rare-beauty-warm-wishes-effortless-bronzer-stick&brand=Rare%20Beauty&name=Warm%20Wishes%20Effortless%20Bronzer%20Stick",
+    "image": "https://down-id.img.susercontent.com/file/id-11134207-7r98o-ln2usqg0cu7124",
     "stock": 28,
     "isNew": false,
     "isBestseller": true,
