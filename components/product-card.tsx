@@ -57,7 +57,7 @@ export function ProductCard({ product }: { product: Product }) {
         <Link href={`/product/${product.id}`} className="font-medium leading-snug hover:underline underline-offset-4">
           {product.name}
         </Link>
-        <p className="mt-1 line-clamp-2 min-h-10 text-xs leading-relaxed text-muted-foreground">{product.description.fr}</p>
+        <p className="mt-1 line-clamp-2 min-h-10 text-xs leading-relaxed text-muted-foreground">{l(product.description)}</p>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Stars value={displayedRating} label={t('outOf5', { n: displayedRating.toFixed(1) })} />
           {count > 0 ? <span>({count} avis)</span> : <span className="text-[10px] italic">{product.demoRating ? 'Note démo' : 'Pas encore noté'}</span>}
