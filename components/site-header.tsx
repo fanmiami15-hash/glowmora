@@ -63,8 +63,8 @@ export function SiteHeader() {
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
 
-        <Link href="/" className="font-serif text-2xl font-semibold tracking-[0.25em] md:text-3xl" aria-label="Sephora">
-          SEPHORA
+        <Link href="/" className="font-serif text-2xl font-semibold tracking-[0.25em] md:text-3xl" aria-label="Glowmora">
+          GLOWMORA
         </Link>
 
         <div className="mx-auto hidden w-full max-w-md md:block">{searchForm('search-desktop')}</div>
