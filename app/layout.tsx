@@ -10,9 +10,9 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' })
 
 export const metadata: Metadata = {
-  title: 'Sephora · Beauté, maquillage, soins et parfums',
+  title: 'Glowmora · Beauty, makeup, skincare & fragrance',
   description:
-    'Boutique en ligne de cosmétiques : maquillage, soins du visage, parfums, cheveux et corps. Livraison offerte dès 60 €.',
+    'Discover authentic beauty, skincare, makeup and fragrance at Glowmora. Free shipping on orders over $50.',
   generator: 'v0.app',
   icons: {
     icon: [
