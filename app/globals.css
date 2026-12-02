@@ -191,3 +191,38 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Glowmora polish: subtle depth, tactile product cards and accessible motion. */
+.glow-product-card {
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s ease;
+}
+.glow-product-card:hover {
+  transform: translateY(-5px);
+}
+.glow-product-image {
+  will-change: transform;
+}
+.glow-product-card button {
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.glow-product-card button:active {
+  transform: scale(.98);
+}
+.glow-hero-copy {
+  animation: glow-rise .9s cubic-bezier(.2,.7,.2,1) both;
+}
+.glow-soft-pulse {
+  animation: glow-soft-pulse 3.8s ease-in-out infinite;
+}
+@keyframes glow-soft-pulse {
+  0%, 100% { opacity: .72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.035); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow-product-card, .glow-product-image, .glow-hero-copy, .glow-soft-pulse {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
