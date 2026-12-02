@@ -30,7 +30,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Lotion exfoliante à l’acide glycolique pour une peau d’apparence plus lisse et lumineuse.",
       "en": "Glycolic acid exfoliating toner for smoother, brighter-looking skin."
     },
-    "image": "/api/product-image?id=the-ordinary-glycolic-acid-7-toning-solution&brand=The%20Ordinary&name=Glycolic%20Acid%207%25%20Exfoliating%20Toner%20240%20ml",
+    "image": "https://www.blankbeautybh.com/cdn/shop/files/e4Ufcdg37Mp3d6LJn5wgPYPZko9KQh2MxJubldKy.webp?v=1726599193&width=1946",
     "stock": 19,
     "isNew": false,
     "isBestseller": true,
@@ -64,7 +64,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Masques hydrogel au collagène pour un rituel soin nourrissant et repulpant.",
       "en": "Collagen hydrogel masks for a nourishing, plumping skincare ritual."
     },
-    "image": "/api/product-image?id=biodance-bio-collagen-real-deep-mask&brand=Biodance&name=Bio-Collagen%20Real%20Deep%20Mask%204-pack",
+    "image": "https://static.sweetcare.com/img/prd/488/v-638895007200707716/biodance-025638e5_02.jpg",
     "stock": 33,
     "isNew": false,
     "isBestseller": true,
@@ -132,7 +132,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Baume lèvres nourrissant à la texture fondante et au fini brillant.",
       "en": "Nourishing lip balm with a buttery texture and glossy finish."
     },
-    "image": "/api/product-image?id=summer-fridays-lip-butter-balm&brand=Summer%20Fridays&name=Lip%20Butter%20Balm",
+    "image": "https://www.makeupsens.com/50875-thickbox_default/summer-fridays-lip-butter-balm.jpg",
     "stock": 33,
     "isNew": false,
     "isBestseller": true,
@@ -200,7 +200,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Mascara allongeant pour des cils définis et visiblement étirés.",
       "en": "Lengthening mascara for defined, visibly extended-looking lashes."
     },
-    "image": "/api/product-image?id=maybelline-sky-high-mascara&brand=Maybelline&name=Lash%20Sensational%20Sky%20High%20Mascara",
+    "image": "https://licilasicdn.s3.amazonaws.com/public/product_images/43863/gallery/original/932618297.jpg",
     "stock": 33,
     "isNew": false,
     "isBestseller": true,
@@ -234,7 +234,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Parfum gourmand aux accents épicés, vanillés et chaleureux.",
       "en": "Gourmand fragrance with spicy, vanilla and warm accords."
     },
-    "image": "/api/product-image?id=lattafa-khamrah&brand=Lattafa&name=Khamrah%20Eau%20de%20Parfum%20100%20ml",
+    "image": "https://sekretpiekna.pl/hpeciai/be70c2b690712da86ae4c2e733fb5add/pol_pl_Lattafa-Khamrah-100-ml-EDP-184755_4.webp",
     "stock": 19,
     "isNew": false,
     "isBestseller": true,
@@ -302,7 +302,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Crème solaire légère SPF50+ au fini confortable pour le quotidien.",
       "en": "Lightweight SPF50+ sunscreen with a comfortable everyday finish."
     },
-    "image": "/api/product-image?id=beauty-of-joseon-relief-sun&brand=Beauty%20of%20Joseon&name=Relief%20Sun%20Rice%20%2B%20Probiotics%20SPF50%2B%2050%20ml",
+    "image": "https://statics.docmorris.de/static/produkte/507XTZ1M/docmorris/ps300r/beauty-of-joseon-relief-sun-rice-probiotics-spf50--507XTZ1M-default-1783667956341313.jpeg",
     "stock": 19,
     "isNew": false,
     "isBestseller": true,
@@ -319,7 +319,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Crème corps nourrissante au parfum gourmand et chaleureux.",
       "en": "Nourishing body cream with a warm, gourmand scent."
     },
-    "image": "/api/product-image?id=sol-de-janeiro-brazilian-bum-bum-cream&brand=Sol%20de%20Janeiro&name=Brazilian%20Bum%20Bum%20Cream%20240%20ml",
+    "image": "https://kvepalusala.lt/images/products/PCkCmHl2a31qRVrsaC20260213034042.jpg",
     "stock": 26,
     "isNew": false,
     "isBestseller": true,
@@ -336,7 +336,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Soin lèvres nourrissant à la texture riche et brillante.",
       "en": "Nourishing lip treatment with a rich, glossy texture."
     },
-    "image": "/api/product-image?id=rhode-peptide-lip-treatment&brand=rhode&name=Peptide%20Lip%20Treatment",
+    "image": "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/R/RHODE/821670/409212-media_swatch-0.jpg?scaleHeight=750&scaleMode=fit&scaleWidth=750",
     "stock": 33,
     "isNew": false,
     "isBestseller": true,
@@ -404,7 +404,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Soin pré-shampooing pour aider à renforcer l’apparence des cheveux abîmés.",
       "en": "Pre-shampoo treatment to help improve the look of damaged hair."
     },
-    "image": "/api/product-image?id=olaplex-no-3-hair-perfector&brand=Olaplex&name=No.3%20Hair%20Perfector%20100%20ml",
+    "image": "https://powderbeauty.com/cdn/shop/files/olaplex-no-3-hair-perfector-hair-care-211559.jpg?v=1734101777",
     "stock": 33,
     "isNew": false,
     "isBestseller": true,
