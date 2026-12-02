@@ -154,7 +154,7 @@ export function useCurrentUser() {
 }
 
 export function getRating(reviews: Review[], productId: string) {
-  const list = reviews.filter((r) => r.productId === productId)
+  const list = reviews.filter((r) => r.productId === productId && !r.isDemo)
   const avg = list.length ? list.reduce((s, r) => s + r.rating, 0) / list.length : 0
   return { avg, count: list.length }
 }
