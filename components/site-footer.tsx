@@ -12,7 +12,7 @@ export function SiteFooter() {
     <footer className="mt-24 bg-foreground text-background">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:grid-cols-4 md:px-6">
         <div>
-          <p className="font-serif text-2xl tracking-[0.25em]">SEPHORA</p>
+          <p className="font-serif text-2xl tracking-[0.25em]">GLOWMORA</p>
           <p className="mt-4 text-sm leading-relaxed text-background/70">{t('footerTagline')}</p>
         </div>
         <div>
@@ -46,7 +46,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-background/15">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-background/60 md:flex-row md:px-6">
-          <p>© 2026 Sephora. {t('rights')}</p>
+          <p>© 2026 Glowmora. {t('rights')}</p>
           <p>{t('paymentsSecure')}</p>
         </div>
       </div>
