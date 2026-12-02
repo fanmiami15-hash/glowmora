@@ -80,8 +80,17 @@ function loadDB(): DB {
   for (const key of Object.keys(KEYS) as (keyof DB)[]) {
     ;(next as Record<keyof DB, unknown>)[key] = read(KEYS[key], DEFAULTS[key])
   }
+  const seedProductsById = new Map(SEED_PRODUCTS.map((product) => [product.id, product]))
+  next.products = next.products.map((product) => {
+    const seedProduct = seedProductsById.get(product.id)
+    return product.demoRating == null && seedProduct?.demoRating != null
+      ? { ...product, demoRating: seedProduct.demoRating }
+      : product
+  })
   const savedProductIds = new Set(next.products.map((product) => product.id))
   next.products = [...next.products, ...SEED_PRODUCTS.filter((product) => !savedProductIds.has(product.id))]
+  const demoReviewIds = new Set(SEED_REVIEWS.map((review) => review.id))
+  next.reviews = next.reviews.map((review) => demoReviewIds.has(review.id) ? { ...review, isDemo: true } : review)
   if (!next.users.some((u) => u.role === 'admin')) {
     next.users = [...SEED_USERS, ...next.users]
   }
