@@ -47,13 +47,6 @@ const DEFAULTS: DB = {
   lang: 'fr',
 }
 
-const LEGACY_DEMO_PRODUCT_IDS = new Set([
-  'rouge-velours-mat', 'teint-parfait', 'mascara-regard-infini',
-  'palette-nude-essentielle', 'serum-eclat-vitamine-c', 'creme-hydra-supreme',
-  'huile-precieuse-visage', 'nuit-noire-edp', 'rose-poudree-edp',
-  'masque-reparateur-soie', 'huile-capillaire-lumiere', 'gommage-sucre-vanille',
-])
-
 let db: DB | null = null
 const listeners = new Set<() => void>()
 
