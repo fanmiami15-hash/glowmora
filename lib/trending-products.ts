@@ -47,7 +47,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Essence hydratante à la mucine d’escargot pour une peau souple et confortable.",
       "en": "Hydrating snail mucin essence for soft, comfortable-looking skin."
     },
-    "image": "/api/product-image?id=cosrx-advanced-snail-96-mucin-essence&brand=COSRX&name=Advanced%20Snail%2096%20Mucin%20Power%20Essence%20100%20ml",
+    "image": "https://nectarbeautyhub.com/cdn/shop/files/cosrx-advanced-snail-96-mucin-power-essence-100ml-8126257_1024x1024.png?v=1774023847",
     "stock": 26,
     "isNew": false,
     "isBestseller": true,
@@ -81,7 +81,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Teinte liquide iconique pour les lèvres et les joues, au fini frais et naturel.",
       "en": "Iconic liquid lip and cheek tint with a fresh, natural-looking finish."
     },
-    "image": "/api/product-image?id=benefit-benetint&brand=Benefit&name=Benetint%20Rose-Tinted%20Lip%20%26%20Cheek%20Stain",
+    "image": "https://freshbeautyco.com.au/cdn/shop/files/FBC-253606_1400x.png?v=1698110033",
     "stock": 12,
     "isNew": false,
     "isBestseller": true,
@@ -98,7 +98,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Fond de teint fluide au fini lumineux et naturel, disponible en plusieurs teintes.",
       "en": "Fluid foundation with a radiant, natural-looking finish in multiple shades."
     },
-    "image": "/api/product-image?id=armani-luminous-silk-foundation&brand=Giorgio%20Armani%20Beauty&name=Luminous%20Silk%20Foundation%2030%20ml",
+    "image": "https://kainos-img.dgn.lt/photos2_25_159163891/giorgio-armani-luminous-silk-foundation-30ml.jpg",
     "stock": 19,
     "isNew": true,
     "isBestseller": true,
@@ -115,7 +115,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Fond de teint léger qui unifie le teint avec un fini lumineux.",
       "en": "Lightweight foundation that evens the complexion with a radiant finish."
     },
-    "image": "/api/product-image?id=nars-light-reflecting-foundation&brand=NARS&name=Light%20Reflecting%20Foundation%2030%20ml",
+    "image": "https://i5.walmartimages.com/asr/c1d7baa0-60f3-4260-bca7-40f4699acb3e.0a6e99d52c126f41f065df4e0f633b61.jpeg",
     "stock": 26,
     "isNew": false,
     "isBestseller": true,
@@ -166,7 +166,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Pads exfoliants pour compléter une routine ciblant l’apparence des pores.",
       "en": "Exfoliating toner pads for routines targeting the look of pores."
     },
-    "image": "/api/product-image?id=medicube-zero-pore-pad-2&brand=Medicube&name=Zero%20Pore%20Pad%202.0%2070%20pads",
+    "image": "https://www.beautybase.com/cdn/shop/files/1739877243-07867900.jpg?v=1763397326&width=1024",
     "stock": 19,
     "isNew": false,
     "isBestseller": true,
@@ -217,7 +217,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Eau de parfum ambrée et boisée au sillage distinctif.",
       "en": "Amber-woody Eau de Parfum with a distinctive trail."
     },
-    "image": "/api/product-image?id=maison-francis-kurkdjian-baccarat-rouge-540&brand=Maison%20Francis%20Kurkdjian&name=Baccarat%20Rouge%20540%20Eau%20de%20Parfum",
+    "image": "https://scentira.in/cdn/shop/files/3_1218ca38-85d2-401a-9f87-5f4eb8dbf04b.png?v=1763119326&width=1470",
     "stock": 12,
     "isNew": false,
     "isBestseller": true,
@@ -251,7 +251,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Parfum floral ambré qui associe fraîcheur et sensualité.",
       "en": "Amber floral fragrance balancing freshness and sensuality."
     },
-    "image": "/api/product-image?id=prada-paradoxe&brand=Prada&name=Paradoxe%20Eau%20de%20Parfum%2090%20ml",
+    "image": "https://media.marionnaud.ch/medias/sys_master/prd-images/ha5/h89/12433181081630/prd-front-1321091_2000x2000/prd-front-1321091-2000x2000.jpg",
     "stock": 26,
     "isNew": false,
     "isBestseller": true,
@@ -268,7 +268,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Parfum gourmand centré sur la vanille avec des facettes aromatiques.",
       "en": "Vanilla-led gourmand fragrance with aromatic facets."
     },
-    "image": "/api/product-image?id=burberry-goddess&brand=Burberry&name=Goddess%20Eau%20de%20Parfum%2050%20ml",
+    "image": "https://escentual.com/cdn/shop/files/burberry_goddess_parfum_spray_50ml_with_box_1.png?v=1729189923",
     "stock": 33,
     "isNew": true,
     "isBestseller": true,
