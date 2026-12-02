@@ -66,6 +66,7 @@ export const SEED_PRODUCTS: Product[] = [
     isNew: true,
     isBestseller: true,
     createdAt: '2026-12-01T10:00:00.000Z',
+    demoRating: 4.7,
   },
   {
     id: 'la-roche-posay-anthelios-uvmune',
@@ -82,6 +83,7 @@ export const SEED_PRODUCTS: Product[] = [
     isNew: true,
     isBestseller: true,
     createdAt: '2026-12-01T10:00:00.000Z',
+    demoRating: 4.8,
   },
   {
     id: 'chanel-coco-mademoiselle-edp',
@@ -98,6 +100,7 @@ export const SEED_PRODUCTS: Product[] = [
     isNew: false,
     isBestseller: true,
     createdAt: '2026-12-01T10:00:00.000Z',
+    demoRating: 4.6,
   },
   {
     id: 'dior-addict-lip-glow-001',
@@ -114,6 +117,7 @@ export const SEED_PRODUCTS: Product[] = [
     isNew: true,
     isBestseller: true,
     createdAt: '2026-12-01T10:00:00.000Z',
+    demoRating: 4.5,
   },
   {
     id: 'the-ordinary-niacinamide-zinc',
@@ -130,6 +134,7 @@ export const SEED_PRODUCTS: Product[] = [
     isNew: false,
     isBestseller: true,
     createdAt: '2026-12-01T10:00:00.000Z',
+    demoRating: 4.7,
   },
   {
     id: 'rare-beauty-soft-pinch-blush',
@@ -146,6 +151,7 @@ export const SEED_PRODUCTS: Product[] = [
     isNew: true,
     isBestseller: false,
     createdAt: '2026-12-01T10:00:00.000Z',
+    demoRating: 4.8,
   },
   ...BRAND_CATALOG_PRODUCTS,
   ...LEGACY_PRODUCTS,
@@ -158,7 +164,7 @@ const r = (
   rating: number,
   comment: string,
   createdAt: string,
-): Review => ({ id, productId, userId: `seed-${userName}`, userName, rating, comment, createdAt })
+): Review => ({ id, productId, userId: `seed-${userName}`, userName, rating, comment, createdAt, isDemo: true })
 
 export const SEED_REVIEWS: Review[] = [
   r('r1', 'cerave-hydrating-cleanser', 'Camille', 5, 'Nettoie en douceur sans laisser la peau sèche.', '2026-09-02T10:00:00.000Z'),
