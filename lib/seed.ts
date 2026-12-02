@@ -1,4 +1,6 @@
 import type { Category, Product, Review, User } from './types'
+import { LEGACY_PRODUCTS } from './legacy-products'
+import { BRAND_CATALOG_PRODUCTS } from './brand-catalog'
 
 export const ADMIN_EMAIL = 'admin@gmail.com'
 // SHA-256 of the demo admin password
@@ -145,6 +147,8 @@ export const SEED_PRODUCTS: Product[] = [
     isBestseller: false,
     createdAt: '2026-12-01T10:00:00.000Z',
   },
+  ...BRAND_CATALOG_PRODUCTS,
+  ...LEGACY_PRODUCTS,
 ]
 
 const r = (
