@@ -89,7 +89,7 @@ export function ShopView({
     newest: t('sortNewest'),
   }
 
-  const checkbox = 'size-4 accent-foreground cursor-pointer'
+  const checkbox = 'size-4 cursor-pointer accent-[#b59b7b] focus:ring-2 focus:ring-[#cdb99d]'
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-14">
@@ -102,11 +102,11 @@ export function ShopView({
 
       <div className="flex flex-col gap-8 lg:flex-row">
         <aside
-          className={cn('w-full shrink-0 flex-col gap-8 lg:sticky lg:top-44 lg:flex lg:w-64 lg:self-start', showFilters ? 'flex' : 'hidden')}
+          className={cn('w-full shrink-0 flex-col gap-7 rounded-sm border border-[#e9dfd2] bg-[#fbf8f3] p-5 shadow-[0_8px_30px_rgba(65,48,30,0.04)] lg:sticky lg:top-36 lg:flex lg:w-64 lg:self-start', showFilters ? 'flex' : 'hidden')}
           aria-label={t('filters')}
         >
           <div className="flex flex-col gap-2">
-            <label htmlFor="shop-search" className="text-xs font-semibold uppercase tracking-[0.2em]">
+            <label htmlFor="shop-search" className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6c5944]">
               {t('search')}
             </label>
             <div className="relative">
@@ -116,7 +116,7 @@ export function ShopView({
           </div>
 
           <fieldset className="flex flex-col gap-2.5">
-            <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em]">{t('category')}</legend>
+            <legend className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6c5944]">{t('category')}</legend>
             {categories.map((c) => (
               <label key={c.id} className="flex cursor-pointer items-center gap-3 text-sm">
                 <input type="checkbox" className={checkbox} checked={cats.includes(c.id)} onChange={() => toggle(cats, c.id, setCats)} />
@@ -166,19 +166,19 @@ export function ShopView({
             {t('onSaleOnly')}
           </label>
 
-          <button type="button" onClick={reset} className="h-10 border text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:bg-muted">
+          <button type="button" onClick={reset} className="h-10 border border-[#d9cbb9] bg-white text-xs font-semibold uppercase tracking-[0.2em] text-[#705c44] transition-colors hover:bg-[#eee5d8]">
             {t('resetFilters')}
           </button>
         </aside>
 
         <section className="min-w-0 flex-1" aria-live="polite">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b pb-4">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#e9dfd2] pb-4">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setShowFilters((s) => !s)}
                 aria-expanded={showFilters}
-                className="inline-flex h-10 items-center gap-2 border px-4 text-xs font-semibold uppercase tracking-widest lg:hidden"
+                className="inline-flex h-10 items-center gap-2 border border-[#d9cbb9] bg-[#f5efe6] px-4 text-xs font-semibold uppercase tracking-widest text-[#6f5c45] transition hover:bg-[#ebe0d1] lg:hidden"
               >
                 {showFilters ? <X className="size-4" /> : <SlidersHorizontal className="size-4" />}
                 {showFilters ? t('hideFilters') : t('showFilters')}
@@ -199,14 +199,14 @@ export function ShopView({
             <div className="flex flex-col items-center gap-3 py-24 text-center">
               <p className="font-serif text-2xl">{t('noResults')}</p>
               <p className="text-muted-foreground">{t('noResultsHint')}</p>
-              <button type="button" onClick={reset} className="mt-3 h-11 bg-foreground px-6 text-xs font-semibold uppercase tracking-[0.2em] text-background">
+              <button type="button" onClick={reset} className="mt-3 h-11 bg-[#b59b7b] px-6 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-[#967c5e]">
                 {t('resetFilters')}
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6">
               {results.map((p) => (
-                <div key={p.id} className="animate-in fade-in duration-500">
+                <div key={p.id} className="glow-rise">
                   <ProductCard product={p} />
                 </div>
               ))}
