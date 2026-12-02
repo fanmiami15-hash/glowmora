@@ -114,8 +114,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Soin contour des yeux hydratant pour aider à réduire l’apparence des poches et cernes.",
       "en": "Hydrating eye cream to help reduce the look of puffiness and dark circles."
     },
-    "image": "https://allurify.pk/cdn/shop/files/CeraVe_Healing_Ointment56.webp?v=1758887488&width=3840",
-    "stock": 17,
+    "image": "https://asset.sephora.co.uk/img/prod/sku/623519/284691_media_swatch_0_03-03-26-08-45-03.jpg",    "stock": 17,
     "isNew": false,
     "isBestseller": false,
     "createdAt": "2026-12-02T10:00:00.000Z",
@@ -131,8 +130,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Baume protecteur multi-usage pour les zones très sèches et fragilisées.",
       "en": "Multi-purpose protective balm for very dry, compromised areas."
     },
-    "image": "https://asset.sephora.co.uk/img/prod/sku/623519/284691_media_swatch_0_03-03-26-08-45-03.jpg",
-    "stock": 24,
+    "image": "https://allurify.pk/cdn/shop/files/CeraVe_Healing_Ointment56.webp?v=1758887488&width=3840",    "stock": 24,
     "isNew": false,
     "isBestseller": true,
     "createdAt": "2026-12-02T10:00:00.000Z",
