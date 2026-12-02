@@ -46,7 +46,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Crème hydratante riche aux trois céramides et à l’acide hyaluronique.",
       "en": "Rich moisturising cream with three ceramides and hyaluronic acid."
     },
-    "image": "/api/product-image?id=cerave-moisturising-cream-454-g&brand=CeraVe&name=Moisturising%20Cream%20454%20g",
+    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85",
     "stock": 22,
     "isNew": false,
     "isBestseller": true,
@@ -63,7 +63,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Lotion visage légère pour hydrater et soutenir la barrière cutanée pendant la nuit.",
       "en": "Lightweight night facial lotion to hydrate and support the skin barrier."
     },
-    "image": "/api/product-image?id=cerave-facial-moisturising-lotion-pm&brand=CeraVe&name=Facial%20Moisturising%20Lotion%20PM",
+    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=85",
     "stock": 29,
     "isNew": false,
     "isBestseller": false,
@@ -80,7 +80,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Hydratant de jour avec protection solaire SPF 30.",
       "en": "Daily moisturiser with SPF 30 sun protection."
     },
-    "image": "/api/product-image?id=cerave-am-facial-moisturising-lotion-spf-30&brand=CeraVe&name=AM%20Facial%20Moisturising%20Lotion%20SPF%2030",
+    "image": "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=900&q=85",
     "stock": 36,
     "isNew": true,
     "isBestseller": true,
@@ -97,7 +97,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Sérum au rétinol pour améliorer l’apparence des marques post-imperfections.",
       "en": "Retinol serum to improve the look of post-blemish marks."
     },
-    "image": "/api/product-image?id=cerave-resurfacing-retinol-serum&brand=CeraVe&name=Resurfacing%20Retinol%20Serum",
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85",
     "stock": 10,
     "isNew": false,
     "isBestseller": true,
@@ -114,7 +114,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Soin contour des yeux hydratant pour aider à réduire l’apparence des poches et cernes.",
       "en": "Hydrating eye cream to help reduce the look of puffiness and dark circles."
     },
-    "image": "/api/product-image?id=cerave-eye-repair-cream&brand=CeraVe&name=Eye%20Repair%20Cream",
+    "image": "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=85",
     "stock": 17,
     "isNew": false,
     "isBestseller": false,
@@ -335,7 +335,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Une fragrance fruitée-florale douce et lumineuse.",
       "en": "A soft, luminous fruity-floral fragrance."
     },
-    "image": "/api/product-image?id=chanel-chance-eau-tendre-eau-de-toilette&brand=CHANEL&name=Chance%20Eau%20Tendre%20Eau%20de%20Toilette",
+    "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85",
     "stock": 9,
     "isNew": false,
     "isBestseller": true,
@@ -352,7 +352,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Un parfum aromatique boisé aux notes fraîches et profondes.",
       "en": "A woody aromatic fragrance with fresh, deep notes."
     },
-    "image": "/api/product-image?id=chanel-bleu-de-chanel-eau-de-parfum&brand=CHANEL&name=Bleu%20de%20Chanel%20Eau%20de%20Parfum",
+    "image": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=85",
     "stock": 16,
     "isNew": true,
     "isBestseller": true,
@@ -403,7 +403,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Fond de teint au fini naturel et lumineux.",
       "en": "Foundation with a natural, healthy-looking glow finish."
     },
-    "image": "/api/product-image?id=chanel-les-beiges-healthy-glow-foundation&brand=CHANEL&name=Les%20Beiges%20Healthy%20Glow%20Foundation",
+    "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85",
     "stock": 37,
     "isNew": false,
     "isBestseller": true,
@@ -420,7 +420,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Rouge à lèvres mat lumineux au confort longue durée.",
       "en": "Luminous matte lipstick with long-lasting comfort."
     },
-    "image": "/api/product-image?id=chanel-rouge-allure-velvet&brand=CHANEL&name=Rouge%20Allure%20Velvet",
+    "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85",
     "stock": 11,
     "isNew": true,
     "isBestseller": false,
@@ -437,7 +437,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Mascara volume intense pour des cils définis et étoffés.",
       "en": "Volumising mascara for defined, fuller-looking lashes."
     },
-    "image": "/api/product-image?id=chanel-le-volume-de-chanel-mascara&brand=CHANEL&name=Le%20Volume%20de%20Chanel%20Mascara",
+    "image": "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=900&q=85",
     "stock": 18,
     "isNew": false,
     "isBestseller": true,
