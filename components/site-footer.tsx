@@ -12,7 +12,7 @@ export function SiteFooter() {
     <footer className="mt-24 bg-foreground text-background">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:grid-cols-4 md:px-6">
         <div>
-          <p className="font-serif text-2xl tracking-[0.25em]">GLOWMORA</p>
+          <p className="font-serif text-2xl tracking-[0.25em]">GL<span className="relative inline-block">O<span aria-hidden="true" className="absolute -top-[0.48em] left-1/2 -translate-x-1/2 text-[0.48em] leading-none text-[#b59b7b]">✦</span></span>WMORA</p>
           <p className="mt-4 text-sm leading-relaxed text-background/70">{t('footerTagline')}</p>
         </div>
         <div>
