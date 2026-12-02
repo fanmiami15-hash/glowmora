@@ -21,6 +21,7 @@ export interface Product {
   isNew: boolean
   isBestseller: boolean
   createdAt: string
+  demoRating?: number
 }
 
 export interface Review {
