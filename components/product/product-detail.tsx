@@ -66,7 +66,8 @@ export function ProductDetail({ id }: { id: string }) {
           <h1 className="mt-3 font-serif text-4xl leading-tight text-balance md:text-5xl">{product.name}</h1>
           <a href="#reviews" className="mt-4 flex w-fit items-center gap-2 text-sm hover:underline underline-offset-4">
             <Stars value={avg} label={t('outOf5', { n: avg.toFixed(1) })} />
-            <span>{avg.toFixed(1)}</span>
+            <span className="font-medium tabular-nums">{avg.toFixed(1)}</span>
+            <span className="text-[10px] uppercase tracking-wider">Rating</span>
             <span className="text-muted-foreground">· {t('reviewsCount', { n: count })}{isSample ? ' · aperçu' : ''}</span>
           </a>
 
