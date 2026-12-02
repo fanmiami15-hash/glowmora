@@ -1,3 +1,5 @@
+'use client'
+
 const brands = [
   { name: 'Dior', slug: 'dior', style: 'font-serif tracking-[0.24em]' },
   { name: 'CHANEL', slug: 'chanel', style: 'font-sans tracking-[0.28em]' },
