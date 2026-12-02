@@ -353,7 +353,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Gloss iconique pour un éclat miroir et un fini confortable.",
       "en": "Iconic gloss for mirror-like shine and comfortable wear."
     },
-    "image": "/api/product-image?id=fenty-gloss-bomb-universal-lip-luminizer&brand=Fenty%20Beauty&name=Gloss%20Bomb%20Universal%20Lip%20Luminizer",
+    "image": "https://fentybeauty.com/cdn/shop/files/FB_SPR26_T2PRODUCT_ECOMM_LE-WATTAMOMENT_GB-OG_WATTABITCH_1200x1500_72DPI.jpg?format=webp&v=1769721467&width=800",
     "stock": 12,
     "isNew": true,
     "isBestseller": true,
@@ -370,7 +370,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Rouge à lèvres nude rosé au fini velouté.",
       "en": "Rosy nude lipstick with a velvety finish."
     },
-    "image": "/api/product-image?id=charlotte-tilbury-pillow-talk-lipstick&brand=Charlotte%20Tilbury&name=Matte%20Revolution%20Lipstick%20Pillow%20Talk",
+    "image": "https://images.ctfassets.net/wlke2cbybljx/6QLItVWaR3INrE5B8MMObK/26b202e539ef21b432b9336e6300c986/039_220108_PILLOW_TALK_PLUMP_P_MATTE_REV_ORIGINAL_OPEN_RJ_2402.png?fit=pad&fm=png&h=512&q=80&w=512",
     "stock": 19,
     "isNew": false,
     "isBestseller": true,
@@ -387,7 +387,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Huile capillaire multi-usage pour apporter douceur et brillance.",
       "en": "Multi-use hair oil designed to add softness and shine."
     },
-    "image": "/api/product-image?id=kerastase-elixir-ultime-oil&brand=K%C3%A9rastase&name=Elixir%20Ultime%20L%E2%80%99Huile%20Originale%2075%20ml",
+    "image": "https://www.kerastase.co.uk/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-ker-master-catalog/en_GB/dwcc558ac0/2024/KER_00303/ELIXIR_75ml_1.webp?q=80&sfrm=jpg&sh=320&sm=cut&sw=320",
     "stock": 26,
     "isNew": false,
     "isBestseller": true,
