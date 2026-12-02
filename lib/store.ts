@@ -74,11 +74,30 @@ function loadDB(): DB {
     ;(next as Record<keyof DB, unknown>)[key] = read(KEYS[key], DEFAULTS[key])
   }
   const seedProductsById = new Map(SEED_PRODUCTS.map((product) => [product.id, product]))
+  const outdatedCatalogueImages = new Set([
+  "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85",
+  "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=900&q=85",
+  "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products/cleansers/foaming-facial-cleanser/cerave-foaming-facial-cleanser-12oz-front.jpg"
+])
   next.products = next.products.map((product) => {
     const seedProduct = seedProductsById.get(product.id)
-    return product.demoRating == null && seedProduct?.demoRating != null
-      ? { ...product, demoRating: seedProduct.demoRating }
-      : product
+    if (!seedProduct) return product
+    const refreshImage = outdatedCatalogueImages.has(product.image)
+    return {
+      ...product,
+      ...(refreshImage ? { image: seedProduct.image } : {}),
+      ...(product.demoRating == null && seedProduct.demoRating != null ? { demoRating: seedProduct.demoRating } : {}),
+    }
   })
   const savedProductIds = new Set(next.products.map((product) => product.id))
   next.products = [...next.products, ...SEED_PRODUCTS.filter((product) => !savedProductIds.has(product.id))]
