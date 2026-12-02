@@ -32,6 +32,7 @@ export interface Review {
   rating: number
   comment: string
   createdAt: string
+  isDemo?: boolean
 }
 
 export type Role = 'admin' | 'customer'
