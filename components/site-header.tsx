@@ -63,8 +63,8 @@ export function SiteHeader() {
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
 
-        <Link href="/" className="font-serif text-2xl font-semibold tracking-[0.25em] md:text-3xl" aria-label="Glowmora">
-          GLOWMORA
+        <Link href="/" className="font-serif text-2xl font-semibold tracking-[0.2em] md:text-3xl" aria-label="Glowmora">
+          GL<span className="relative inline-block">O<span aria-hidden="true" className="absolute -top-[0.48em] left-1/2 -translate-x-1/2 text-[0.48em] leading-none text-[#b59b7b]">✦</span></span>WMORA
         </Link>
 
         <div className="mx-auto hidden w-full max-w-md md:block">{searchForm('search-desktop')}</div>
