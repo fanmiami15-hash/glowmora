@@ -46,7 +46,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Crème hydratante riche aux trois céramides et à l’acide hyaluronique.",
       "en": "Rich moisturising cream with three ceramides and hyaluronic acid."
     },
-    "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85",
+    "image": "https://images-its.chemistdirect.co.uk/CeraVe-Moisturising-Cream.jpg?V=8Tf%40&h=800&o=cby5IRwkJhLAr0%40r0kl1hq%24JJl8j&w=800",
     "stock": 22,
     "isNew": false,
     "isBestseller": true,
@@ -63,7 +63,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Lotion visage légère pour hydrater et soutenir la barrière cutanée pendant la nuit.",
       "en": "Lightweight night facial lotion to hydrate and support the skin barrier."
     },
-    "image": "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=85",
+    "image": "https://www.cerave.co.uk/skincare/moisturisers/%27/-/media/project/loreal/brand-sites/cerave/emea/uk/products/pm-facial-moisturising-lotion-52ml/pm-moisturising-lotion-52ml-1-lg.jpg?hash=1E362F5C45661ADDE91C5655C32FD7E6%27&rev=-1%3Fw%3D800",
     "stock": 29,
     "isNew": false,
     "isBestseller": false,
@@ -80,7 +80,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Hydratant de jour avec protection solaire SPF 30.",
       "en": "Daily moisturiser with SPF 30 sun protection."
     },
-    "image": "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=900&q=85",
+    "image": "https://www.cerave.co.uk/skincare/moisturisers/%27/-/media/project/loreal/brand-sites/cerave/emea/uk/products/spf30/spf-30--08-05/spf-30-1-lg.jpg?hash=26C04E6637B774AE8BD5D991F2DFF51D%27&rev=9d3c1145d1484bb78c15ebe504b8a229%3Fw%3D800",
     "stock": 36,
     "isNew": true,
     "isBestseller": true,
@@ -97,7 +97,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Sérum au rétinol pour améliorer l’apparence des marques post-imperfections.",
       "en": "Retinol serum to improve the look of post-blemish marks."
     },
-    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85",
+    "image": "https://www.cerave.com/skincare/facial-serums/%27/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/serums/resurfacing-retinol-serum/cerave_resurfacing_retinol-serum-pump-700x875-v1.jpg?hash=C244719962BAA5AC013200D8D6CBC9AA%27&rev=5aac395445f048e487237a2fc997f882&w=800",
     "stock": 10,
     "isNew": false,
     "isBestseller": true,
@@ -216,7 +216,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Sérum repulpant à l’acide hyaluronique et à la vitamine B5.",
       "en": "Plumping serum with hyaluronic acid and vitamin B5."
     },
-    "image": "/api/product-image?id=la-roche-posay-hyalu-b5-serum&brand=La%20Roche-Posay&name=Hyalu%20B5%20Serum",
+    "image": "https://www.anikashop.com.ar/product_images/l/094/3337875583626__68176_zoom.jpg",
     "stock": 26,
     "isNew": true,
     "isBestseller": false,
@@ -352,7 +352,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Un parfum aromatique boisé aux notes fraîches et profondes.",
       "en": "A woody aromatic fragrance with fresh, deep notes."
     },
-    "image": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=900&q=85",
+    "image": "https://www.chanel.com/images/w_0.51%2Ch_0.51%2Cc_crop/f_auto%2Cw_512%2Ch_512/bleu-de-chanel-eau-de-parfum-spray-1-7fl-oz--packshot-default-107350-9564891086878.jpg",
     "stock": 16,
     "isNew": true,
     "isBestseller": true,
