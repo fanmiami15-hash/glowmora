@@ -166,3 +166,28 @@
     scroll-behavior: smooth;
   }
 }
+
+
+/* Glowmora motion and warm beige details */
+@keyframes glow-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.glow-rise { animation: glow-rise .65s cubic-bezier(.2,.7,.2,1) both; }
+.brands-marquee { overflow: hidden; width: 100%; }
+.brands-track { animation: brands-scroll 38s linear infinite; }
+.brands-marquee:hover .brands-track,
+.brands-marquee:focus-within .brands-track { animation-play-state: paused; }
+@keyframes brands-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+:focus-visible { outline: 2px solid #b59b7b; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
