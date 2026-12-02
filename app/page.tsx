@@ -1,4 +1,6 @@
 import { Hero } from '@/components/home/hero'
+import { Benefits } from '@/components/home/benefits'
+import { Brands } from '@/components/home/brands'
 import { CategoriesGrid } from '@/components/home/categories-grid'
 import { ProductRail } from '@/components/home/product-rail'
 import { PromoBanner } from '@/components/home/promo-banner'
@@ -9,6 +11,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Benefits />
+      <Brands />
       <CategoriesGrid />
       <ProductRail kind="bestsellers" title="bestsellersTitle" subtitle="bestsellersSubtitle" href="/shop?sort=rating" />
       <PromoBanner />
