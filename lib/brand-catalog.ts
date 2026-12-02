@@ -12,7 +12,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Nettoyant moussant pour peaux normales à grasses, avec céramides essentiels et niacinamide.",
       "en": "Foaming cleanser for normal to oily skin with essential ceramides and niacinamide."
     },
-    "image": "https://product-images.metro.ca/images/hb6/h3f/15096243650590.jpg",
+    "image": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products/cleansers/foaming-facial-cleanser/cerave-foaming-facial-cleanser-12oz-front.jpg",
     "stock": 8,
     "isNew": true,
     "isBestseller": false,
@@ -29,7 +29,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Nettoyant lissant à l’acide salicylique pour les peaux rugueuses et irrégulières.",
       "en": "Salicylic acid smoothing cleanser for rough and bumpy skin."
     },
-    "image": "/api/product-image?id=cerave-sa-smoothing-cleanser-236-ml&brand=CeraVe&name=SA%20Smoothing%20Cleanser%20236%20ml",
+    "image": "https://www.ceravearabia.com/-/media/project/loreal/brand-sites/cerave/americas/gcc/products-v3/packshot-images-new/sa-smoothing-cleanser-lg.jpg?hash=D042B1612C1933F93D349544755C3960&rev=fd741674ff2043baa65ef987fb75017e%3Fw%3D250",
     "stock": 15,
     "isNew": false,
     "isBestseller": true,
@@ -165,7 +165,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Baume réparateur apaisant pour les peaux fragilisées et irritées.",
       "en": "Soothing repairing balm for irritated and fragile skin."
     },
-    "image": "/api/product-image?id=la-roche-posay-cicaplast-baume-b5-40-ml&brand=La%20Roche-Posay&name=Cicaplast%20Baume%20B5%2B%2040%20ml",
+    "image": "https://wifna.com/cdn/shop/files/rn-image_picker_lib_temp_fef0c91b-7bdf-4307-a8eb-2e10b7c2414c.png?v=1768161302&width=1080",
     "stock": 38,
     "isNew": false,
     "isBestseller": false,
@@ -318,7 +318,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Un parfum floral aldéhydé iconique aux notes élégantes et intemporelles.",
       "en": "An iconic floral aldehyde fragrance with timeless, elegant notes."
     },
-    "image": "/api/product-image?id=chanel-n-5-eau-de-parfum&brand=CHANEL&name=N%C2%B05%20Eau%20de%20Parfum",
+    "image": "https://www.chanel.com/images/t_one/w_0.51%2Ch_0.51%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1240/n-5-eau-de-parfum-spray-6-8fl-oz--packshot-default-125560-8840082063390.jpg",
     "stock": 35,
     "isNew": false,
     "isBestseller": false,
@@ -488,7 +488,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Une fragrance masculine épicée et ambrée.",
       "en": "A spicy, ambery masculine fragrance."
     },
-    "image": "/api/product-image?id=dior-sauvage-eau-de-parfum&brand=Dior&name=Sauvage%20Eau%20de%20Parfum",
+    "image": "https://media.marionnaud.fr/medias/sys_master/prd-images/hb9/hec/12395911544862/prd-front-101371249_2000x2000/prd-front-101371249-2000x2000.png",
     "stock": 39,
     "isNew": true,
     "isBestseller": true,
@@ -624,7 +624,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Sérum hydratant multi-poids moléculaires à l’acide hyaluronique.",
       "en": "Multi-molecular hyaluronic acid hydrating serum."
     },
-    "image": "/api/product-image?id=the-ordinary-hyaluronic-acid-2-b5&brand=The%20Ordinary&name=Hyaluronic%20Acid%202%25%20%2B%20B5",
+    "image": "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/T/THE_ORDINARY/P10056750/98564-media_principal.jpg",
     "stock": 29,
     "isNew": true,
     "isBestseller": false,
@@ -913,7 +913,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Blush poudre lumineux pour une touche de couleur diffuse.",
       "en": "Luminous powder blush for a soft wash of colour."
     },
-    "image": "/api/product-image?id=rare-beauty-soft-pinch-luminous-powder-blush&brand=Rare%20Beauty&name=Soft%20Pinch%20Luminous%20Powder%20Blush",
+    "image": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494284950/qg5mv7xl81-000000000494284950_1.jpg",
     "stock": 16,
     "isNew": false,
     "isBestseller": true,
