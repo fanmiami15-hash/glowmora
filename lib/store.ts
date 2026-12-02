@@ -47,6 +47,13 @@ const DEFAULTS: DB = {
   lang: 'fr',
 }
 
+const LEGACY_DEMO_PRODUCT_IDS = new Set([
+  'rouge-velours-mat', 'teint-parfait', 'mascara-regard-infini',
+  'palette-nude-essentielle', 'serum-eclat-vitamine-c', 'creme-hydra-supreme',
+  'huile-precieuse-visage', 'nuit-noire-edp', 'rose-poudree-edp',
+  'masque-reparateur-soie', 'huile-capillaire-lumiere', 'gommage-sucre-vanille',
+])
+
 let db: DB | null = null
 const listeners = new Set<() => void>()
 
@@ -73,6 +80,12 @@ function loadDB(): DB {
   for (const key of Object.keys(KEYS) as (keyof DB)[]) {
     ;(next as Record<keyof DB, unknown>)[key] = read(KEYS[key], DEFAULTS[key])
   }
+  // Replace the old fictional demo catalogue while keeping any products added by the store owner.
+  const savedProducts = next.products.filter((product) => !LEGACY_DEMO_PRODUCT_IDS.has(product.id))
+  const savedIds = new Set(savedProducts.map((product) => product.id))
+  next.products = [...SEED_PRODUCTS.filter((product) => !savedIds.has(product.id)), ...savedProducts]
+  const validProductIds = new Set(next.products.map((product) => product.id))
+  next.reviews = next.reviews.filter((review) => validProductIds.has(review.productId))
   if (!next.users.some((u) => u.role === 'admin')) {
     next.users = [...SEED_USERS, ...next.users]
   }
@@ -85,6 +98,9 @@ function getSnapshot(): DB {
     for (const key of Object.keys(KEYS) as (keyof DB)[]) {
       if (localStorage.getItem(KEYS[key]) === null) write(key, db[key])
     }
+    // Persist the migrated demo products/reviews for returning visitors.
+    write('products', db.products)
+    write('reviews', db.reviews)
   }
   return db
 }
