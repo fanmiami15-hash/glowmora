@@ -13,7 +13,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Crème apaisante légère pensée pour les routines de soin quotidiennes.",
       "en": "Lightweight soothing cream designed for everyday skincare routines."
     },
-    "image": "/api/product-image?id=dr-althea-345-relief-cream&brand=Dr.%20Althea&name=345%20Relief%20Cream%2050%20ml",
+    "image": "https://www.bigw.com.au/medias/sys_master/images/images/h27/h32/149788311552030.jpg",
     "stock": 12,
     "isNew": true,
     "isBestseller": true,
@@ -149,7 +149,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Gloss lèvres brillant pour un effet lissant et un confort quotidien.",
       "en": "Glossy lip finish with a smoothing look and everyday comfort."
     },
-    "image": "/api/product-image?id=maybelline-lifter-gloss&brand=Maybelline&name=Lifter%20Gloss",
+    "image": "https://www.watsons.com.tr/medias/sys_master/prd-images/h15/hac/11344078503966/prd-front-1255933_1200x1200/prd-front-1255933-1200x1200.jpg",
     "stock": 12,
     "isNew": false,
     "isBestseller": true,
