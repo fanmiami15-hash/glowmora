@@ -80,12 +80,8 @@ function loadDB(): DB {
   for (const key of Object.keys(KEYS) as (keyof DB)[]) {
     ;(next as Record<keyof DB, unknown>)[key] = read(KEYS[key], DEFAULTS[key])
   }
-  // Replace the old fictional demo catalogue while keeping any products added by the store owner.
-  const savedProducts = next.products.filter((product) => !LEGACY_DEMO_PRODUCT_IDS.has(product.id))
-  const savedIds = new Set(savedProducts.map((product) => product.id))
-  next.products = [...SEED_PRODUCTS.filter((product) => !savedIds.has(product.id)), ...savedProducts]
-  const validProductIds = new Set(next.products.map((product) => product.id))
-  next.reviews = next.reviews.filter((review) => validProductIds.has(review.productId))
+  const savedProductIds = new Set(next.products.map((product) => product.id))
+  next.products = [...next.products, ...SEED_PRODUCTS.filter((product) => !savedProductIds.has(product.id))]
   if (!next.users.some((u) => u.role === 'admin')) {
     next.users = [...SEED_USERS, ...next.users]
   }
@@ -98,9 +94,8 @@ function getSnapshot(): DB {
     for (const key of Object.keys(KEYS) as (keyof DB)[]) {
       if (localStorage.getItem(KEYS[key]) === null) write(key, db[key])
     }
-    // Persist the migrated demo products/reviews for returning visitors.
+    // Add new demo catalogue items without deleting any products already saved by the shop owner.
     write('products', db.products)
-    write('reviews', db.reviews)
   }
   return db
 }
