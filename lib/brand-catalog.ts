@@ -131,7 +131,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Baume protecteur multi-usage pour les zones très sèches et fragilisées.",
       "en": "Multi-purpose protective balm for very dry, compromised areas."
     },
-    "image": "https://allurify.pk/cdn/shop/files/CeraVe_Healing_Ointment56.webp?v=1758887488&width=3840",
+    "image": "https://asset.sephora.co.uk/img/prod/sku/623519/284691_media_swatch_0_03-03-26-08-45-03.jpg",
     "stock": 24,
     "isNew": false,
     "isBestseller": true,
