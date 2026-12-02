@@ -182,7 +182,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Soin ciblé anti-imperfections pour les peaux à tendance acnéique.",
       "en": "Targeted anti-blemish care for acne-prone skin."
     },
-    "image": "/api/product-image?id=la-roche-posay-effaclar-duo-m&brand=La%20Roche-Posay&name=Effaclar%20Duo%2BM",
+    "image": "https://cdn11.bigcommerce.com/s-zbz0dr3ysm/images/stencil/1280x1280/products/1295/7629/1_PDP_DUO_M__33563.1730905978.png?c=1",
     "stock": 12,
     "isNew": false,
     "isBestseller": true,
@@ -199,7 +199,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Lait nettoyant doux pour les peaux sensibles.",
       "en": "Gentle cleansing milk for sensitive skin."
     },
-    "image": "/api/product-image?id=la-roche-posay-toleriane-dermo-cleanser&brand=La%20Roche-Posay&name=Toleriane%20Dermo-Cleanser",
+    "image": "https://www.thompsonalchemists.com/cdn/shop/files/La_Roche_Posay_Toleriane_Dermo_Milky_Cleanser_930x.webp?v=1750285234",
     "stock": 19,
     "isNew": false,
     "isBestseller": true,
@@ -335,7 +335,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Une fragrance fruitée-florale douce et lumineuse.",
       "en": "A soft, luminous fruity-floral fragrance."
     },
-    "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85",
+    "image": "https://www.chanel.com/images/t_one/w_0.51%2Ch_0.51%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1240/chance-eau-tendre-eau-de-toilette-spray-3-4fl-oz--packshot-default-126260-8827626952734.jpg",
     "stock": 9,
     "isNew": false,
     "isBestseller": true,
@@ -403,7 +403,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Fond de teint au fini naturel et lumineux.",
       "en": "Foundation with a natural, healthy-looking glow finish."
     },
-    "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85",
+    "image": "https://static.dolce.pl/hires/36/95484.jpg",
     "stock": 37,
     "isNew": false,
     "isBestseller": true,
@@ -420,7 +420,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Rouge à lèvres mat lumineux au confort longue durée.",
       "en": "Luminous matte lipstick with long-lasting comfort."
     },
-    "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85",
+    "image": "https://www.chanel.com/images/t_one/w_0.51%2Ch_0.51%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1240/rouge-allure-velvet-luminous-matte-lip-colour-3-5g-58-rouge-vie-174058-8827623568302.jpg",
     "stock": 11,
     "isNew": true,
     "isBestseller": false,
@@ -437,7 +437,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Mascara volume intense pour des cils définis et étoffés.",
       "en": "Volumising mascara for defined, fuller-looking lashes."
     },
-    "image": "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=900&q=85",
+    "image": "https://www.yohohongkong.com/_next/image?q=100&url=https%3A%2F%2Fstore.yohohongkong.com%2Fmkp%2Fgallery%2Fgoods%2Fimages%2F445f3923-4a87-4847-a282-43c124be248f_mkp_image.webp&w=960",
     "stock": 18,
     "isNew": false,
     "isBestseller": true,
@@ -471,7 +471,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Fond de teint lumineux longue tenue pour un teint uniforme.",
       "en": "Long-wear radiant foundation for an even complexion."
     },
-    "image": "/api/product-image?id=dior-forever-skin-glow-foundation&brand=Dior&name=Forever%20Skin%20Glow%20Foundation",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/61oYEIVM64L.jpg",
     "stock": 32,
     "isNew": false,
     "isBestseller": false,
@@ -505,7 +505,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Un bouquet floral élégant autour de notes de rose.",
       "en": "An elegant floral bouquet built around rose notes."
     },
-    "image": "/api/product-image?id=dior-miss-dior-eau-de-parfum&brand=Dior&name=Miss%20Dior%20Eau%20de%20Parfum",
+    "image": "https://escentual.com/cdn/shop/files/dior_miss_dior_eau_de_parfum_spray_150ml_-_with_box_2022.png?v=1729190064&width=1946",
     "stock": 13,
     "isNew": false,
     "isBestseller": true,
@@ -573,7 +573,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Mascara recourbant pour un regard intensifié.",
       "en": "Curling mascara for an intensified eye look."
     },
-    "image": "/api/product-image?id=dior-diorshow-iconic-overcurl-mascara&brand=Dior&name=Diorshow%20Iconic%20Overcurl%20Mascara",
+    "image": "https://d3pllp7nz3wmw5.cloudfront.net/product_images/32905080102-1_XL.jpg",
     "stock": 8,
     "isNew": false,
     "isBestseller": false,
@@ -590,7 +590,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Un bouquet floral solaire et féminin.",
       "en": "A sunny, feminine floral bouquet."
     },
-    "image": "/api/product-image?id=dior-j-adore-eau-de-parfum&brand=Dior&name=J'adore%20Eau%20de%20Parfum",
+    "image": "https://media.ulta.com/i/ulta/2636407_alt01?fmt=auto&h=600&w=600",
     "stock": 15,
     "isNew": false,
     "isBestseller": true,
