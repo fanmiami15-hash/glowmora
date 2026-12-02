@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useMemo } from 'react'
-import { useDB, slugify } from '@/lib/store'
+import { useDB } from '@/lib/store'
 
 export function Brands() {
   const { products } = useDB()
