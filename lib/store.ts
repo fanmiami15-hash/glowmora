@@ -161,6 +161,16 @@ export function getRating(reviews: Review[], productId: string) {
   return { avg, count: list.length }
 }
 
+export function getDisplayRating(reviews: Review[], productId: string, fallback = 0) {
+  const verified = getRating(reviews, productId)
+  if (verified.count > 0) return { ...verified, isSample: false }
+  const samples = reviews.filter((r) => r.productId === productId && r.isDemo)
+  const avg = samples.length
+    ? samples.reduce((sum, review) => sum + review.rating, 0) / samples.length
+    : fallback
+  return { avg, count: samples.length, isSample: samples.length > 0 || fallback > 0 }
+}
+
 export const FREE_SHIPPING_THRESHOLD = 60
 export const SHIPPING_FEE = 5.9
 
