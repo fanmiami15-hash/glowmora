@@ -92,7 +92,7 @@ function loadDB(): DB {
   next.products = next.products.map((product) => {
     const seedProduct = seedProductsById.get(product.id)
     if (!seedProduct) return product
-    const refreshImage = outdatedCatalogueImages.has(product.image)
+    const refreshImage = outdatedCatalogueImages.has(product.image) || (product.image.startsWith('/api/product-image') && seedProduct.image !== product.image)
     return {
       ...product,
       ...(refreshImage ? { image: seedProduct.image } : {}),
