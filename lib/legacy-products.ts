@@ -1,7 +1,7 @@
 import type { Product } from './types'
 
 // Preserve the original Glowmora demo catalogue so no products disappear.
-export const LEGACY_PRODUCTS: Product[] = [
+const ORIGINAL_LEGACY_PRODUCTS: Product[] = [
   {
     id: 'rouge-velours-mat',
     name: 'Rouge Velours Mat',
@@ -199,3 +199,9 @@ export const LEGACY_PRODUCTS: Product[] = [
     createdAt: '2026-11-12T10:00:00.000Z',
   },
 ]
+
+
+export const LEGACY_PRODUCTS: Product[] = ORIGINAL_LEGACY_PRODUCTS.map((product, index) => ({
+  ...product,
+  demoRating: Number((4.2 + ((index * 3) % 7) / 10).toFixed(1)),
+}))
