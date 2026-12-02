@@ -12,7 +12,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Nettoyant moussant pour peaux normales à grasses, avec céramides essentiels et niacinamide.",
       "en": "Foaming cleanser for normal to oily skin with essential ceramides and niacinamide."
     },
-    "image": "https://product-images.metro.ca/images/hb6/h3f/15096243650590.jpg",
+    "image": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products/cleansers/foaming-facial-cleanser/cerave-foaming-facial-cleanser-12oz-front.jpg",
     "stock": 8,
     "isNew": true,
     "isBestseller": false,
@@ -29,7 +29,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Nettoyant lissant à l’acide salicylique pour les peaux rugueuses et irrégulières.",
       "en": "Salicylic acid smoothing cleanser for rough and bumpy skin."
     },
-    "image": "/api/product-image?id=cerave-sa-smoothing-cleanser-236-ml&brand=CeraVe&name=SA%20Smoothing%20Cleanser%20236%20ml",
+    "image": "https://www.ceravearabia.com/-/media/project/loreal/brand-sites/cerave/americas/gcc/products-v3/packshot-images-new/sa-smoothing-cleanser-lg.jpg?hash=D042B1612C1933F93D349544755C3960&rev=fd741674ff2043baa65ef987fb75017e%3Fw%3D250",
     "stock": 15,
     "isNew": false,
     "isBestseller": true,
@@ -46,7 +46,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Crème hydratante riche aux trois céramides et à l’acide hyaluronique.",
       "en": "Rich moisturising cream with three ceramides and hyaluronic acid."
     },
-    "image": "/api/product-image?id=cerave-moisturising-cream-454-g&brand=CeraVe&name=Moisturising%20Cream%20454%20g",
+    "image": "https://images-its.chemistdirect.co.uk/CeraVe-Moisturising-Cream.jpg?V=8Tf%40&h=800&o=cby5IRwkJhLAr0%40r0kl1hq%24JJl8j&w=800",
     "stock": 22,
     "isNew": false,
     "isBestseller": true,
@@ -63,7 +63,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Lotion visage légère pour hydrater et soutenir la barrière cutanée pendant la nuit.",
       "en": "Lightweight night facial lotion to hydrate and support the skin barrier."
     },
-    "image": "/api/product-image?id=cerave-facial-moisturising-lotion-pm&brand=CeraVe&name=Facial%20Moisturising%20Lotion%20PM",
+    "image": "https://www.cerave.co.uk/skincare/moisturisers/%27/-/media/project/loreal/brand-sites/cerave/emea/uk/products/pm-facial-moisturising-lotion-52ml/pm-moisturising-lotion-52ml-1-lg.jpg?hash=1E362F5C45661ADDE91C5655C32FD7E6%27&rev=-1%3Fw%3D800",
     "stock": 29,
     "isNew": false,
     "isBestseller": false,
@@ -80,7 +80,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Hydratant de jour avec protection solaire SPF 30.",
       "en": "Daily moisturiser with SPF 30 sun protection."
     },
-    "image": "/api/product-image?id=cerave-am-facial-moisturising-lotion-spf-30&brand=CeraVe&name=AM%20Facial%20Moisturising%20Lotion%20SPF%2030",
+    "image": "https://www.cerave.co.uk/skincare/moisturisers/%27/-/media/project/loreal/brand-sites/cerave/emea/uk/products/spf30/spf-30--08-05/spf-30-1-lg.jpg?hash=26C04E6637B774AE8BD5D991F2DFF51D%27&rev=9d3c1145d1484bb78c15ebe504b8a229%3Fw%3D800",
     "stock": 36,
     "isNew": true,
     "isBestseller": true,
@@ -97,7 +97,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Sérum au rétinol pour améliorer l’apparence des marques post-imperfections.",
       "en": "Retinol serum to improve the look of post-blemish marks."
     },
-    "image": "/api/product-image?id=cerave-resurfacing-retinol-serum&brand=CeraVe&name=Resurfacing%20Retinol%20Serum",
+    "image": "https://www.cerave.com/skincare/facial-serums/%27/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/serums/resurfacing-retinol-serum/cerave_resurfacing_retinol-serum-pump-700x875-v1.jpg?hash=C244719962BAA5AC013200D8D6CBC9AA%27&rev=5aac395445f048e487237a2fc997f882&w=800",
     "stock": 10,
     "isNew": false,
     "isBestseller": true,
@@ -114,7 +114,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Soin contour des yeux hydratant pour aider à réduire l’apparence des poches et cernes.",
       "en": "Hydrating eye cream to help reduce the look of puffiness and dark circles."
     },
-    "image": "/api/product-image?id=cerave-eye-repair-cream&brand=CeraVe&name=Eye%20Repair%20Cream",
+    "image": "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=85",
     "stock": 17,
     "isNew": false,
     "isBestseller": false,
@@ -165,7 +165,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Baume réparateur apaisant pour les peaux fragilisées et irritées.",
       "en": "Soothing repairing balm for irritated and fragile skin."
     },
-    "image": "/api/product-image?id=la-roche-posay-cicaplast-baume-b5-40-ml&brand=La%20Roche-Posay&name=Cicaplast%20Baume%20B5%2B%2040%20ml",
+    "image": "https://wifna.com/cdn/shop/files/rn-image_picker_lib_temp_fef0c91b-7bdf-4307-a8eb-2e10b7c2414c.png?v=1768161302&width=1080",
     "stock": 38,
     "isNew": false,
     "isBestseller": false,
@@ -216,7 +216,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Sérum repulpant à l’acide hyaluronique et à la vitamine B5.",
       "en": "Plumping serum with hyaluronic acid and vitamin B5."
     },
-    "image": "/api/product-image?id=la-roche-posay-hyalu-b5-serum&brand=La%20Roche-Posay&name=Hyalu%20B5%20Serum",
+    "image": "https://www.anikashop.com.ar/product_images/l/094/3337875583626__68176_zoom.jpg",
     "stock": 26,
     "isNew": true,
     "isBestseller": false,
@@ -318,7 +318,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Un parfum floral aldéhydé iconique aux notes élégantes et intemporelles.",
       "en": "An iconic floral aldehyde fragrance with timeless, elegant notes."
     },
-    "image": "/api/product-image?id=chanel-n-5-eau-de-parfum&brand=CHANEL&name=N%C2%B05%20Eau%20de%20Parfum",
+    "image": "https://www.chanel.com/images/t_one/w_0.51%2Ch_0.51%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1240/n-5-eau-de-parfum-spray-6-8fl-oz--packshot-default-125560-8840082063390.jpg",
     "stock": 35,
     "isNew": false,
     "isBestseller": false,
@@ -335,7 +335,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Une fragrance fruitée-florale douce et lumineuse.",
       "en": "A soft, luminous fruity-floral fragrance."
     },
-    "image": "/api/product-image?id=chanel-chance-eau-tendre-eau-de-toilette&brand=CHANEL&name=Chance%20Eau%20Tendre%20Eau%20de%20Toilette",
+    "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85",
     "stock": 9,
     "isNew": false,
     "isBestseller": true,
@@ -352,7 +352,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Un parfum aromatique boisé aux notes fraîches et profondes.",
       "en": "A woody aromatic fragrance with fresh, deep notes."
     },
-    "image": "/api/product-image?id=chanel-bleu-de-chanel-eau-de-parfum&brand=CHANEL&name=Bleu%20de%20Chanel%20Eau%20de%20Parfum",
+    "image": "https://www.chanel.com/images/w_0.51%2Ch_0.51%2Cc_crop/f_auto%2Cw_512%2Ch_512/bleu-de-chanel-eau-de-parfum-spray-1-7fl-oz--packshot-default-107350-9564891086878.jpg",
     "stock": 16,
     "isNew": true,
     "isBestseller": true,
@@ -403,7 +403,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Fond de teint au fini naturel et lumineux.",
       "en": "Foundation with a natural, healthy-looking glow finish."
     },
-    "image": "/api/product-image?id=chanel-les-beiges-healthy-glow-foundation&brand=CHANEL&name=Les%20Beiges%20Healthy%20Glow%20Foundation",
+    "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85",
     "stock": 37,
     "isNew": false,
     "isBestseller": true,
@@ -420,7 +420,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Rouge à lèvres mat lumineux au confort longue durée.",
       "en": "Luminous matte lipstick with long-lasting comfort."
     },
-    "image": "/api/product-image?id=chanel-rouge-allure-velvet&brand=CHANEL&name=Rouge%20Allure%20Velvet",
+    "image": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=900&q=85",
     "stock": 11,
     "isNew": true,
     "isBestseller": false,
@@ -437,7 +437,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Mascara volume intense pour des cils définis et étoffés.",
       "en": "Volumising mascara for defined, fuller-looking lashes."
     },
-    "image": "/api/product-image?id=chanel-le-volume-de-chanel-mascara&brand=CHANEL&name=Le%20Volume%20de%20Chanel%20Mascara",
+    "image": "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=900&q=85",
     "stock": 18,
     "isNew": false,
     "isBestseller": true,
@@ -488,7 +488,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Une fragrance masculine épicée et ambrée.",
       "en": "A spicy, ambery masculine fragrance."
     },
-    "image": "/api/product-image?id=dior-sauvage-eau-de-parfum&brand=Dior&name=Sauvage%20Eau%20de%20Parfum",
+    "image": "https://media.marionnaud.fr/medias/sys_master/prd-images/hb9/hec/12395911544862/prd-front-101371249_2000x2000/prd-front-101371249-2000x2000.png",
     "stock": 39,
     "isNew": true,
     "isBestseller": true,
@@ -624,7 +624,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Sérum hydratant multi-poids moléculaires à l’acide hyaluronique.",
       "en": "Multi-molecular hyaluronic acid hydrating serum."
     },
-    "image": "/api/product-image?id=the-ordinary-hyaluronic-acid-2-b5&brand=The%20Ordinary&name=Hyaluronic%20Acid%202%25%20%2B%20B5",
+    "image": "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/T/THE_ORDINARY/P10056750/98564-media_principal.jpg",
     "stock": 29,
     "isNew": true,
     "isBestseller": false,
@@ -913,7 +913,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Blush poudre lumineux pour une touche de couleur diffuse.",
       "en": "Luminous powder blush for a soft wash of colour."
     },
-    "image": "/api/product-image?id=rare-beauty-soft-pinch-luminous-powder-blush&brand=Rare%20Beauty&name=Soft%20Pinch%20Luminous%20Powder%20Blush",
+    "image": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494284950/qg5mv7xl81-000000000494284950_1.jpg",
     "stock": 16,
     "isNew": false,
     "isBestseller": true,
