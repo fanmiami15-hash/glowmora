@@ -15,11 +15,13 @@ const SORTS: Sort[] = ['featured', 'price-asc', 'price-desc', 'rating', 'newest'
 export function ShopView({
   initialQuery,
   initialCategory,
+  initialBrand,
   initialPromo,
   initialSort,
 }: {
   initialQuery: string
   initialCategory: string
+  initialBrand: string
   initialPromo: boolean
   initialSort: string
 }) {
@@ -27,7 +29,7 @@ export function ShopView({
   const { products, categories, reviews } = useDB()
   const [query, setQuery] = useState(initialQuery)
   const [cats, setCats] = useState<string[]>(initialCategory ? [initialCategory] : [])
-  const [brands, setBrands] = useState<string[]>([])
+  const [brands, setBrands] = useState<string[]>(initialBrand ? [initialBrand] : [])
   const [minPrice, setMinPrice] = useState('')
   const [maxPrice, setMaxPrice] = useState('')
   const [minRating, setMinRating] = useState(0)
@@ -81,6 +83,7 @@ export function ShopView({
   }
 
   const activeCategory = cats.length === 1 ? categories.find((c) => c.id === cats[0]) : undefined
+  const activeBrand = brands.length === 1 ? brands[0] : undefined
   const sortLabel: Record<Sort, string> = {
     featured: t('sortFeatured'),
     'price-asc': t('sortPriceAsc'),
@@ -94,9 +97,9 @@ export function ShopView({
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-14">
       <div className="mb-10 animate-in fade-in slide-in-from-bottom-2 duration-500">
-        <h1 className="font-serif text-4xl md:text-5xl">{activeCategory ? l(activeCategory.name) : t('shopTitle')}</h1>
+        <h1 className="font-serif text-4xl md:text-5xl">{activeBrand || (activeCategory ? l(activeCategory.name) : t('shopTitle'))}</h1>
         <p className="mt-2 text-muted-foreground">
-          {initialQuery ? t('searchResultsFor', { q: initialQuery }) : activeCategory ? l(activeCategory.description) : t('shopSubtitle')}
+          {activeBrand ? `Discover the ${activeBrand} collection` : initialQuery ? t('searchResultsFor', { q: initialQuery }) : activeCategory ? l(activeCategory.description) : t('shopSubtitle')}
         </p>
       </div>
 
