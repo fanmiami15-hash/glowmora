@@ -367,7 +367,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Crème hydratante légère pour une peau souple et lumineuse.",
       "en": "Lightweight moisturising cream for supple, radiant skin."
     },
-    "image": "/api/product-image?id=chanel-hydra-beauty-micro-cr-me&brand=CHANEL&name=Hydra%20Beauty%20Micro%20Cr%C3%A8me",
+    "image": "https://media.ulta.com/i/ulta/2528711?h=500&w=500",
     "stock": 23,
     "isNew": false,
     "isBestseller": false,
@@ -537,7 +537,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Fond de teint modulable au fini naturel pour le visage et le corps.",
       "en": "Buildable natural-finish foundation for face and body."
     },
-    "image": "/api/product-image?id=dior-backstage-face-body-foundation&brand=Dior&name=Backstage%20Face%20%26%20Body%20Foundation",
+    "image": "https://tr.dior.com/cdn/shop/files/Y0330000_C033000001_E01_GHC_1024x1024%402x.jpg?v=1697722446",
     "stock": 27,
     "isNew": false,
     "isBestseller": true,
@@ -554,7 +554,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Gloss repulpant pour des lèvres brillantes et confortables.",
       "en": "Plumping gloss for glossy, comfortable lips."
     },
-    "image": "/api/product-image?id=dior-addict-lip-maximizer&brand=Dior&name=Addict%20Lip%20Maximizer",
+    "image": "https://a.cdnsbn.com/images/products/xl/23614480102-1.jpg",
     "stock": 34,
     "isNew": true,
     "isBestseller": true,
@@ -605,7 +605,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Rouge à lèvres couture au fini satiné confortable.",
       "en": "Couture lipstick with a comfortable satin finish."
     },
-    "image": "/api/product-image?id=dior-rouge-dior-lipstick&brand=Dior&name=Rouge%20Dior%20Lipstick",
+    "image": "https://img.vuahanghieu.com/unsafe/0x0/left/top/smart/filters%3Aquality%2890%29/https%3A/admin.vuahanghieu.com/upload/news/content/2020/03/review-top-4-dong-son-dior-noi-tieng-nhat-va-cach-phan-biet-son-dior-that-gia-chuan-xac-jpg-1585122725-25032020145205.jpg",
     "stock": 22,
     "isNew": false,
     "isBestseller": true,
@@ -775,7 +775,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Enlumineur poudre pour un éclat lumineux et modulable.",
       "en": "Powder highlighter for a radiant, buildable glow."
     },
-    "image": "/api/product-image?id=rare-beauty-positive-light-silky-touch-highlighter&brand=Rare%20Beauty&name=Positive%20Light%20Silky%20Touch%20Highlighter",
+    "image": "https://apimp.wizaz.pl/img/jpeg/800/1024/resize/catalog/product/9/2/92a9131e82cc49b0fd8cb81407b268fb_4904770.webp",
     "stock": 26,
     "isNew": false,
     "isBestseller": false,
@@ -792,7 +792,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Fond de teint léger à couvrance modulable.",
       "en": "Lightweight foundation with buildable coverage."
     },
-    "image": "/api/product-image?id=rare-beauty-liquid-touch-weightless-foundation&brand=Rare%20Beauty&name=Liquid%20Touch%20Weightless%20Foundation",
+    "image": "https://prettycosmo.com/cdn/shop/products/Foundation-180W-SKU_dea7f012-138c-447a-9978-6fa44778076e.jpg?v=1696065359",
     "stock": 33,
     "isNew": false,
     "isBestseller": true,
