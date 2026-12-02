@@ -14,9 +14,11 @@ export function ReviewSection({ productId }: { productId: string }) {
   const { t, lang } = useT()
   const db = useDB()
   const user = getCurrentUser(db)
-  const list = db.reviews.filter((r) => r.productId === productId)
+  const allProductReviews = db.reviews.filter((r) => r.productId === productId)
+  const verifiedReviews = allProductReviews.filter((r) => !r.isDemo)
+  const sampleReviews = allProductReviews.filter((r) => r.isDemo)
+  const list = verifiedReviews.length > 0 ? verifiedReviews : sampleReviews
   const verifiedRating = getRating(db.reviews, productId)
-  const sampleReviews = list.filter((r) => r.isDemo)
   const avg = verifiedRating.count > 0 ? verifiedRating.avg : sampleReviews.length
     ? sampleReviews.reduce((sum, review) => sum + review.rating, 0) / sampleReviews.length
     : 0
