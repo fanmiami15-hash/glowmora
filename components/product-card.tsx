@@ -5,20 +5,19 @@ import { ShoppingBag } from 'lucide-react'
 import { toast } from 'sonner'
 import { Stars } from '@/components/stars'
 import { formatPrice, useT } from '@/lib/i18n'
-import { addToCart, getRating, useDB } from '@/lib/store'
+import { addToCart, getDisplayRating, useDB } from '@/lib/store'
 import type { Product } from '@/lib/types'
 
 export function ProductCard({ product }: { product: Product }) {
   const { t, l, lang } = useT()
   const { reviews, categories } = useDB()
-  const { avg, count } = getRating(reviews, product.id)
-  const displayedRating = count > 0 ? avg : (product.demoRating ?? 4.5)
+  const { avg: displayedRating, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 4.5)
   const category = categories.find((c) => c.id === product.categoryId)
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const soldOut = product.stock <= 0
 
   return (
-    <article className="group flex flex-col">
+    <article className="glow-product-card group flex flex-col">
       <Link
         href={`/product/${product.id}`}
         className="relative block aspect-square overflow-hidden bg-muted"
@@ -28,7 +27,7 @@ export function ProductCard({ product }: { product: Product }) {
           src={product.image || '/placeholder.svg'}
           alt={product.name}
           loading="lazy"
-          className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="glow-product-image size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
           {product.isNew ? (
@@ -60,7 +59,10 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="mt-1 line-clamp-2 min-h-10 text-xs leading-relaxed text-muted-foreground">{l(product.description)}</p>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Stars value={displayedRating} label={t('outOf5', { n: displayedRating.toFixed(1) })} />
-          {count > 0 ? <span>({count} avis)</span> : <span className="text-[10px] italic">{product.demoRating ? 'Note démo' : 'Pas encore noté'}</span>}
+          <span className="font-medium tabular-nums">{displayedRating.toFixed(1)}</span>
+          <span className="text-[10px] uppercase tracking-wider">Rating</span>
+          {count > 0 ? <span>({count} avis)</span> : null}
+          {isSample ? <span className="text-[10px] italic">· Avis illustratifs</span> : null}
         </div>
         <div className="mt-1 flex items-baseline gap-2">
           <span className="font-semibold">{formatPrice(product.price, lang)}</span>

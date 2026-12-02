@@ -15,7 +15,7 @@ export function Hero() {
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent md:bg-gradient-to-r md:from-black/80 md:via-black/40" />
       <div className="mx-auto w-full max-w-7xl px-4 py-16 md:px-6">
-        <div className="max-w-xl animate-in fade-in slide-in-from-bottom-6 duration-1000">
+        <div className="glow-hero-copy max-w-xl animate-in fade-in slide-in-from-bottom-6 duration-1000">
           <p className="mb-4 text-xs uppercase tracking-[0.35em] text-white/80">{t('heroEyebrow')}</p>
           <h1 className="font-serif text-5xl leading-[1.05] text-balance md:text-7xl">{t('heroTitle')}</h1>
           <p className="mt-6 max-w-md text-base leading-relaxed text-white/80 md:text-lg">{t('heroSubtitle')}</p>

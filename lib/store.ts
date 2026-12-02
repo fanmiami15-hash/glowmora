@@ -84,6 +84,8 @@ function loadDB(): DB {
   next.products = [...next.products, ...SEED_PRODUCTS.filter((product) => !savedProductIds.has(product.id))]
   const demoReviewIds = new Set(SEED_REVIEWS.map((review) => review.id))
   next.reviews = next.reviews.map((review) => demoReviewIds.has(review.id) ? { ...review, isDemo: true } : review)
+  const savedReviewIds = new Set(next.reviews.map((review) => review.id))
+  next.reviews = [...next.reviews, ...SEED_REVIEWS.filter((review) => !savedReviewIds.has(review.id))]
   if (!next.users.some((u) => u.role === 'admin')) {
     next.users = [...SEED_USERS, ...next.users]
   }
@@ -96,8 +98,9 @@ function getSnapshot(): DB {
     for (const key of Object.keys(KEYS) as (keyof DB)[]) {
       if (localStorage.getItem(KEYS[key]) === null) write(key, db[key])
     }
-    // Add new demo catalogue items without deleting any products already saved by the shop owner.
+    // Add new demo catalogue items and preview reviews without deleting saved customer data.
     write('products', db.products)
+    write('reviews', db.reviews)
   }
   return db
 }
@@ -159,6 +162,16 @@ export function getRating(reviews: Review[], productId: string) {
   const list = reviews.filter((r) => r.productId === productId && !r.isDemo)
   const avg = list.length ? list.reduce((s, r) => s + r.rating, 0) / list.length : 0
   return { avg, count: list.length }
+}
+
+export function getDisplayRating(reviews: Review[], productId: string, fallback = 0) {
+  const verified = getRating(reviews, productId)
+  if (verified.count > 0) return { ...verified, isSample: false }
+  const samples = reviews.filter((r) => r.productId === productId && r.isDemo)
+  const avg = samples.length
+    ? samples.reduce((sum, review) => sum + review.rating, 0) / samples.length
+    : fallback
+  return { avg, count: samples.length, isSample: samples.length > 0 || fallback > 0 }
 }
 
 export const FREE_SHIPPING_THRESHOLD = 60

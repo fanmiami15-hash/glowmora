@@ -1,6 +1,8 @@
 import type { Category, Product, Review, User } from './types'
 import { LEGACY_PRODUCTS } from './legacy-products'
 import { BRAND_CATALOG_PRODUCTS } from './brand-catalog'
+import { TRENDING_PRODUCTS } from './trending-products'
+import { TRENDING_REVIEWS } from './trending-reviews'
 
 export const ADMIN_EMAIL = 'admin@gmail.com'
 // SHA-256 of the demo admin password
@@ -155,6 +157,7 @@ export const SEED_PRODUCTS: Product[] = [
   },
   ...BRAND_CATALOG_PRODUCTS,
   ...LEGACY_PRODUCTS,
+  ...TRENDING_PRODUCTS,
 ]
 
 const r = (
@@ -173,4 +176,5 @@ export const SEED_REVIEWS: Review[] = [
   r('r4', 'dior-addict-lip-glow-001', 'Inès', 5, 'Une jolie teinte rose naturelle.', '2026-10-30T10:00:00.000Z'),
   r('r5', 'the-ordinary-niacinamide-zinc', 'Léa', 5, 'Sérum facile à intégrer à ma routine.', '2026-07-14T10:00:00.000Z'),
   r('r6', 'rare-beauty-soft-pinch-blush', 'Yasmine', 5, 'Très joli rendu et bonne pigmentation.', '2026-08-01T10:00:00.000Z'),
+  ...TRENDING_REVIEWS,
 ]
