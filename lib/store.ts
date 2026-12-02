@@ -1,0 +1,373 @@
+'use client'
+
+import { useSyncExternalStore } from 'react'
+import { SEED_CATEGORIES, SEED_PRODUCTS, SEED_REVIEWS, SEED_USERS } from './seed'
+import type {
+  CartItem,
+  Category,
+  Lang,
+  Order,
+  OrderStatus,
+  Product,
+  Review,
+  ShippingInfo,
+  User,
+} from './types'
+
+export interface DB {
+  products: Product[]
+  categories: Category[]
+  users: User[]
+  reviews: Review[]
+  orders: Order[]
+  cart: CartItem[]
+  session: string | null
+  lang: Lang
+}
+
+const KEYS: Record<keyof DB, string> = {
+  products: 'sephora_products',
+  categories: 'sephora_categories',
+  users: 'sephora_users',
+  reviews: 'sephora_reviews',
+  orders: 'sephora_orders',
+  cart: 'sephora_cart',
+  session: 'sephora_session',
+  lang: 'sephora_lang',
+}
+
+const DEFAULTS: DB = {
+  products: SEED_PRODUCTS,
+  categories: SEED_CATEGORIES,
+  users: SEED_USERS,
+  reviews: SEED_REVIEWS,
+  orders: [],
+  cart: [],
+  session: null,
+  lang: 'fr',
+}
+
+let db: DB | null = null
+const listeners = new Set<() => void>()
+
+function read<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key)
+    return raw === null ? fallback : (JSON.parse(raw) as T)
+  } catch {
+    return fallback
+  }
+}
+
+function write(key: keyof DB, value: unknown) {
+  try {
+    localStorage.setItem(KEYS[key], JSON.stringify(value))
+  } catch (error) {
+    console.error('Storage error', error)
+    throw new Error('storage-full')
+  }
+}
+
+function loadDB(): DB {
+  const next = { ...DEFAULTS }
+  for (const key of Object.keys(KEYS) as (keyof DB)[]) {
+    ;(next as Record<keyof DB, unknown>)[key] = read(KEYS[key], DEFAULTS[key])
+  }
+  if (!next.users.some((u) => u.role === 'admin')) {
+    next.users = [...SEED_USERS, ...next.users]
+  }
+  return next
+}
+
+function getSnapshot(): DB {
+  if (!db) {
+    db = loadDB()
+    for (const key of Object.keys(KEYS) as (keyof DB)[]) {
+      if (localStorage.getItem(KEYS[key]) === null) write(key, db[key])
+    }
+  }
+  return db
+}
+
+function getServerSnapshot(): DB {
+  return DEFAULTS
+}
+
+function emit() {
+  listeners.forEach((l) => l())
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  const onStorage = (event: StorageEvent) => {
+    if (event.key?.startsWith('sephora_')) {
+      db = loadDB()
+      emit()
+    }
+  }
+  window.addEventListener('storage', onStorage)
+  return () => {
+    listeners.delete(listener)
+    window.removeEventListener('storage', onStorage)
+  }
+}
+
+function update(fn: (current: DB) => Partial<DB>) {
+  const current = getSnapshot()
+  const patch = fn(current)
+  db = { ...current, ...patch }
+  for (const key of Object.keys(patch) as (keyof DB)[]) write(key, db[key])
+  emit()
+}
+
+export function useDB(): DB {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+}
+
+const noopSubscribe = () => () => {}
+export function useHydrated() {
+  return useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  )
+}
+
+export function getCurrentUser(state: DB): User | null {
+  return state.users.find((u) => u.id === state.session) ?? null
+}
+
+export function useCurrentUser() {
+  const state = useDB()
+  return getCurrentUser(state)
+}
+
+export function getRating(reviews: Review[], productId: string) {
+  const list = reviews.filter((r) => r.productId === productId)
+  const avg = list.length ? list.reduce((s, r) => s + r.rating, 0) / list.length : 0
+  return { avg, count: list.length }
+}
+
+export const FREE_SHIPPING_THRESHOLD = 60
+export const SHIPPING_FEE = 5.9
+
+export function getCartLines(state: DB) {
+  return state.cart
+    .map((item) => {
+      const product = state.products.find((p) => p.id === item.productId)
+      return product ? { product, quantity: item.quantity } : null
+    })
+    .filter((l): l is { product: Product; quantity: number } => l !== null)
+}
+
+export function getCartTotals(state: DB) {
+  const lines = getCartLines(state)
+  const subtotal = round(lines.reduce((s, l) => s + l.product.price * l.quantity, 0))
+  const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE
+  return { lines, subtotal, shipping, total: round(subtotal + shipping) }
+}
+
+function round(n: number) {
+  return Math.round(n * 100) / 100
+}
+
+function uid(prefix: string) {
+  return `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`
+}
+
+export async function hashPassword(password: string) {
+  const data = new TextEncoder().encode(password)
+  const digest = await crypto.subtle.digest('SHA-256', data)
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+}
+
+export function setLang(lang: Lang) {
+  update(() => ({ lang }))
+}
+
+// Cart
+
+export function addToCart(productId: string, quantity = 1) {
+  update((s) => {
+    const product = s.products.find((p) => p.id === productId)
+    if (!product || product.stock <= 0) return {}
+    const existing = s.cart.find((c) => c.productId === productId)
+    const nextQty = Math.min(product.stock, (existing?.quantity ?? 0) + quantity)
+    return {
+      cart: existing
+        ? s.cart.map((c) => (c.productId === productId ? { ...c, quantity: nextQty } : c))
+        : [...s.cart, { productId, quantity: nextQty }],
+    }
+  })
+}
+
+export function setCartQuantity(productId: string, quantity: number) {
+  update((s) => {
+    const product = s.products.find((p) => p.id === productId)
+    if (!product) return {}
+    const qty = Math.max(1, Math.min(product.stock, Math.floor(quantity)))
+    return { cart: s.cart.map((c) => (c.productId === productId ? { ...c, quantity: qty } : c)) }
+  })
+}
+
+export function removeFromCart(productId: string) {
+  update((s) => ({ cart: s.cart.filter((c) => c.productId !== productId) }))
+}
+
+// Auth
+
+export async function register(name: string, email: string, password: string) {
+  const normalized = email.trim().toLowerCase()
+  if (getSnapshot().users.some((u) => u.email === normalized)) return { ok: false as const, error: 'emailTaken' as const }
+  const passwordHash = await hashPassword(password)
+  const user: User = {
+    id: uid('usr'),
+    name: name.trim(),
+    email: normalized,
+    passwordHash,
+    role: 'customer',
+    createdAt: new Date().toISOString(),
+  }
+  update((s) => ({ users: [...s.users, user], session: user.id }))
+  return { ok: true as const, user }
+}
+
+export async function login(email: string, password: string) {
+  const normalized = email.trim().toLowerCase()
+  const passwordHash = await hashPassword(password)
+  const user = getSnapshot().users.find((u) => u.email === normalized && u.passwordHash === passwordHash)
+  if (!user) return { ok: false as const }
+  update(() => ({ session: user.id }))
+  return { ok: true as const, user }
+}
+
+export function logout() {
+  update(() => ({ session: null }))
+}
+
+// Reviews
+
+export function addReview(productId: string, rating: number, comment: string) {
+  update((s) => {
+    const user = getCurrentUser(s)
+    if (!user) return {}
+    const review: Review = {
+      id: uid('rev'),
+      productId,
+      userId: user.id,
+      userName: user.name,
+      rating: Math.max(1, Math.min(5, Math.round(rating))),
+      comment: comment.trim().slice(0, 1000),
+      createdAt: new Date().toISOString(),
+    }
+    return { reviews: [review, ...s.reviews] }
+  })
+}
+
+export function deleteReview(id: string) {
+  update((s) => ({ reviews: s.reviews.filter((r) => r.id !== id) }))
+}
+
+// Products & categories (admin)
+
+export function slugify(input: string) {
+  return input
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+}
+
+export function saveProduct(product: Omit<Product, 'id' | 'createdAt'> & { id?: string; createdAt?: string }) {
+  update((s) => {
+    if (product.id && s.products.some((p) => p.id === product.id)) {
+      return { products: s.products.map((p) => (p.id === product.id ? ({ ...p, ...product } as Product) : p)) }
+    }
+    let id = slugify(product.name) || uid('prd')
+    if (s.products.some((p) => p.id === id)) id = `${id}-${Date.now().toString(36)}`
+    const created: Product = { ...product, id, createdAt: new Date().toISOString() } as Product
+    return { products: [created, ...s.products] }
+  })
+}
+
+export function deleteProduct(id: string) {
+  update((s) => ({
+    products: s.products.filter((p) => p.id !== id),
+    cart: s.cart.filter((c) => c.productId !== id),
+    reviews: s.reviews.filter((r) => r.productId !== id),
+  }))
+}
+
+export function saveCategory(category: Omit<Category, 'id'> & { id?: string }) {
+  update((s) => {
+    if (category.id && s.categories.some((c) => c.id === category.id)) {
+      return { categories: s.categories.map((c) => (c.id === category.id ? ({ ...c, ...category } as Category) : c)) }
+    }
+    let id = slugify(category.name.en || category.name.fr) || uid('cat')
+    if (s.categories.some((c) => c.id === id)) id = `${id}-${Date.now().toString(36)}`
+    return { categories: [...s.categories, { ...category, id } as Category] }
+  })
+}
+
+export function deleteCategory(id: string) {
+  update((s) => {
+    if (s.products.some((p) => p.categoryId === id)) return {}
+    return { categories: s.categories.filter((c) => c.id !== id) }
+  })
+}
+
+// Orders
+
+export function placeOrder(shippingInfo: ShippingInfo, payment: { brand: string; last4: string }): Order | null {
+  const state = getSnapshot()
+  const user = getCurrentUser(state)
+  const { lines, subtotal, shipping, total } = getCartTotals(state)
+  if (!user || lines.length === 0) return null
+  const now = new Date()
+  const order: Order = {
+    id: uid('ord'),
+    invoiceNumber: `INV-${now.getFullYear()}-${String(state.orders.length + 1).padStart(5, '0')}`,
+    userId: user.id,
+    items: lines.map((l) => ({
+      productId: l.product.id,
+      name: l.product.name,
+      brand: l.product.brand,
+      price: l.product.price,
+      quantity: l.quantity,
+    })),
+    subtotal,
+    shipping,
+    total,
+    status: 'paid',
+    shippingInfo,
+    payment: { ...payment, transactionId: `pi_${Math.random().toString(36).slice(2, 14)}${Date.now().toString(36)}` },
+    createdAt: now.toISOString(),
+  }
+  update((s) => ({
+    orders: [order, ...s.orders],
+    cart: [],
+    products: s.products.map((p) => {
+      const line = lines.find((l) => l.product.id === p.id)
+      return line ? { ...p, stock: Math.max(0, p.stock - line.quantity) } : p
+    }),
+  }))
+  return order
+}
+
+export function setOrderStatus(id: string, status: OrderStatus) {
+  update((s) => ({ orders: s.orders.map((o) => (o.id === id ? { ...o, status } : o)) }))
+}
+
+export function resetDemoData() {
+  update((s) => ({
+    products: SEED_PRODUCTS,
+    categories: SEED_CATEGORIES,
+    reviews: SEED_REVIEWS,
+    orders: [],
+    cart: [],
+    users: s.users,
+  }))
+}

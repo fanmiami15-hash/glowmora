@@ -1,0 +1,84 @@
+export type Lang = 'fr' | 'en'
+export type Localized = Record<Lang, string>
+
+export interface Category {
+  id: string
+  name: Localized
+  description: Localized
+  image: string
+}
+
+export interface Product {
+  id: string
+  name: string
+  brand: string
+  categoryId: string
+  price: number
+  oldPrice?: number
+  description: Localized
+  image: string
+  stock: number
+  isNew: boolean
+  isBestseller: boolean
+  createdAt: string
+}
+
+export interface Review {
+  id: string
+  productId: string
+  userId: string
+  userName: string
+  rating: number
+  comment: string
+  createdAt: string
+}
+
+export type Role = 'admin' | 'customer'
+
+export interface User {
+  id: string
+  name: string
+  email: string
+  passwordHash: string
+  role: Role
+  createdAt: string
+}
+
+export interface CartItem {
+  productId: string
+  quantity: number
+}
+
+export type OrderStatus = 'paid' | 'processing' | 'shipped' | 'delivered' | 'cancelled'
+
+export interface OrderItem {
+  productId: string
+  name: string
+  brand: string
+  price: number
+  quantity: number
+}
+
+export interface ShippingInfo {
+  fullName: string
+  email: string
+  phone: string
+  address: string
+  city: string
+  postalCode: string
+  country: string
+}
+
+export interface Order {
+  id: string
+  invoiceNumber: string
+  userId: string
+  items: OrderItem[]
+  subtotal: number
+  shipping: number
+  total: number
+  status: OrderStatus
+  shippingInfo: ShippingInfo
+  payment: { brand: string; last4: string; transactionId: string }
+  createdAt: string
+}

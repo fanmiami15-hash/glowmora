@@ -1,0 +1,219 @@
+'use client'
+
+import { useMemo, useState } from 'react'
+import { Search, SlidersHorizontal, X } from 'lucide-react'
+import { Input, Select } from '@/components/field'
+import { ProductCard } from '@/components/product-card'
+import { Stars } from '@/components/stars'
+import { useT } from '@/lib/i18n'
+import { getRating, useDB } from '@/lib/store'
+import { cn } from '@/lib/utils'
+
+type Sort = 'featured' | 'price-asc' | 'price-desc' | 'rating' | 'newest'
+const SORTS: Sort[] = ['featured', 'price-asc', 'price-desc', 'rating', 'newest']
+
+export function ShopView({
+  initialQuery,
+  initialCategory,
+  initialPromo,
+  initialSort,
+}: {
+  initialQuery: string
+  initialCategory: string
+  initialPromo: boolean
+  initialSort: string
+}) {
+  const { t, l } = useT()
+  const { products, categories, reviews } = useDB()
+  const [query, setQuery] = useState(initialQuery)
+  const [cats, setCats] = useState<string[]>(initialCategory ? [initialCategory] : [])
+  const [brands, setBrands] = useState<string[]>([])
+  const [minPrice, setMinPrice] = useState('')
+  const [maxPrice, setMaxPrice] = useState('')
+  const [minRating, setMinRating] = useState(0)
+  const [promoOnly, setPromoOnly] = useState(initialPromo)
+  const [sort, setSort] = useState<Sort>(SORTS.includes(initialSort as Sort) ? (initialSort as Sort) : 'featured')
+  const [showFilters, setShowFilters] = useState(false)
+
+  const allBrands = useMemo(() => Array.from(new Set(products.map((p) => p.brand))).sort(), [products])
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    const min = minPrice === '' ? -Infinity : Number(minPrice)
+    const max = maxPrice === '' ? Infinity : Number(maxPrice)
+    const list = products
+      .map((p) => ({ product: p, rating: getRating(reviews, p.id) }))
+      .filter(({ product: p, rating }) => {
+        if (q) {
+          const cat = categories.find((c) => c.id === p.categoryId)
+          const haystack = [p.name, p.brand, cat?.name.fr, cat?.name.en, p.description.fr, p.description.en]
+            .join(' ')
+            .toLowerCase()
+          if (!haystack.includes(q)) return false
+        }
+        if (cats.length && !cats.includes(p.categoryId)) return false
+        if (brands.length && !brands.includes(p.brand)) return false
+        if (p.price < min || p.price > max) return false
+        if (minRating && rating.avg < minRating) return false
+        if (promoOnly && !(p.oldPrice && p.oldPrice > p.price)) return false
+        return true
+      })
+    const sorted = [...list]
+    if (sort === 'price-asc') sorted.sort((a, b) => a.product.price - b.product.price)
+    if (sort === 'price-desc') sorted.sort((a, b) => b.product.price - a.product.price)
+    if (sort === 'rating') sorted.sort((a, b) => b.rating.avg - a.rating.avg || b.rating.count - a.rating.count)
+    if (sort === 'newest') sorted.sort((a, b) => b.product.createdAt.localeCompare(a.product.createdAt))
+    if (sort === 'featured') sorted.sort((a, b) => Number(b.product.isBestseller) - Number(a.product.isBestseller))
+    return sorted.map((r) => r.product)
+  }, [products, reviews, categories, query, cats, brands, minPrice, maxPrice, minRating, promoOnly, sort])
+
+  const toggle = (list: string[], value: string, set: (v: string[]) => void) =>
+    set(list.includes(value) ? list.filter((v) => v !== value) : [...list, value])
+
+  const reset = () => {
+    setQuery('')
+    setCats([])
+    setBrands([])
+    setMinPrice('')
+    setMaxPrice('')
+    setMinRating(0)
+    setPromoOnly(false)
+  }
+
+  const activeCategory = cats.length === 1 ? categories.find((c) => c.id === cats[0]) : undefined
+  const sortLabel: Record<Sort, string> = {
+    featured: t('sortFeatured'),
+    'price-asc': t('sortPriceAsc'),
+    'price-desc': t('sortPriceDesc'),
+    rating: t('sortRating'),
+    newest: t('sortNewest'),
+  }
+
+  const checkbox = 'size-4 accent-foreground cursor-pointer'
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-14">
+      <div className="mb-10 animate-in fade-in slide-in-from-bottom-2 duration-500">
+        <h1 className="font-serif text-4xl md:text-5xl">{activeCategory ? l(activeCategory.name) : t('shopTitle')}</h1>
+        <p className="mt-2 text-muted-foreground">
+          {initialQuery ? t('searchResultsFor', { q: initialQuery }) : activeCategory ? l(activeCategory.description) : t('shopSubtitle')}
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-8 lg:flex-row">
+        <aside
+          className={cn('w-full shrink-0 flex-col gap-8 lg:sticky lg:top-44 lg:flex lg:w-64 lg:self-start', showFilters ? 'flex' : 'hidden')}
+          aria-label={t('filters')}
+        >
+          <div className="flex flex-col gap-2">
+            <label htmlFor="shop-search" className="text-xs font-semibold uppercase tracking-[0.2em]">
+              {t('search')}
+            </label>
+            <div className="relative">
+              <Input id="shop-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('searchPlaceholder')} className="pl-9" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            </div>
+          </div>
+
+          <fieldset className="flex flex-col gap-2.5">
+            <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em]">{t('category')}</legend>
+            {categories.map((c) => (
+              <label key={c.id} className="flex cursor-pointer items-center gap-3 text-sm">
+                <input type="checkbox" className={checkbox} checked={cats.includes(c.id)} onChange={() => toggle(cats, c.id, setCats)} />
+                {l(c.name)}
+                <span className="ml-auto text-xs text-muted-foreground">{products.filter((p) => p.categoryId === c.id).length}</span>
+              </label>
+            ))}
+          </fieldset>
+
+          <fieldset className="flex flex-col gap-2.5">
+            <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em]">{t('brand')}</legend>
+            {allBrands.map((b) => (
+              <label key={b} className="flex cursor-pointer items-center gap-3 text-sm">
+                <input type="checkbox" className={checkbox} checked={brands.includes(b)} onChange={() => toggle(brands, b, setBrands)} />
+                {b}
+              </label>
+            ))}
+          </fieldset>
+
+          <fieldset>
+            <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em]">{t('price')} (€)</legend>
+            <div className="flex items-center gap-2">
+              <label htmlFor="price-min" className="sr-only">{t('min')}</label>
+              <Input id="price-min" type="number" min={0} inputMode="numeric" placeholder={t('min')} value={minPrice} onChange={(e) => setMinPrice(e.target.value)} />
+              <span aria-hidden="true">–</span>
+              <label htmlFor="price-max" className="sr-only">{t('max')}</label>
+              <Input id="price-max" type="number" min={0} inputMode="numeric" placeholder={t('max')} value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} />
+            </div>
+          </fieldset>
+
+          <fieldset className="flex flex-col gap-2.5">
+            <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em]">{t('rating')}</legend>
+            {[0, 4, 3].map((r) => (
+              <label key={r} className="flex cursor-pointer items-center gap-3 text-sm">
+                <input type="radio" name="rating" className={checkbox} checked={minRating === r} onChange={() => setMinRating(r)} />
+                {r === 0 ? t('anyRating') : (
+                  <span className="flex items-center gap-2">
+                    <Stars value={r} label={t('outOf5', { n: r })} /> {t('andUp')}
+                  </span>
+                )}
+              </label>
+            ))}
+          </fieldset>
+
+          <label className="flex cursor-pointer items-center gap-3 text-sm font-medium">
+            <input type="checkbox" className={checkbox} checked={promoOnly} onChange={(e) => setPromoOnly(e.target.checked)} />
+            {t('onSaleOnly')}
+          </label>
+
+          <button type="button" onClick={reset} className="h-10 border text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:bg-muted">
+            {t('resetFilters')}
+          </button>
+        </aside>
+
+        <section className="min-w-0 flex-1" aria-live="polite">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b pb-4">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setShowFilters((s) => !s)}
+                aria-expanded={showFilters}
+                className="inline-flex h-10 items-center gap-2 border px-4 text-xs font-semibold uppercase tracking-widest lg:hidden"
+              >
+                {showFilters ? <X className="size-4" /> : <SlidersHorizontal className="size-4" />}
+                {showFilters ? t('hideFilters') : t('showFilters')}
+              </button>
+              <p className="text-sm text-muted-foreground">{t('results', { n: results.length })}</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <label htmlFor="sort" className="hidden text-sm text-muted-foreground sm:block">{t('sortBy')}</label>
+              <Select id="sort" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-10 w-auto">
+                {SORTS.map((s) => (
+                  <option key={s} value={s}>{sortLabel[s]}</option>
+                ))}
+              </Select>
+            </div>
+          </div>
+
+          {results.length === 0 ? (
+            <div className="flex flex-col items-center gap-3 py-24 text-center">
+              <p className="font-serif text-2xl">{t('noResults')}</p>
+              <p className="text-muted-foreground">{t('noResultsHint')}</p>
+              <button type="button" onClick={reset} className="mt-3 h-11 bg-foreground px-6 text-xs font-semibold uppercase tracking-[0.2em] text-background">
+                {t('resetFilters')}
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6">
+              {results.map((p) => (
+                <div key={p.id} className="animate-in fade-in duration-500">
+                  <ProductCard product={p} />
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,84 @@
+'use client'
+
+import Link from 'next/link'
+import { ShoppingBag } from 'lucide-react'
+import { toast } from 'sonner'
+import { Stars } from '@/components/stars'
+import { formatPrice, useT } from '@/lib/i18n'
+import { addToCart, getRating, useDB } from '@/lib/store'
+import type { Product } from '@/lib/types'
+
+export function ProductCard({ product }: { product: Product }) {
+  const { t, l, lang } = useT()
+  const { reviews, categories } = useDB()
+  const { avg, count } = getRating(reviews, product.id)
+  const category = categories.find((c) => c.id === product.categoryId)
+  const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
+  const soldOut = product.stock <= 0
+
+  return (
+    <article className="group flex flex-col">
+      <Link
+        href={`/product/${product.id}`}
+        className="relative block aspect-square overflow-hidden bg-muted"
+        aria-label={product.name}
+      >
+        <img
+          src={product.image || '/placeholder.svg'}
+          alt={product.name}
+          loading="lazy"
+          className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+        <div className="absolute left-3 top-3 flex flex-col gap-1.5">
+          {product.isNew ? (
+            <span className="bg-background px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-foreground">
+              {t('new')}
+            </span>
+          ) : null}
+          {discount > 0 ? (
+            <span className="bg-foreground px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-background">
+              -{discount}%
+            </span>
+          ) : null}
+        </div>
+        {soldOut ? (
+          <div className="absolute inset-0 flex items-center justify-center bg-background/60 text-xs font-semibold uppercase tracking-widest">
+            {t('outOfStock')}
+          </div>
+        ) : null}
+      </Link>
+
+      <div className="mt-4 flex flex-1 flex-col gap-1">
+        <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+          {product.brand}
+          {category ? <span className="sr-only"> · {l(category.name)}</span> : null}
+        </p>
+        <Link href={`/product/${product.id}`} className="font-medium leading-snug hover:underline underline-offset-4">
+          {product.name}
+        </Link>
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <Stars value={avg} label={t('outOf5', { n: avg.toFixed(1) })} />
+          <span>({count})</span>
+        </div>
+        <div className="mt-1 flex items-baseline gap-2">
+          <span className="font-semibold">{formatPrice(product.price, lang)}</span>
+          {product.oldPrice ? (
+            <span className="text-sm text-muted-foreground line-through">{formatPrice(product.oldPrice, lang)}</span>
+          ) : null}
+        </div>
+        <button
+          type="button"
+          disabled={soldOut}
+          onClick={() => {
+            addToCart(product.id)
+            toast.success(t('added'), { description: product.name })
+          }}
+          className="mt-3 inline-flex h-10 items-center justify-center gap-2 border border-foreground text-xs font-semibold uppercase tracking-widest transition-colors hover:bg-foreground hover:text-background disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-foreground"
+        >
+          <ShoppingBag className="size-4" aria-hidden="true" />
+          {soldOut ? t('outOfStock') : t('addToCart')}
+        </button>
+      </div>
+    </article>
+  )
+}
