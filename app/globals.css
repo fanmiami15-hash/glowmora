@@ -304,7 +304,10 @@
 .glow-product-media img {
   display: block;
   background: transparent;
+  mix-blend-mode: multiply;
 }
 .dark .glow-product-media {
   background: #f7f4ef;
 }
+
+.dark .glow-product-media img { mix-blend-mode: multiply; }
