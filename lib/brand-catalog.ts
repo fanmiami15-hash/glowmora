@@ -12,8 +12,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Nettoyant moussant pour peaux normales à grasses, avec céramides essentiels et niacinamide.",
       "en": "Foaming cleanser for normal to oily skin with essential ceramides and niacinamide."
     },
-    "image": "https://www.cerave.com/-/media/project/loreal/brand-sites/cerave/americas/us/products/cleansers/foaming-facial-cleanser/cerave-foaming-facial-cleanser-12oz-front.jpg",
-    "stock": 8,
+    "image": "https://skintypesolutions.com/cdn/shop/files/cerave-foaming-facial-cleanser-for-normal-to-oily-skin-cerave-8-oz-shop-at-skin-type-solutions_1680x.jpg?v=1730912638",    "stock": 8,
     "isNew": true,
     "isBestseller": false,
     "createdAt": "2026-12-02T10:00:00.000Z",
@@ -520,8 +519,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Sérum visage anti-âge pour une peau d’apparence plus ferme.",
       "en": "Anti-ageing face serum for firmer-looking skin."
     },
-    "image": "https://media.sephora.eu/content/dam/digital/massivpimupload/D/DIOR/P2093002/11019-media_principal.jpg?scaleHeight=585&scaleMode=fit&scaleWidth=585",
-    "stock": 20,
+    "image": "https://www.sephora.fr/dw/image/v2/BCVW_PRD/on/demandware.static/-/Sites-masterCatalog_Sephora/default/dwf9bae036/images/hi-res/PID_principal/PID_principal_3277/P10047142_principal.jpg?q=75",    "stock": 20,
     "isNew": false,
     "isBestseller": false,
     "createdAt": "2026-12-02T10:00:00.000Z",
@@ -605,8 +603,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Rouge à lèvres couture au fini satiné confortable.",
       "en": "Couture lipstick with a comfortable satin finish."
     },
-    "image": "https://img.vuahanghieu.com/unsafe/0x0/left/top/smart/filters%3Aquality%2890%29/https%3A/admin.vuahanghieu.com/upload/news/content/2020/03/review-top-4-dong-son-dior-noi-tieng-nhat-va-cach-phan-biet-son-dior-that-gia-chuan-xac-jpg-1585122725-25032020145205.jpg",
-    "stock": 22,
+    "image": "https://apothecary.rs/27339-large_default/dior-rouge-dior-lipstick-n277-satin-finish-277-osee-35g.jpg",    "stock": 22,
     "isNew": false,
     "isBestseller": true,
     "createdAt": "2026-12-02T10:00:00.000Z",
