@@ -110,7 +110,11 @@ function loadDB(): DB {
   next.products = next.products.map((product) => {
     const seedProduct = seedProductsById.get(product.id)
     if (!seedProduct) return product
-    const refreshImage = forceRefreshImageIds.has(product.id) || outdatedCatalogueImages.has(product.image) || (product.image.startsWith('/api/product-image') && seedProduct.image !== product.image)
+    // Keep existing browser catalogues in sync with corrected seed photos, without
+    // removing products, changing prices, or touching customer-created products.
+    const refreshImage = forceRefreshImageIds.has(product.id)
+      || outdatedCatalogueImages.has(product.image)
+      || product.image !== seedProduct.image
     return {
       ...product,
       ...(refreshImage ? { image: seedProduct.image } : {}),
