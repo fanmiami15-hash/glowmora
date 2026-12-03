@@ -940,15 +940,6 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
     "image": "https://soldejaneiro.com/cdn/shop/files/01_SDJ_PPage_DTC_C62_240ML_OVERHEAD_RGB_1452X1452_222bd1a6-2a46-4d97-9101-d4c20edacc6c.jpg?v=1788866500&width=1200",
     "stock": 24, "isNew": true, "isBestseller": true, "createdAt": "2026-12-03T10:00:00.000Z", "demoRating": 4.8
   },
-  {
-    "id": "sol-de-janeiro-brazilian-bum-bum-cream-240-ml",
-    "name": "Brazilian Bum Bum Cream 240 ml",
-    "brand": "Sol de Janeiro",
-    "categoryId": "body",
-    "price": 48,
-    "description": {"fr": "Crème corps à absorption rapide qui hydrate et laisse la peau douce et lumineuse.", "en": "Fast-absorbing body cream that hydrates and leaves skin soft and radiant."},
-    "image": "https://soldejaneiro.com/cdn/shop/files/01_SDJ_PPage_DTC_BB_BC_240ML_OVERHEAD_RGB_1452X1452_cb5b3d96-578a-4163-8c34-8c815fc465eb.jpg?v=1788873312&width=1200",
-    "stock": 16, "isNew": false, "isBestseller": true, "createdAt": "2026-12-03T10:00:00.000Z", "demoRating": 4.9
-  },
+,
 
 ]
