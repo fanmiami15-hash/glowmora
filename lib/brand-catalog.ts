@@ -332,8 +332,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Une fragrance fruitée-florale douce et lumineuse.",
       "en": "A soft, luminous fruity-floral fragrance."
     },
-    "image": "https://www.chanel.com/images/t_one/w_0.51%2Ch_0.51%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1240/chance-eau-tendre-eau-de-toilette-spray-3-4fl-oz--packshot-default-126260-8827626952734.jpg",
-    "stock": 9,
+    "image": "https://www.chanel.com/images/w_0.51%2Ch_0.51%2Cc_crop/f_auto%2Cw_1920%2Ch_1920/chance-eau-tendre-eau-de-toilette-spray-3-4fl-oz--packshot-default-126320-9564890562590.jpg",    "stock": 9,
     "isNew": false,
     "isBestseller": true,
     "createdAt": "2026-12-02T10:00:00.000Z",
@@ -383,8 +382,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Soin visage luxueux pour nourrir et améliorer l’éclat de la peau.",
       "en": "Luxury face cream to nourish and improve skin radiance."
     },
-    "image": "https://media.sephora.eu/content/dam/digital/pim/published/C/CHANEL/652392/307800-media_swatch.jpg?scaleHeight=750&scaleMode=fit&scaleWidth=750",
-    "stock": 30,
+    "image": "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/C/CHANEL/652392/307800-media_swatch.jpg?scaleHeight=750&scaleMode=fit&scaleWidth=750",    "stock": 30,
     "isNew": false,
     "isBestseller": true,
     "createdAt": "2026-12-02T10:00:00.000Z",
@@ -417,8 +415,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Rouge à lèvres mat lumineux au confort longue durée.",
       "en": "Luminous matte lipstick with long-lasting comfort."
     },
-    "image": "https://www.chanel.com/images/t_one/w_0.51%2Ch_0.51%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1240/rouge-allure-velvet-luminous-matte-lip-colour-3-5g-58-rouge-vie-174058-8827623568302.jpg",
-    "stock": 11,
+    "image": "https://www.chanel.com/images/w_0.40%2Ch_0.40%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1920/rouge-allure-velvet-luminous-matte-lip-colour-549-rouge-vie-0-12oz--packshot-default-151549-9570545139742.jpg",    "stock": 11,
     "isNew": true,
     "isBestseller": false,
     "createdAt": "2026-12-02T10:00:00.000Z",
@@ -704,8 +701,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Soin à l’acide azélaïque pour lisser et illuminer le teint.",
       "en": "Azelaic acid treatment to smooth and brighten the look of skin."
     },
-    "image": "https://cosibella.cz/hpeciai/a1c7760f02c52f1379ddc0c9c709b48d/cze_pl_The-Ordinary-Azelaic-Acid-Suspension-10-Lehka-emulze-s-kyselinou-azelaovou-30-ml-766_6.webp",
-    "stock": 31,
+    "image": "https://e7cbb2c9-bb84-4880-8504-79f06f158221.svc.edge.scw.cloud/product/204923/detailsc.jpg",    "stock": 31,
     "isNew": false,
     "isBestseller": true,
     "createdAt": "2026-12-02T10:00:00.000Z",
@@ -755,8 +751,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Exfoliant puissant à utiliser avec précaution et selon les instructions.",
       "en": "Strong exfoliating solution to use carefully and as directed."
     },
-    "image": "https://media.sephora.eu/content/dam/digital/pim/published/T/THE_ORDINARY/P3921095/49606-media_principal.jpg",
-    "stock": 19,
+    "image": "https://ordinary.com.ua/images/detailed/24/the-ordinary-aha-30-bha-2-peeling-solution-kyslotnyi-piling-dlia-oblychchia-30-ml-63606568880988__b2c3c36d94_y64y-fb.png",    "stock": 19,
     "isNew": true,
     "isBestseller": true,
     "createdAt": "2026-12-02T10:00:00.000Z",
@@ -874,8 +869,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Hydratant teinté léger pour unifier subtilement le teint.",
       "en": "Light tinted moisturiser for a sheer, even-looking complexion."
     },
-    "image": "https://wellshop.pk/ws_admin/upload/rare-beauty-positive-light-tinted-moisturizer-spf-20---32n---1-oz-auth.png",
-    "stock": 35,
+    "image": "https://wellshop.pk/ws_admin/upload/rare-beauty-positive-light-tinted-moisturizer-spf-20---32n---1-oz-auth.png",    "stock": 35,
     "isNew": false,
     "isBestseller": false,
     "createdAt": "2026-12-02T10:00:00.000Z",
