@@ -108,6 +108,12 @@ export function ShopView({
           className={cn('w-full shrink-0 flex-col gap-7 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm lg:sticky lg:top-36 lg:flex lg:max-h-[calc(100vh-10rem)] lg:w-64 lg:self-start lg:overflow-y-auto', showFilters ? 'flex' : 'hidden')}
           aria-label={t('filters')}
         >
+          <div className="flex items-center justify-between border-b border-border pb-3">
+            <h2 className="font-serif text-xl">{t('filters')}</h2>
+            <span className="text-xs tabular-nums text-muted-foreground">
+              {cats.length + brands.length + (minPrice ? 1 : 0) + (maxPrice ? 1 : 0) + (minRating ? 1 : 0) + (promoOnly ? 1 : 0)}
+            </span>
+          </div>
           <div className="flex flex-col gap-2">
             <label htmlFor="shop-search" className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               {t('search')}
