@@ -950,14 +950,5 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
     "image": "https://soldejaneiro.com/cdn/shop/files/01_SDJ_PPage_DTC_BB_BC_240ML_OVERHEAD_RGB_1452X1452_cb5b3d96-578a-4163-8c34-8c815fc465eb.jpg?v=1788873312&width=1200",
     "stock": 16, "isNew": false, "isBestseller": true, "createdAt": "2026-12-03T10:00:00.000Z", "demoRating": 4.9
   },
-  {
-    "id": "rare-beauty-find-comfort-body-fragrance-mist",
-    "name": "Find Comfort Body & Hair Fragrance Mist",
-    "brand": "Rare Beauty",
-    "categoryId": "body",
-    "price": 28,
-    "description": {"fr": "Brume parfumée pour le corps et les cheveux aux notes fraîches de citron, jasmin et bois de cachemire.", "en": "Body and hair fragrance mist with fresh notes of lemon zest, jasmine and cashmere wood."},
-    "image": "https://image-optimizer-hk.production.sephora-asia.net/images/product_images/Rare_Body_Lotion1_2c6e8351e8eae772092b9d9f48e2e34dba55c6b4_1700709825.png",
-    "stock": 14, "isNew": true, "isBestseller": false, "createdAt": "2026-12-03T10:00:00.000Z", "demoRating": 4.5
-  }
+
 ]
