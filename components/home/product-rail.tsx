@@ -12,6 +12,7 @@ const FILTERS: Record<string, (p: Product) => boolean> = {
   bestsellers: (p) => p.isBestseller,
   new: (p) => p.isNew,
   sale: (p) => Boolean(p.oldPrice && p.oldPrice > p.price),
+  gifts: (p) => p.categoryId === 'gift-sets',
 }
 
 export function ProductRail({
