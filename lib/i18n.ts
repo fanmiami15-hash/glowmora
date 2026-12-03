@@ -5,7 +5,7 @@ import { useDB } from './store'
 import type { Lang, Localized } from './types'
 
 const fr = {
-  topbar: 'Livraison offerte dès 60 € d’achat · Échantillons offerts',
+  topbar: 'Livraison offerte dès 50 $ · Échantillons offerts',
   home: 'Accueil',
   shop: 'Boutique',
   allProducts: 'Tous les produits',
@@ -104,7 +104,7 @@ const fr = {
   reviewThanks: 'Merci pour votre avis !',
   productNotFound: 'Produit introuvable',
   backToShop: 'Retour à la boutique',
-  freeShippingNote: 'Livraison offerte dès 60 €',
+  freeShippingNote: 'Livraison offerte dès 50 $',
   authenticNote: 'Produits 100 % authentiques',
   returnsNote: 'Retours gratuits sous 30 jours',
   ratingRequired: 'Veuillez choisir une note.',
@@ -277,7 +277,7 @@ const fr = {
 export type TKey = keyof typeof fr
 
 const en: Record<TKey, string> = {
-  topbar: 'Free shipping on orders over €60 · Free samples',
+  topbar: 'Free shipping on orders over $50 · Free samples',
   home: 'Home',
   shop: 'Shop',
   allProducts: 'All products',
@@ -376,7 +376,7 @@ const en: Record<TKey, string> = {
   reviewThanks: 'Thank you for your review!',
   productNotFound: 'Product not found',
   backToShop: 'Back to shop',
-  freeShippingNote: 'Free shipping over €60',
+  freeShippingNote: 'Free shipping over $50',
   authenticNote: '100% authentic products',
   returnsNote: 'Free returns within 30 days',
   ratingRequired: 'Please choose a rating.',
