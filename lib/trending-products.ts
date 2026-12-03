@@ -64,8 +64,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Masques hydrogel au collagène pour un rituel soin nourrissant et repulpant.",
       "en": "Collagen hydrogel masks for a nourishing, plumping skincare ritual."
     },
-    "image": "https://static.sweetcare.com/img/prd/488/v-638895007200707716/biodance-025638e5_02.jpg",
-    "stock": 33,
+    "image": "https://cdn.kindlife.in/images/detailed/230/Gemini_Generated_Image_ydo0edydo0edydo0.png?t=1781761627",    "stock": 33,
     "isNew": false,
     "isBestseller": true,
     "createdAt": "2026-12-02T10:00:00.000Z",
@@ -183,8 +182,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Patch hydrocolloïde discret pour le soin localisé des imperfections.",
       "en": "Discreet hydrocolloid patches for targeted blemish care."
     },
-    "image": "https://magasiner.familiprix.com/medias/000000000000200059-754000000014100000000114436415-ml-ecomm-superZoom?context=bWFzdGVyfGltYWdlc3w5OTQ2NzB8aW1hZ2UvcG5nfGFEUTBMMmcxTVM4NU16a3dPREV6T1RNM05qazBMekF3TURBd01EQXdNREF3TURJd01EQTFPVjgzTlRRd01EQXdNREF3TVRReE1EQXdNREF3TURBeE1UUTBNelkwTVRWZmJXeGZaV052YlcxZmMzVndaWEphYjI5dHxlMDIyNjhjNjNmN2VlNjJkMjJjODc5ZmU5OGQ1MzI2NTQ0M2YyZDFjMDI3MTNlMWU2NmY5ODdjOTc4OTQ5ODAy",
-    "stock": 26,
+    "image": "https://dispatch.beauty-store.ma/media/wp/2026/08/MightyPatchheroTheoriginal_1.jpg",    "stock": 26,
     "isNew": true,
     "isBestseller": true,
     "createdAt": "2026-12-02T10:00:00.000Z",
@@ -302,8 +300,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Crème solaire légère SPF50+ au fini confortable pour le quotidien.",
       "en": "Lightweight SPF50+ sunscreen with a comfortable everyday finish."
     },
-    "image": "https://statics.docmorris.de/static/produkte/507XTZ1M/docmorris/ps300r/beauty-of-joseon-relief-sun-rice-probiotics-spf50--507XTZ1M-default-1783667956341313.jpeg",
-    "stock": 19,
+    "image": "https://kbeauty-maroc.com/cdn/shop/files/beauty-of-joseon-relief-sun-rice-probiotics-spf50-50ml.jpg?v=1782580400&width=3840",    "stock": 19,
     "isNew": false,
     "isBestseller": true,
     "createdAt": "2026-12-02T10:00:00.000Z",

@@ -74,6 +74,21 @@ function loadDB(): DB {
     ;(next as Record<keyof DB, unknown>)[key] = read(KEYS[key], DEFAULTS[key])
   }
   const seedProductsById = new Map(SEED_PRODUCTS.map((product) => [product.id, product]))
+  // Refresh the exact product photos requested for correction, including products already saved in browser localStorage.
+  const forceRefreshImageIds = new Set([
+    'chanel-chance-eau-tendre-eau-de-toilette',
+    'chanel-sublimage-la-cr-me',
+    'dior-rouge-dior-lipstick',
+    'the-ordinary-azelaic-acid-suspension-10',
+    'the-ordinary-aha-30-bha-2-peeling-solution',
+    'biodance-bio-collagen-real-deep-mask',
+    'hero-mighty-patch-original',
+    'beauty-of-joseon-relief-sun',
+    'cerave-foaming-facial-cleanser-236-ml',
+    'chanel-rouge-allure-velvet',
+    'dior-capture-totale-le-s-rum',
+    'rare-beauty-positive-light-tinted-moisturizer',
+  ])
   const outdatedCatalogueImages = new Set([
   "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
   "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=85",
@@ -92,7 +107,7 @@ function loadDB(): DB {
   next.products = next.products.map((product) => {
     const seedProduct = seedProductsById.get(product.id)
     if (!seedProduct) return product
-    const refreshImage = outdatedCatalogueImages.has(product.image) || (product.image.startsWith('/api/product-image') && seedProduct.image !== product.image)
+    const refreshImage = forceRefreshImageIds.has(product.id) || outdatedCatalogueImages.has(product.image) || (product.image.startsWith('/api/product-image') && seedProduct.image !== product.image)
     return {
       ...product,
       ...(refreshImage ? { image: seedProduct.image } : {}),
