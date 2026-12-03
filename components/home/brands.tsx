@@ -22,7 +22,7 @@ export function Brands() {
       <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-4 sm:grid-cols-3 md:gap-4 lg:grid-cols-6 md:px-6">
         {FEATURED_BRANDS.map((brand) => (
           <li key={brand.name}>
-            <Link href={'/shop?brand=' + encodeURIComponent(brand.name)} aria-label={'Shop ' + brand.name} className="group flex h-24 items-center justify-center rounded-lg border border-border bg-card p-5 shadow-sm transition-colors hover:border-foreground/40 hover:bg-background sm:h-28">
+            <Link href={'/shop?brand=' + encodeURIComponent(brand.name)} aria-label={'Shop ' + brand.name} className="group flex h-24 items-center justify-center rounded-lg border border-border bg-white p-5 shadow-sm transition-colors hover:border-foreground/40 hover:bg-background sm:h-28">
               <img src={brand.logo} alt={brand.alt} loading="lazy" decoding="async" className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.03]" />
             </Link>
           </li>
