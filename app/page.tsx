@@ -1,4 +1,5 @@
 import { Hero } from '@/components/home/hero'
+import { WelcomePopup } from '@/components/home/welcome-popup'
 import { Benefits } from '@/components/home/benefits'
 import { Brands } from '@/components/home/brands'
 import { CategoriesGrid } from '@/components/home/categories-grid'
@@ -10,6 +11,7 @@ import { FaqSection, Newsletter } from '@/components/home/faq-newsletter'
 export default function HomePage() {
   return (
     <>
+      <WelcomePopup />
       <Hero />
       <Benefits />
       <Brands />
