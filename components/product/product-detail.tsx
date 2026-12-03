@@ -9,6 +9,7 @@ import { PageLoading, PageMessage } from '@/components/page-state'
 import { ProductCard } from '@/components/product-card'
 import { Stars } from '@/components/stars'
 import { ReviewSection } from '@/components/product/review-section'
+import { ProductImage } from '@/components/product/product-image'
 import { formatPrice, useT } from '@/lib/i18n'
 import { addToCart, getDisplayRating, useDB, useHydrated } from '@/lib/store'
 
@@ -52,8 +53,8 @@ export function ProductDetail({ id }: { id: string }) {
       </nav>
 
       <div className="grid gap-10 md:grid-cols-2 lg:gap-16">
-        <div className="relative aspect-square overflow-hidden bg-muted animate-in fade-in duration-700">
-          <img src={product.image || '/placeholder.svg'} alt={product.name} className="size-full object-cover" />
+        <div className="glow-product-media relative aspect-square overflow-hidden rounded-sm bg-[#f7f4ef] animate-in fade-in duration-500">
+          <ProductImage src={product.image} alt={product.name} className="size-full object-contain p-5 md:p-8" />
           {discount > 0 ? (
             <span className="absolute left-4 top-4 bg-foreground px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-background">-{discount}%</span>
           ) : null}

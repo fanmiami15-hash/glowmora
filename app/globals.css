@@ -294,3 +294,17 @@
 @media (prefers-reduced-motion: reduce) {
   .brands-track { animation: none !important; }
 }
+
+
+/* Product packshots stay visible and consistent in both themes. */
+.glow-product-media {
+  background: #f7f4ef;
+  isolation: isolate;
+}
+.glow-product-media img {
+  display: block;
+  background: transparent;
+}
+.dark .glow-product-media {
+  background: #f7f4ef;
+}

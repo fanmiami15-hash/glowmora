@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { ShoppingBag } from 'lucide-react'
+import { ProductImage } from '@/components/product/product-image'
 import { toast } from 'sonner'
 import { Stars } from '@/components/stars'
 import { formatPrice, useT } from '@/lib/i18n'
@@ -20,15 +21,13 @@ export function ProductCard({ product }: { product: Product }) {
     <article className="glow-product-card group flex flex-col">
       <Link
         href={`/product/${product.id}`}
-        className="relative block aspect-square overflow-hidden bg-muted"
+        className="glow-product-media relative block aspect-square overflow-hidden rounded-sm bg-[#f7f4ef]"
         aria-label={product.name}
       >
-        <img
-          src={product.image || '/placeholder.svg'}
+        <ProductImage
+          src={product.image}
           alt={product.name}
-          loading="lazy"
-          decoding="async"
-          className="glow-product-image size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
+          className="glow-product-image size-full object-contain p-3 transition-transform duration-300 ease-out group-hover:scale-[1.025] sm:p-5"
         />
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
           {product.categoryId === 'gift-sets' ? (
