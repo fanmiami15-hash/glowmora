@@ -2,6 +2,7 @@ import type { Category, Product, Review, User } from './types'
 import { LEGACY_PRODUCTS } from './legacy-products'
 import { BRAND_CATALOG_PRODUCTS } from './brand-catalog'
 import { TRENDING_PRODUCTS } from './trending-products'
+import { SEPHORA_BESTSELLER_PRODUCTS } from './sephora-bestsellers'
 import { TRENDING_REVIEWS } from './trending-reviews'
 
 export const ADMIN_EMAIL = 'admin@gmail.com'
@@ -158,6 +159,7 @@ export const SEED_PRODUCTS: Product[] = [
   ...BRAND_CATALOG_PRODUCTS,
   ...LEGACY_PRODUCTS,
   ...TRENDING_PRODUCTS,
+  ...SEPHORA_BESTSELLER_PRODUCTS,
 ]
 
 const r = (
