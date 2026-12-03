@@ -27,7 +27,8 @@ export function ProductCard({ product }: { product: Product }) {
           src={product.image || '/placeholder.svg'}
           alt={product.name}
           loading="lazy"
-          className="glow-product-image size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          decoding="async"
+          className="glow-product-image size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
         />
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
           {product.categoryId === 'gift-sets' ? (
@@ -53,8 +54,8 @@ export function ProductCard({ product }: { product: Product }) {
         ) : null}
       </Link>
 
-      <div className="mt-4 flex flex-1 flex-col gap-1">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+      <div className="mt-3 flex flex-1 flex-col gap-1 sm:mt-4">
+        <p className="text-[10px] uppercase tracking-[0.16em] sm:text-[11px] text-muted-foreground">
           {product.brand}
           {category ? <span className="sr-only"> · {l(category.name)}</span> : null}
         </p>
@@ -82,7 +83,7 @@ export function ProductCard({ product }: { product: Product }) {
             addToCart(product.id)
             toast.success(t('added'), { description: product.name })
           }}
-          className="mt-3 inline-flex h-10 items-center justify-center gap-2 border border-foreground text-xs font-semibold uppercase tracking-widest transition-colors hover:bg-foreground hover:text-background disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-foreground"
+          className="mt-3 inline-flex h-9 items-center justify-center gap-2 border border-foreground text-xs font-semibold uppercase tracking-widest transition-colors hover:bg-foreground hover:text-background disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-foreground"
         >
           <ShoppingBag className="size-4" aria-hidden="true" />
           {soldOut ? t('outOfStock') : t('addToCart')}

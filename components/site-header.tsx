@@ -53,12 +53,12 @@ export function SiteHeader() {
   const iconBtn = 'relative inline-flex size-10 items-center justify-center rounded-full transition-colors hover:bg-muted'
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm">
       <div className="bg-foreground px-4 py-2 text-center text-[11px] uppercase tracking-[0.2em] text-background">
         {t('topbar')}
       </div>
 
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 md:h-20 md:gap-6 md:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-4 md:h-[4.5rem] md:gap-6 md:px-6">
         <button type="button" className={cn(iconBtn, 'lg:hidden')} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? t('closeMenu') : t('menu')}>
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
@@ -118,12 +118,12 @@ export function SiteHeader() {
       </div>
 
       <nav aria-label={t('shop')} className="hidden border-t lg:block">
-        <ul className="mx-auto flex max-w-7xl items-center justify-center gap-8 px-6">
+        <ul className="mx-auto flex max-w-7xl items-center justify-start gap-6 overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:justify-center">
           {navLinks.map((link) => (
-            <li key={link.href}>
+            <li key={link.href} className="shrink-0">
               <Link
                 href={link.href}
-                className="relative block py-3 text-xs font-medium uppercase tracking-[0.18em] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-foreground after:transition-transform hover:after:scale-x-100"
+                className="relative block whitespace-nowrap py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-foreground after:transition-transform hover:after:scale-x-100"
               >
                 {link.label}
               </Link>
@@ -139,12 +139,12 @@ export function SiteHeader() {
         </ul>
       </nav>
 
-      <div className="border-t px-4 py-3 md:hidden">{searchForm('search-mobile')}</div>
+      <div className="border-t border-border px-4 py-2.5 md:hidden">{searchForm('search-mobile')}</div>
 
       {open ? (
         <div className="border-t bg-background lg:hidden animate-in slide-in-from-top-2 fade-in duration-200">
           <nav aria-label={t('menu')} className="mx-auto max-w-7xl px-4 py-4">
-            <ul className="flex flex-col">
+            <ul className="flex max-h-[60vh] flex-col overflow-y-auto">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} onClick={() => setOpen(false)} className="block border-b py-3 text-sm uppercase tracking-widest">
