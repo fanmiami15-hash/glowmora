@@ -4,7 +4,15 @@ import { useState } from 'react'
 import { ImageOff } from 'lucide-react'
 
 export function ProductImage({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
+  const [useProxy, setUseProxy] = useState(false)
   const [failed, setFailed] = useState(false)
+
+  // Some product hosts reject direct hotlinking; retry through a lightweight image proxy.
+  // Also remove malformed encoded quote characters found in a few legacy catalogue URLs.
+  const cleanSrc = src?.replace(/%27/gi, '')
+  const imageSrc = useProxy && cleanSrc
+    ? `https://images.weserv.nl/?url=${encodeURIComponent(cleanSrc.replace(/^https?:\/\//, ''))}&output=webp`
+    : cleanSrc
 
   if (failed || !src) {
     return (
@@ -19,11 +27,15 @@ export function ProductImage({ src, alt, className = '' }: { src: string; alt: s
 
   return (
     <img
-      src={src}
+      src={imageSrc}
       alt={alt}
       loading="lazy"
       decoding="async"
-      onError={() => setFailed(true)}
+      referrerPolicy="no-referrer"
+      onError={() => {
+        if (!useProxy) setUseProxy(true)
+        else setFailed(true)
+      }}
       className={className}
     />
   )
