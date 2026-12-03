@@ -208,7 +208,7 @@ export function getDisplayRating(reviews: Review[], productId: string, fallback 
   return { avg, count: samples.length, isSample: samples.length > 0 || fallback > 0 }
 }
 
-export const FREE_SHIPPING_THRESHOLD = 60
+export const FREE_SHIPPING_THRESHOLD = 50
 export const SHIPPING_FEE = 5.9
 
 export function getCartLines(state: DB) {
