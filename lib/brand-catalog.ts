@@ -869,8 +869,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Hydratant teinté léger pour unifier subtilement le teint.",
       "en": "Light tinted moisturiser for a sheer, even-looking complexion."
     },
-    "image": "https://wellshop.pk/ws_admin/upload/rare-beauty-positive-light-tinted-moisturizer-spf-20---32n---1-oz-auth.png",    "stock": 35,
-    "isNew": false,
+    "image": "https://media.ulta.com/i/ulta/2647924?fmt=auto&h=1080&w=1080",    "isNew": false,
     "isBestseller": false,
     "createdAt": "2026-12-02T10:00:00.000Z",
     "demoRating": 4.7
