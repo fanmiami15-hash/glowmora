@@ -19,7 +19,8 @@ export function CategoriesGrid() {
                 src={c.image || '/placeholder.svg'}
                 alt=""
                 loading="lazy"
-                className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
+                decoding="async"
+                className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4 text-white">
