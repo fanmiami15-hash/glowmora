@@ -16,6 +16,7 @@ export default function HomePage() {
       <Benefits />
       <Brands />
       <CategoriesGrid />
+      <ProductRail kind="gifts" title="giftPacksTitle" subtitle="giftPacksSubtitle" href="/shop?category=gift-sets" />
       <ProductRail kind="bestsellers" title="bestsellersTitle" subtitle="bestsellersSubtitle" href="/shop?sort=rating" />
       <PromoBanner />
       <ProductRail kind="new" title="newTitle" subtitle="newSubtitle" href="/shop?sort=newest" />
