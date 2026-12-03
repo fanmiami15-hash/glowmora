@@ -73,6 +73,8 @@ function loadDB(): DB {
   for (const key of Object.keys(KEYS) as (keyof DB)[]) {
     ;(next as Record<keyof DB, unknown>)[key] = read(KEYS[key], DEFAULTS[key])
   }
+  const savedCategoryIds = new Set(next.categories.map((category) => category.id))
+  next.categories = [...next.categories, ...SEED_CATEGORIES.filter((category) => !savedCategoryIds.has(category.id))]
   const seedProductsById = new Map(SEED_PRODUCTS.map((product) => [product.id, product]))
   // Refresh the exact product photos requested for correction, including products already saved in browser localStorage.
   const forceRefreshImageIds = new Set([
