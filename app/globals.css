@@ -280,3 +280,17 @@
 .dark input, .dark select, .dark textarea { color: var(--foreground); }
 .dark input::placeholder, .dark textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 .dark .glow-product-card button { border-color: var(--border); }
+
+
+/* Lightweight layout refinements */
+.glow-product-card { transition: transform .2s ease; }
+.glow-product-image { will-change: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .glow-product-card:hover { transform: translateY(-3px); }
+}
+@media (max-width: 767px) {
+  .glow-product-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brands-track { animation: none !important; }
+}
