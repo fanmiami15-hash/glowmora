@@ -105,11 +105,11 @@ export function ShopView({
 
       <div className="flex flex-col gap-8 lg:flex-row">
         <aside
-          className={cn('w-full shrink-0 flex-col gap-7 rounded-sm border border-[#e9dfd2] bg-[#fbf8f3] p-5 shadow-[0_8px_30px_rgba(65,48,30,0.04)] lg:sticky lg:top-36 lg:flex lg:w-64 lg:self-start', showFilters ? 'flex' : 'hidden')}
+          className={cn('w-full shrink-0 flex-col gap-7 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm lg:sticky lg:top-36 lg:flex lg:max-h-[calc(100vh-10rem)] lg:w-64 lg:self-start lg:overflow-y-auto', showFilters ? 'flex' : 'hidden')}
           aria-label={t('filters')}
         >
           <div className="flex flex-col gap-2">
-            <label htmlFor="shop-search" className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6c5944]">
+            <label htmlFor="shop-search" className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               {t('search')}
             </label>
             <div className="relative">
@@ -119,7 +119,7 @@ export function ShopView({
           </div>
 
           <fieldset className="flex flex-col gap-2.5">
-            <legend className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6c5944]">{t('category')}</legend>
+            <legend className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{t('category')}</legend>
             {categories.map((c) => (
               <label key={c.id} className="flex cursor-pointer items-center gap-3 text-sm">
                 <input type="checkbox" className={checkbox} checked={cats.includes(c.id)} onChange={() => toggle(cats, c.id, setCats)} />
@@ -169,19 +169,19 @@ export function ShopView({
             {t('onSaleOnly')}
           </label>
 
-          <button type="button" onClick={reset} className="h-10 border border-[#d9cbb9] bg-white text-xs font-semibold uppercase tracking-[0.2em] text-[#705c44] transition-colors hover:bg-[#eee5d8]">
+          <button type="button" onClick={reset} className="h-10 border border-border bg-background text-xs font-semibold uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-muted">
             {t('resetFilters')}
           </button>
         </aside>
 
         <section className="min-w-0 flex-1" aria-live="polite">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#e9dfd2] pb-4">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setShowFilters((s) => !s)}
                 aria-expanded={showFilters}
-                className="inline-flex h-10 items-center gap-2 border border-[#d9cbb9] bg-[#f5efe6] px-4 text-xs font-semibold uppercase tracking-widest text-[#6f5c45] transition hover:bg-[#ebe0d1] lg:hidden"
+                className="inline-flex h-10 items-center gap-2 border border-border bg-secondary px-4 text-xs font-semibold uppercase tracking-widest text-secondary-foreground transition hover:bg-muted lg:hidden"
               >
                 {showFilters ? <X className="size-4" /> : <SlidersHorizontal className="size-4" />}
                 {showFilters ? t('hideFilters') : t('showFilters')}
