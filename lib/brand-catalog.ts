@@ -908,4 +908,36 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
     "createdAt": "2026-12-02T10:00:00.000Z",
     "demoRating": 4.3
   }
+
+  ,
+  {
+    "id": "olaplex-no-4-bond-maintenance-shampoo",
+    "name": "No.4 Bond Maintenance Strengthening Shampoo 250 ml",
+    "brand": "Olaplex",
+    "categoryId": "haircare",
+    "price": 34,
+    "description": {"fr": "Shampooing fortifiant conçu pour nettoyer en douceur, hydrater et aider à réduire la casse.", "en": "Strengthening shampoo designed to gently cleanse, hydrate and help reduce breakage."},
+    "image": "https://olaplex.com/cdn/shop/files/2026_No4_250ML_Product_Packshot_01_GBL_1440x1440_1.png?v=1784068303",
+    "stock": 18, "isNew": true, "isBestseller": true, "createdAt": "2026-12-03T10:00:00.000Z", "demoRating": 4.7
+  },
+  {
+    "id": "sol-de-janeiro-milky-leave-in-conditioner-cheirosa-62",
+    "name": "Brazilian Joia Milky Leave-In Conditioner 210 ml",
+    "brand": "Sol de Janeiro",
+    "categoryId": "haircare",
+    "price": 30,
+    "description": {"fr": "Soin sans rinçage léger qui aide à lisser les frisottis, hydrater et protéger de la chaleur.", "en": "Lightweight leave-in treatment that helps smooth frizz, hydrate and protect from heat."},
+    "image": "https://soldejaneiro.com/cdn/shop/files/01_SDJ_PPage_DTC_LEAVE-IN-CONDITIONER_C62_210ML_OVERHEAD_RGB_1452X1452_5bac0e24-62a0-4848-bf77-857c3ae2325b.jpg?v=1788858459&width=1200",
+    "stock": 20, "isNew": true, "isBestseller": true, "createdAt": "2026-12-03T10:00:00.000Z", "demoRating": 4.8
+  },
+  {
+    "id": "sol-de-janeiro-cheirosa-62-perfume-mist",
+    "name": "Cheirosa 62 Perfume Mist 240 ml",
+    "brand": "Sol de Janeiro",
+    "categoryId": "body",
+    "price": 39,
+    "description": {"fr": "Brume parfumée pour le corps et les cheveux aux notes de pistache, caramel salé et vanille.", "en": "Body and hair fragrance mist with pistachio, salted caramel and vanilla notes."},
+    "image": "https://soldejaneiro.com/cdn/shop/files/01_SDJ_PPage_DTC_C62_240ML_OVERHEAD_RGB_1452X1452_222bd1a6-2a46-4d97-9101-d4c20edacc6c.jpg?v=1788866500&width=1200",
+    "stock": 24, "isNew": true, "isBestseller": true, "createdAt": "2026-12-03T10:00:00.000Z", "demoRating": 4.8
+  },
 ]

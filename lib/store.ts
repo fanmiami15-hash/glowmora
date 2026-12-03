@@ -88,6 +88,7 @@ function loadDB(): DB {
     'chanel-rouge-allure-velvet',
     'dior-capture-totale-le-s-rum',
     'rare-beauty-positive-light-tinted-moisturizer',
+    'sol-de-janeiro-brazilian-bum-bum-cream',
   ])
   const outdatedCatalogueImages = new Set([
   "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",

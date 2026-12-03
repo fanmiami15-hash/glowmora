@@ -316,7 +316,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Crème corps nourrissante au parfum gourmand et chaleureux.",
       "en": "Nourishing body cream with a warm, gourmand scent."
     },
-    "image": "https://kvepalusala.lt/images/products/PCkCmHl2a31qRVrsaC20260213034042.jpg",
+    "image": "https://soldejaneiro.com/cdn/shop/files/01_SDJ_PPage_DTC_BB_BC_240ML_OVERHEAD_RGB_1452X1452_cb5b3d96-578a-4163-8c34-8c815fc465eb.jpg?v=1788873312&width=1200",
     "stock": 26,
     "isNew": false,
     "isBestseller": true,

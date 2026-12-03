@@ -246,3 +246,37 @@
 @media (prefers-reduced-motion: reduce) {
   .welcome-modal { animation: none !important; }
 }
+
+
+/* Warm, high-contrast dark theme across Glowmora */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.16 0.012 65);
+  --foreground: oklch(0.94 0.012 78);
+  --card: oklch(0.205 0.014 65);
+  --card-foreground: oklch(0.94 0.012 78);
+  --popover: oklch(0.22 0.014 65);
+  --popover-foreground: oklch(0.94 0.012 78);
+  --primary: oklch(0.82 0.035 75);
+  --primary-foreground: oklch(0.19 0.012 65);
+  --secondary: oklch(0.27 0.016 65);
+  --secondary-foreground: oklch(0.91 0.012 78);
+  --muted: oklch(0.245 0.014 65);
+  --muted-foreground: oklch(0.72 0.015 75);
+  --accent: oklch(0.29 0.018 65);
+  --accent-foreground: oklch(0.94 0.012 78);
+  --border: oklch(0.34 0.014 65);
+  --input: oklch(0.31 0.014 65);
+  --ring: oklch(0.72 0.06 78);
+  --sidebar: oklch(0.19 0.014 65);
+  --sidebar-foreground: oklch(0.94 0.012 78);
+  --sidebar-primary: oklch(0.78 0.07 78);
+  --sidebar-primary-foreground: oklch(0.18 0.012 65);
+  --sidebar-accent: oklch(0.27 0.016 65);
+  --sidebar-accent-foreground: oklch(0.94 0.012 78);
+  --sidebar-border: oklch(0.34 0.014 65);
+  --sidebar-ring: oklch(0.72 0.06 78);
+}
+.dark input, .dark select, .dark textarea { color: var(--foreground); }
+.dark input::placeholder, .dark textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
+.dark .glow-product-card button { border-color: var(--border); }
