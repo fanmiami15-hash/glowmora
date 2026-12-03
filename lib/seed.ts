@@ -3,6 +3,7 @@ import { LEGACY_PRODUCTS } from './legacy-products'
 import { BRAND_CATALOG_PRODUCTS } from './brand-catalog'
 import { TRENDING_PRODUCTS } from './trending-products'
 import { SEPHORA_BESTSELLER_PRODUCTS } from './sephora-bestsellers'
+import { GIFT_PACK_PRODUCTS } from './gift-packs'
 import { TRENDING_REVIEWS } from './trending-reviews'
 
 export const ADMIN_EMAIL = 'admin@gmail.com'
@@ -44,6 +45,12 @@ export const SEED_CATEGORIES: Category[] = [
     name: { fr: 'Cheveux', en: 'Haircare' },
     description: { fr: 'Soins réparateurs pour des cheveux sublimes.', en: 'Repairing care for beautiful hair.' },
     image: '/images/cat-haircare.png',
+  },
+  {
+    id: 'gift-sets',
+    name: { fr: 'Pack Cadeaux', en: 'Gift Sets' },
+    description: { fr: 'Des coffrets beauté prêts à offrir, pour chaque occasion.', en: 'Gift-ready beauty sets for every occasion.' },
+    image: 'https://www.sephora.com/productimages/sku/s2205417-main-zoom.jpg?imwidth=1200',
   },
   {
     id: 'body',
@@ -160,6 +167,7 @@ export const SEED_PRODUCTS: Product[] = [
   ...LEGACY_PRODUCTS,
   ...TRENDING_PRODUCTS,
   ...SEPHORA_BESTSELLER_PRODUCTS,
+  ...GIFT_PACK_PRODUCTS,
 ]
 
 const r = (

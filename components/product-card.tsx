@@ -30,6 +30,11 @@ export function ProductCard({ product }: { product: Product }) {
           className="glow-product-image size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
+          {product.categoryId === 'gift-sets' ? (
+            <span className="inline-flex items-center gap-1 bg-[#f4e8dc] px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#604633] shadow-sm">
+              {t('giftPackBadge')}
+            </span>
+          ) : null}
           {product.isNew ? (
             <span className="bg-background px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-foreground">
               {t('new')}
