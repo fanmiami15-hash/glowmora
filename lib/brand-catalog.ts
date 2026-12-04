@@ -801,7 +801,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Brume fixatrice hydratante pour rafraîchir et préparer la peau.",
       "en": "Hydrating setting mist to refresh and prep the skin."
     },
-    "image": "https://down-id.img.susercontent.com/file/id-11134207-7qul3-lh8wk50nfsa43d",
+    "image": "https://media.ulta.com/i/ulta/2647808?fmt=auto&h=1200&w=1200",
     "stock": 40,
     "isNew": false,
     "isBestseller": true,
@@ -852,7 +852,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Bronzer crème facile à estomper pour réchauffer le teint.",
       "en": "Blendable cream bronzer stick to warm up the complexion."
     },
-    "image": "https://down-id.img.susercontent.com/file/id-11134207-7r98o-ln2usqg0cu7124",
+    "image": "https://media.ulta.com/i/ulta/2648251?fmt=auto&h=1200&w=1200",
     "stock": 28,
     "isNew": false,
     "isBestseller": true,

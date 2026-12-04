@@ -94,6 +94,8 @@ function loadDB(): DB {
     'cerave-foaming-facial-cleanser-236-ml',
     'cerave-sa-smoothing-cleanser-236-ml',
     'cerave-eye-repair-cream',
+    'rare-beauty-always-an-optimist-4-in-1-mist',
+    'rare-beauty-warm-wishes-effortless-bronzer-stick',
     'cerave-hydrating-cleanser',
     'chanel-rouge-allure-velvet',
     'dior-capture-totale-le-s-rum',
