@@ -382,7 +382,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Soin visage luxueux pour nourrir et améliorer l’éclat de la peau.",
       "en": "Luxury face cream to nourish and improve skin radiance."
     },
-    "image": "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/C/CHANEL/652392/307800-media_swatch.jpg?scaleHeight=750&scaleMode=fit&scaleWidth=750",    "stock": 30,
+    "image": "https://www.chanel.com/images/t_one/w_0.43%2Ch_0.43%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1920/1-7oz--packshot-default-147555-9541430083614.jpg",    "stock": 30,
     "isNew": false,
     "isBestseller": true,
     "createdAt": "2026-12-02T10:00:00.000Z",
