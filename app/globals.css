@@ -296,32 +296,37 @@
 }
 
 
-/* Soft beige product studio: blend away white photo squares and add gentle depth. */
+/* Seamless warm-beige product studio with realistic depth. */
 .glow-product-media {
-  background: #f6f1ea !important;
+  background: radial-gradient(ellipse at 50% 42%, #fbf8f3 0%, #f6f0e7 68%, #f2eadf 100%) !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
   isolation: isolate;
   position: relative;
+  overflow: hidden;
 }
 .glow-product-media img {
   display: block;
-  background: transparent;
+  background: transparent !important;
   object-position: center;
   image-rendering: auto;
   backface-visibility: hidden;
   transform: translateZ(0);
   mix-blend-mode: multiply;
   transform-origin: center;
-  filter: drop-shadow(0 11px 9px rgb(67 49 31 / 17%)) drop-shadow(0 3px 3px rgb(67 49 31 / 9%));
+  filter: drop-shadow(0 15px 12px rgb(67 49 31 / 20%)) drop-shadow(0 4px 4px rgb(67 49 31 / 11%)) contrast(1.025) saturate(1.025);
 }
 .glow-product-media img.glow-product-image {
-  transition: filter .3s ease;
+  transition: filter .3s ease, transform .3s ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .glow-product-card:hover .glow-product-media img.glow-product-image {
-    filter: drop-shadow(0 13px 10px rgb(67 49 31 / 19%));
+    filter: drop-shadow(0 18px 14px rgb(67 49 31 / 23%)) drop-shadow(0 5px 5px rgb(67 49 31 / 12%)) contrast(1.025) saturate(1.025);
+    transform: translateY(-2px) translateZ(0);
   }
 }
 .dark .glow-product-media {
-  background: #f6f1ea !important;
+  background: radial-gradient(ellipse at 50% 42%, #fbf8f3 0%, #f6f0e7 68%, #f2eadf 100%) !important;
 }
 .dark .glow-product-media img { mix-blend-mode: multiply; }
