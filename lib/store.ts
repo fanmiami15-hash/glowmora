@@ -94,6 +94,9 @@ function loadDB(): DB {
     'dior-capture-totale-le-s-rum',
     'rare-beauty-positive-light-tinted-moisturizer',
     'sol-de-janeiro-brazilian-bum-bum-cream',
+    'cerave-facial-moisturising-lotion-pm',
+    'cerave-am-facial-moisturising-lotion-spf-30',
+    'cerave-resurfacing-retinol-serum',
   ])
   const outdatedCatalogueImages = new Set([
   "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
@@ -113,7 +116,7 @@ function loadDB(): DB {
   next.products = next.products.map((product) => {
     const seedProduct = seedProductsById.get(product.id)
     if (!seedProduct) return product
-    const refreshImage = giftPackImageIds.has(product.id) || forceRefreshImageIds.has(product.id) || outdatedCatalogueImages.has(product.image) || (product.image.startsWith('/api/product-image') && seedProduct.image !== product.image)
+    const refreshImage = giftPackImageIds.has(product.id) || forceRefreshImageIds.has(product.id) || outdatedCatalogueImages.has(product.image) || (product.image.startsWith('https://www.sephora.com/productimages/sku/') && seedProduct.image.startsWith('https://www.sephora.com/productimages/sku/') && product.image !== seedProduct.image) || (product.image.startsWith('/api/product-image') && seedProduct.image !== product.image)
     return {
       ...product,
       ...(refreshImage ? { image: seedProduct.image } : {}),
