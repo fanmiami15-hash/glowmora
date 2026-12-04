@@ -62,7 +62,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Lotion visage légère pour hydrater et soutenir la barrière cutanée pendant la nuit.",
       "en": "Lightweight night facial lotion to hydrate and support the skin barrier."
     },
-    "image": "https://www.cerave.co.uk/skincare/moisturisers/%27/-/media/project/loreal/brand-sites/cerave/emea/uk/products/pm-facial-moisturising-lotion-52ml/pm-moisturising-lotion-52ml-1-lg.jpg?hash=1E362F5C45661ADDE91C5655C32FD7E6%27&rev=-1%3Fw%3D800",
+    "image": "https://www.cerave.co.uk/skincare/moisturisers/-/media/project/loreal/brand-sites/cerave/emea/uk/products/pm-facial-moisturising-lotion-52ml/pm-moisturising-lotion-52ml-1-lg.jpg?hash=1E362F5C45661ADDE91C5655C32FD7E6&rev=-1&w=800",
     "stock": 29,
     "isNew": false,
     "isBestseller": false,
@@ -79,7 +79,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Hydratant de jour avec protection solaire SPF 30.",
       "en": "Daily moisturiser with SPF 30 sun protection."
     },
-    "image": "https://www.cerave.co.uk/skincare/moisturisers/%27/-/media/project/loreal/brand-sites/cerave/emea/uk/products/spf30/spf-30--08-05/spf-30-1-lg.jpg?hash=26C04E6637B774AE8BD5D991F2DFF51D%27&rev=9d3c1145d1484bb78c15ebe504b8a229%3Fw%3D800",
+    "image": "https://www.cerave.co.uk/skincare/moisturisers/-/media/project/loreal/brand-sites/cerave/emea/uk/products/spf30/spf-30--08-05/spf-30-1-lg.jpg?hash=26C04E6637B774AE8BD5D991F2DFF51D&rev=9d3c1145d1484bb78c15ebe504b8a229&w=800",
     "stock": 36,
     "isNew": true,
     "isBestseller": true,
@@ -96,7 +96,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Sérum au rétinol pour améliorer l’apparence des marques post-imperfections.",
       "en": "Retinol serum to improve the look of post-blemish marks."
     },
-    "image": "https://www.cerave.com/skincare/facial-serums/%27/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/serums/resurfacing-retinol-serum/cerave_resurfacing_retinol-serum-pump-700x875-v1.jpg?hash=C244719962BAA5AC013200D8D6CBC9AA%27&rev=5aac395445f048e487237a2fc997f882&w=800",
+    "image": "https://www.cerave.com/skincare/facial-serums/-/media/project/loreal/brand-sites/cerave/americas/us/skincare/serums/resurfacing-retinol-serum/cerave_resurfacing_retinol-serum-pump-700x875-v1.jpg?hash=C244719962BAA5AC013200D8D6CBC9AA&rev=5aac395445f048e487237a2fc997f882&w=800",
     "stock": 10,
     "isNew": false,
     "isBestseller": true,
@@ -734,7 +734,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Sérum peptidique pour cibler plusieurs signes visibles du vieillissement.",
       "en": "Peptide serum targeting multiple visible signs of ageing."
     },
-    "image": "https://www.sephora.com/productimages/sku/s2627198-main-zoom.jpg?imwidth=2000",
+    "image": "https://www.sephora.com/productimages/sku/s2627198-main-zoom.jpg?imwidth=315",
     "stock": 12,
     "isNew": false,
     "isBestseller": true,
