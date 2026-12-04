@@ -6,6 +6,8 @@ export interface Category {
   name: Localized
   description: Localized
   image: string
+  /** Verified alternate gallery image, used for hover/touch previews. */
+  secondaryImage?: string
 }
 
 export interface Product {
@@ -17,6 +19,8 @@ export interface Product {
   oldPrice?: number
   description: Localized
   image: string
+  /** Optional verified alternate image for product-card hover/tap previews. */
+  secondaryImage?: string
   stock: number
   isNew: boolean
   isBestseller: boolean
