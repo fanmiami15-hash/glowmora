@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useState } from 'react'
 import { ShoppingBag } from 'lucide-react'
 import { ProductImage } from '@/components/product/product-image'
 import { toast } from 'sonner'
@@ -11,6 +12,14 @@ import type { Product } from '@/lib/types'
 
 export function ProductCard({ product }: { product: Product }) {
   const { t, l, lang } = useT()
+  const [showSecondary, setShowSecondary] = useState(false)
+  // Sephora's gallery uses alt01-zoom for its first alternate product image.
+  // Other catalogues can provide a verified secondaryImage explicitly.
+  const secondaryImage = product.secondaryImage || (
+    /-main-zoom\.(?:jpg|jpeg|png|webp)(?:\?|$)/i.test(product.image)
+      ? product.image.replace(/-main-zoom(?=\.(?:jpg|jpeg|png|webp)(?:\?|$))/i, '-alt01-zoom')
+      : ''
+  )
   const { reviews, categories } = useDB()
   const { avg: displayedRating, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 4.5)
   const category = categories.find((c) => c.id === product.categoryId)
@@ -19,16 +28,39 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="glow-product-card group flex flex-col">
-      <Link
-        href={`/product/${product.id}`}
-        className="glow-product-media relative block aspect-square overflow-hidden rounded-sm bg-[#f7f4ef]"
-        aria-label={product.name}
-      >
-        <ProductImage
-          src={product.image}
-          alt={product.name}
-          className="glow-product-image size-full object-contain p-3 transition-transform duration-300 ease-out group-hover:scale-[1.025] sm:p-5"
-        />
+      <div className="glow-product-media relative aspect-square overflow-hidden rounded-sm bg-[#f7f4ef]">
+        <Link
+          href={`/product/${product.id}`}
+          className="absolute inset-0 block"
+          aria-label={product.name}
+        >
+          <ProductImage
+            src={product.image}
+            alt={product.name}
+            className={`glow-product-image absolute inset-0 size-full object-contain p-3 transition-all duration-500 ease-in-out sm:p-5 ${secondaryImage && showSecondary ? 'opacity-0' : 'opacity-100'} group-hover:scale-[1.025]`}
+          />
+          {secondaryImage ? (
+            <img
+              src={secondaryImage}
+              alt={`${product.name} — image complémentaire`}
+              loading="lazy"
+              decoding="async"
+              onError={(event) => { event.currentTarget.style.display = 'none' }}
+              className={`absolute inset-0 size-full object-contain p-3 transition-opacity duration-500 ease-in-out sm:p-5 ${showSecondary ? 'opacity-100' : 'opacity-0'} group-hover:opacity-100`}
+            />
+          ) : null}
+        </Link>
+        {secondaryImage ? (
+          <button
+            type="button"
+            onClick={() => setShowSecondary((current) => !current)}
+            aria-label={showSecondary ? 'Afficher le produit' : 'Afficher une image complémentaire'}
+            aria-pressed={showSecondary}
+            className="absolute bottom-2 right-2 z-10 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#493b31] shadow-sm backdrop-blur transition-colors hover:bg-white sm:hidden"
+          >
+            {showSecondary ? 'Produit' : 'Voir les résultats'}
+          </button>
+        ) : null}
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
           {product.categoryId === 'gift-sets' ? (
             <span className="inline-flex items-center gap-1 bg-[#f4e8dc] px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#604633] shadow-sm">
@@ -51,7 +83,7 @@ export function ProductCard({ product }: { product: Product }) {
             {t('outOfStock')}
           </div>
         ) : null}
-      </Link>
+      </div>
 
       <div className="mt-3 flex flex-1 flex-col gap-1 sm:mt-4">
         <p className="text-[10px] uppercase tracking-[0.16em] sm:text-[11px] text-muted-foreground">
