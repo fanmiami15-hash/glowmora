@@ -13,6 +13,7 @@ import type { Product } from '@/lib/types'
 export function ProductCard({ product }: { product: Product }) {
   const { t, l, lang } = useT()
   const [showSecondary, setShowSecondary] = useState(false)
+  const [secondaryFailed, setSecondaryFailed] = useState(false)
   // Sephora's gallery uses alt01-zoom for its first alternate product image.
   // Other catalogues can provide a verified secondaryImage explicitly.
   const secondaryImage = product.secondaryImage || (
@@ -20,6 +21,7 @@ export function ProductCard({ product }: { product: Product }) {
       ? product.image.replace(/-main-zoom(?=\.(?:jpg|jpeg|png|webp)(?:\?|$))/i, '-alt01-zoom')
       : ''
   )
+  const hasSecondaryImage = Boolean(secondaryImage) && !secondaryFailed
   const { reviews, categories } = useDB()
   const { avg: displayedRating, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 4.5)
   const category = categories.find((c) => c.id === product.categoryId)
@@ -37,7 +39,7 @@ export function ProductCard({ product }: { product: Product }) {
           <ProductImage
             src={product.image}
             alt={product.name}
-            className={`glow-product-image absolute inset-0 size-full object-contain p-3 transition-all duration-500 ease-in-out sm:p-5 ${secondaryImage && showSecondary ? 'opacity-0' : 'opacity-100'} group-hover:scale-[1.025] group-hover:opacity-0`}
+            className={`glow-product-image absolute inset-0 size-full object-contain p-3 transition-[opacity,transform] duration-500 ease-in-out sm:p-5 ${hasSecondaryImage && showSecondary ? 'opacity-0' : 'opacity-100'} ${hasSecondaryImage ? 'group-hover:scale-[1.025] group-hover:opacity-0 group-focus-within:opacity-0' : 'group-hover:scale-[1.025]'}`}
           />
           {secondaryImage ? (
             <img
@@ -45,8 +47,8 @@ export function ProductCard({ product }: { product: Product }) {
               alt={`${product.name} — image complémentaire`}
               loading="lazy"
               decoding="async"
-              onError={(event) => { event.currentTarget.style.display = 'none' }}
-              className={`absolute inset-0 size-full object-contain p-3 transition-opacity duration-500 ease-in-out sm:p-5 ${showSecondary ? 'opacity-100' : 'opacity-0'} group-hover:opacity-100`}
+              onError={() => setSecondaryFailed(true)}
+              className={`absolute inset-0 size-full object-contain p-3 transition-opacity duration-500 ease-in-out sm:p-5 ${showSecondary ? 'opacity-100' : 'opacity-0'} group-hover:opacity-100 group-focus-within:opacity-100`}
             />
           ) : null}
         </Link>
@@ -56,7 +58,7 @@ export function ProductCard({ product }: { product: Product }) {
             onClick={() => setShowSecondary((current) => !current)}
             aria-label={showSecondary ? 'Afficher le produit' : 'Afficher une image complémentaire'}
             aria-pressed={showSecondary}
-            className="absolute bottom-2 right-2 z-10 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#493b31] shadow-sm backdrop-blur transition-colors hover:bg-white sm:hidden"
+            className="absolute bottom-2 right-2 z-10 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#493b31] shadow-sm backdrop-blur transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#493b31] sm:hidden"
           >
             {showSecondary ? 'Produit' : 'Voir les résultats'}
           </button>
