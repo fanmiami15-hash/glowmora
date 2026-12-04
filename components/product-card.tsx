@@ -60,7 +60,7 @@ export function ProductCard({ product }: { product: Product }) {
             />
           ) : null}
         </Link>
-        {secondaryImage ? (
+        {hasSecondaryImage ? (
           <button
             type="button"
             onClick={() => setShowSecondary((current) => !current)}
