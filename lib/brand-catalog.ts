@@ -28,7 +28,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Nettoyant lissant à l’acide salicylique pour les peaux rugueuses et irrégulières.",
       "en": "Salicylic acid smoothing cleanser for rough and bumpy skin."
     },
-    "image": "https://www.ceravearabia.com/-/media/project/loreal/brand-sites/cerave/americas/gcc/products-v3/packshot-images-new/sa-smoothing-cleanser-lg.jpg?hash=D042B1612C1933F93D349544755C3960&rev=fd741674ff2043baa65ef987fb75017e%3Fw%3D250",
+    "image": "https://www.ceravearabia.com/-/media/project/loreal/brand-sites/cerave/americas/gcc/products-v3/packshot-images-new/sa-smoothing-cleanser-lg.jpg?hash=D042B1612C1933F93D349544755C3960&rev=fd741674ff2043baa65ef987fb75017e",
     "stock": 15,
     "isNew": false,
     "isBestseller": true,
@@ -348,7 +348,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Un parfum aromatique boisé aux notes fraîches et profondes.",
       "en": "A woody aromatic fragrance with fresh, deep notes."
     },
-    "image": "https://www.chanel.com/images/w_0.51%2Ch_0.51%2Cc_crop/f_auto%2Cw_512%2Ch_512/bleu-de-chanel-eau-de-parfum-spray-1-7fl-oz--packshot-default-107350-9564891086878.jpg",
+    "image": "https://www.chanel.com/images/w_0.51%2Ch_0.51%2Cc_crop/f_auto%2Cw_1920%2Ch_1920/bleu-de-chanel-eau-de-parfum-spray-1-7fl-oz--packshot-default-107350-9564891086878.jpg",
     "stock": 16,
     "isNew": true,
     "isBestseller": true,
