@@ -296,17 +296,41 @@
 }
 
 
-/* Warm beige product canvases, consistent across cards, detail pages and themes. */
+/* Soft beige product studio: blend away white photo squares and add gentle depth. */
 .glow-product-media {
-  background: #f2e9dd !important;
+  background: #f6f1ea !important;
   isolation: isolate;
+  position: relative;
+}
+.glow-product-media::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 25%;
+  right: 25%;
+  bottom: 8%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(86 65 43 / 16%) 0%, rgb(86 65 43 / 0%) 72%);
+  filter: blur(7px);
+  pointer-events: none;
 }
 .glow-product-media img {
   display: block;
   background: transparent;
   object-position: center;
+  mix-blend-mode: multiply;
+  transform-origin: center;
+}
+.glow-product-media img.glow-product-image {
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .45s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glow-product-card:hover .glow-product-media img.glow-product-image {
+    transform: scale(1.035) translateY(-2px);
+  }
 }
 .dark .glow-product-media {
-  background: #f2e9dd !important;
+  background: #f6f1ea !important;
 }
 .dark .glow-product-media img { mix-blend-mode: multiply; }
