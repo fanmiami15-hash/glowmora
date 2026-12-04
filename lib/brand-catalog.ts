@@ -28,7 +28,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Nettoyant lissant à l’acide salicylique pour les peaux rugueuses et irrégulières.",
       "en": "Salicylic acid smoothing cleanser for rough and bumpy skin."
     },
-    "image": "https://www.ceravearabia.com/-/media/project/loreal/brand-sites/cerave/americas/gcc/products-v3/packshot-images-new/sa-smoothing-cleanser-lg.jpg?hash=D042B1612C1933F93D349544755C3960&rev=fd741674ff2043baa65ef987fb75017e%3Fw%3D250",
+    "image": "https://www.ceravearabia.com/-/media/project/loreal/brand-sites/cerave/americas/gcc/products-v3/packshot-images-new/sa-smoothing-cleanser-lg.jpg?hash=D042B1612C1933F93D349544755C3960&rev=fd741674ff2043baa65ef987fb75017e",
     "stock": 15,
     "isNew": false,
     "isBestseller": true,
@@ -113,7 +113,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Soin contour des yeux hydratant pour aider à réduire l’apparence des poches et cernes.",
       "en": "Hydrating eye cream to help reduce the look of puffiness and dark circles."
     },
-    "image": "https://asset.sephora.co.uk/img/prod/sku/623519/284691_media_swatch_0_03-03-26-08-45-03.jpg",    "stock": 17,
+    "image": "https://africa.cerave.com/en/-/media/Project/Loreal/BrandSites/CeraVe/Master/AfricaHub/English/Product/Moisturizers/eye-repair-cream-2.png",    "stock": 17,
     "isNew": false,
     "isBestseller": false,
     "createdAt": "2026-12-02T10:00:00.000Z",
@@ -348,7 +348,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Un parfum aromatique boisé aux notes fraîches et profondes.",
       "en": "A woody aromatic fragrance with fresh, deep notes."
     },
-    "image": "https://www.chanel.com/images/w_0.51%2Ch_0.51%2Cc_crop/f_auto%2Cw_512%2Ch_512/bleu-de-chanel-eau-de-parfum-spray-1-7fl-oz--packshot-default-107350-9564891086878.jpg",
+    "image": "https://www.chanel.com/images/w_0.51%2Ch_0.51%2Cc_crop/f_auto%2Cw_1920%2Ch_1920/bleu-de-chanel-eau-de-parfum-spray-1-7fl-oz--packshot-default-107350-9564891086878.jpg",
     "stock": 16,
     "isNew": true,
     "isBestseller": true,

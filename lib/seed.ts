@@ -105,7 +105,7 @@ export const SEED_PRODUCTS: Product[] = [
       fr: 'Eau de Parfum iconique aux notes fraîches et ambrées. La photo correspond au flacon Coco Mademoiselle.',
       en: 'An iconic Eau de Parfum with fresh and ambery notes. The image shows the Coco Mademoiselle bottle.',
     },
-    image: 'https://www.chanel.com/images/t_one/w_0.51%2Ch_0.51%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_620/coco-mademoiselle-eau-de-parfum-spray-6-8fl-oz--packshot-default-116570-9564893216798.jpg',
+    image: 'https://www.chanel.com/images/t_one/w_0.51%2Ch_0.51%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1920/coco-mademoiselle-eau-de-parfum-spray-6-8fl-oz--packshot-default-116570-9564893216798.jpg',
     stock: 8,
     isNew: false,
     isBestseller: true,

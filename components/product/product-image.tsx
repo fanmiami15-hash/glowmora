@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { ImageOff } from 'lucide-react'
 
-export function ProductImage({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
+export function ProductImage({ src, alt, className = '', priority = false }: { src: string; alt: string; className?: string; priority?: boolean }) {
   const [failed, setFailed] = useState(false)
 
   if (failed || !src) {
@@ -21,7 +21,8 @@ export function ProductImage({ src, alt, className = '' }: { src: string; alt: s
     <img
       src={src}
       alt={alt}
-      loading="lazy"
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       onError={() => setFailed(true)}
       className={className}

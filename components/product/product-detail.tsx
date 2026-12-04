@@ -54,7 +54,7 @@ export function ProductDetail({ id }: { id: string }) {
 
       <div className="grid gap-10 md:grid-cols-2 lg:gap-16">
         <div className="glow-product-media relative aspect-square overflow-hidden rounded-sm bg-white animate-in fade-in duration-500">
-          <ProductImage src={product.image} alt={product.name} className="glow-product-image size-full object-contain p-5 md:p-8" />
+          <ProductImage src={product.image} alt={product.name} className="glow-product-image size-full object-contain p-5 md:p-8" priority />
           {discount > 0 ? (
             <span className="absolute left-4 top-4 bg-foreground px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-background">-{discount}%</span>
           ) : null}

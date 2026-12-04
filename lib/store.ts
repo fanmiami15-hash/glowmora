@@ -82,6 +82,8 @@ function loadDB(): DB {
   // Refresh the exact product photos requested for correction, including products already saved in browser localStorage.
   const forceRefreshImageIds = new Set([
     'chanel-chance-eau-tendre-eau-de-toilette',
+    'chanel-coco-mademoiselle-edp',
+    'chanel-bleu-de-chanel-eau-de-parfum',
     'chanel-sublimage-la-cr-me',
     'dior-rouge-dior-lipstick',
     'the-ordinary-azelaic-acid-suspension-10',
@@ -90,6 +92,8 @@ function loadDB(): DB {
     'hero-mighty-patch-original',
     'beauty-of-joseon-relief-sun',
     'cerave-foaming-facial-cleanser-236-ml',
+    'cerave-sa-smoothing-cleanser-236-ml',
+    'cerave-eye-repair-cream',
     'cerave-hydrating-cleanser',
     'chanel-rouge-allure-velvet',
     'dior-capture-totale-le-s-rum',
