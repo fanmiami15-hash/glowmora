@@ -20,7 +20,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="glow-product-card group flex flex-col">
       <div
-        className="glow-product-media relative aspect-square overflow-hidden rounded-sm bg-white"
+        className="glow-product-media relative aspect-square overflow-hidden rounded-sm"
       >
         <Link
           href={`/product/${product.id}`}
