@@ -37,7 +37,7 @@ export function ProductCard({ product }: { product: Product }) {
           <ProductImage
             src={product.image}
             alt={product.name}
-            className={`glow-product-image absolute inset-0 size-full object-contain p-3 transition-all duration-500 ease-in-out sm:p-5 ${secondaryImage && showSecondary ? 'opacity-0' : 'opacity-100'} group-hover:scale-[1.025]`}
+            className={`glow-product-image absolute inset-0 size-full object-contain p-3 transition-all duration-500 ease-in-out sm:p-5 ${secondaryImage && showSecondary ? 'opacity-0' : 'opacity-100'} group-hover:scale-[1.025] group-hover:opacity-0`}
           />
           {secondaryImage ? (
             <img
