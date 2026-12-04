@@ -41,7 +41,7 @@ export function ProductCard({ product }: { product: Product }) {
             alt={product.name}
             className={`glow-product-image absolute inset-0 size-full object-contain p-3 transition-[opacity,transform] duration-500 ease-in-out sm:p-5 ${hasSecondaryImage && showSecondary ? 'opacity-0' : 'opacity-100'} ${hasSecondaryImage ? 'group-hover:scale-[1.025] group-hover:opacity-0 group-focus-within:opacity-0' : 'group-hover:scale-[1.025]'}`}
           />
-          {secondaryImage ? (
+          {hasSecondaryImage ? (
             <img
               src={secondaryImage}
               alt={`${product.name} — image complémentaire`}
