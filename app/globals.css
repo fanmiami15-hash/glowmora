@@ -298,16 +298,17 @@
 
 /* Product packshots stay visible and consistent in both themes. */
 .glow-product-media {
-  background: #f7f4ef;
+  background: #fff;
   isolation: isolate;
 }
 .glow-product-media img {
   display: block;
   background: transparent;
   mix-blend-mode: multiply;
+  object-position: center;
 }
 .dark .glow-product-media {
-  background: #f7f4ef;
+  background: #fff;
 }
 
 .dark .glow-product-media img { mix-blend-mode: multiply; }
