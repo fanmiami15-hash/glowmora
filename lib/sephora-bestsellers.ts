@@ -123,7 +123,7 @@ export const SEPHORA_BESTSELLER_PRODUCTS: Product[] = SEPHORA_BESTSELLER_DATA.ma
   categoryId: item.categoryId,
   price: item.price,
   description: descriptionFor(item.categoryId, item.name, item.brand),
-  image: `https://www.sephora.com/productimages/sku/s${item.sku}-main-zoom.jpg?imwidth=2000`,
+  image: `https://www.sephora.com/productimages/sku/s${item.sku}-main-zoom.jpg?imwidth=315`,
   stock: 18,
   isNew: false,
   isBestseller: true,
