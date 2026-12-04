@@ -296,15 +296,33 @@
 }
 
 
-/* Seamless warm-beige product studio with realistic depth. */
+/* Seamless beige product stage: no image-frame shadow, only a soft ground shadow. */
 .glow-product-media {
-  background: radial-gradient(ellipse at 50% 42%, #fbf8f3 0%, #f6f0e7 68%, #f2eadf 100%) !important;
+  background: radial-gradient(ellipse at 50% 42%, #fbf8f3 0%, #f6f0e7 70%, #f3ece2 100%) !important;
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
   isolation: isolate;
   position: relative;
   overflow: hidden;
+}
+.glow-product-media::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 21%;
+  right: 21%;
+  bottom: 12%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(68 49 29 / 23%) 0%, rgb(68 49 29 / 10%) 42%, transparent 74%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+.glow-product-media > a,
+.glow-product-media > img,
+.glow-product-media > div {
+  z-index: 1;
 }
 .glow-product-media img {
   display: block;
@@ -315,18 +333,18 @@
   transform: translateZ(0);
   mix-blend-mode: multiply;
   transform-origin: center;
-  filter: drop-shadow(0 15px 12px rgb(67 49 31 / 20%)) drop-shadow(0 4px 4px rgb(67 49 31 / 11%)) contrast(1.025) saturate(1.025);
+  filter: contrast(1.025) saturate(1.025);
 }
 .glow-product-media img.glow-product-image {
   transition: filter .3s ease, transform .3s ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .glow-product-card:hover .glow-product-media img.glow-product-image {
-    filter: drop-shadow(0 18px 14px rgb(67 49 31 / 23%)) drop-shadow(0 5px 5px rgb(67 49 31 / 12%)) contrast(1.025) saturate(1.025);
+    filter: contrast(1.04) saturate(1.04);
     transform: translateY(-2px) translateZ(0);
   }
 }
 .dark .glow-product-media {
-  background: radial-gradient(ellipse at 50% 42%, #fbf8f3 0%, #f6f0e7 68%, #f2eadf 100%) !important;
+  background: radial-gradient(ellipse at 50% 42%, #fbf8f3 0%, #f6f0e7 70%, #f3ece2 100%) !important;
 }
 .dark .glow-product-media img { mix-blend-mode: multiply; }
