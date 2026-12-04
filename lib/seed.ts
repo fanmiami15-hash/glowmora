@@ -71,7 +71,7 @@ export const SEED_PRODUCTS: Product[] = [
       fr: 'Nettoyant doux pour peaux normales à sèches. Formulé avec trois céramides essentiels et de l’acide hyaluronique pour nettoyer sans altérer la barrière protectrice de la peau.',
       en: 'A gentle cleanser for normal to dry skin, formulated with three essential ceramides and hyaluronic acid to cleanse without disrupting the skin barrier.',
     },
-    image: 'https://www.cerave.co.uk/-/media/project/loreal/brand-sites/cerave/emea/uk/scx/customer-favorite/hydrating-cleanser-1l-1-lg.webp?hash=B30B21A5262C89945A52BFF368B62C52&rev=e82028f5c43b4da088bc96586ae89685%3Fw%3D0',
+    image: 'https://onlinepharmacy.ie/cdn/shop/files/CeraVeHydratingCleanser236ml.webp?v=1768169734',
     stock: 18,
     isNew: true,
     isBestseller: true,
