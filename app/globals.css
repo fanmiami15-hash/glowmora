@@ -319,15 +319,20 @@
   display: block;
   background: transparent;
   object-position: center;
+  image-rendering: auto;
+  backface-visibility: hidden;
+  transform: translateZ(0);
   mix-blend-mode: multiply;
   transform-origin: center;
+  filter: drop-shadow(0 11px 9px rgb(67 49 31 / 17%)) drop-shadow(0 3px 3px rgb(67 49 31 / 9%));
 }
 .glow-product-media img.glow-product-image {
-  transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .45s ease;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .45s ease, filter .45s ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .glow-product-card:hover .glow-product-media img.glow-product-image {
-    transform: scale(1.035) translateY(-2px);
+    transform: scale(1.045) translateY(-3px) translateZ(0);
+    filter: drop-shadow(0 15px 12px rgb(67 49 31 / 21%)) drop-shadow(0 4px 4px rgb(67 49 31 / 11%));
   }
 }
 .dark .glow-product-media {
