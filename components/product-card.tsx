@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="glow-product-card group flex flex-col">
       <div
-        className="glow-product-media relative aspect-square overflow-hidden rounded-sm bg-[#f7f4ef]"
+        className="glow-product-media relative aspect-square overflow-hidden rounded-sm bg-white"
         onMouseEnter={() => { if (hasSecondaryImage) setShowSecondary(true) }}
         onMouseLeave={() => setShowSecondary(false)}
         onFocusCapture={() => { if (hasSecondaryImage) setShowSecondary(true) }}
