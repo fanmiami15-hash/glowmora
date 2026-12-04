@@ -333,7 +333,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Soin lèvres nourrissant à la texture riche et brillante.",
       "en": "Nourishing lip treatment with a rich, glossy texture."
     },
-    "image": "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/R/RHODE/821670/409212-media_swatch-0.jpg?scaleHeight=750&scaleMode=fit&scaleWidth=750",
+    "image": "https://www.rhodeskin.com/cdn/shop/files/plt-hero-desktop-1_medium.jpg?v=1744135873",
     "stock": 33,
     "isNew": false,
     "isBestseller": true,
@@ -367,7 +367,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Rouge à lèvres nude rosé au fini velouté.",
       "en": "Rosy nude lipstick with a velvety finish."
     },
-    "image": "https://images.ctfassets.net/wlke2cbybljx/6QLItVWaR3INrE5B8MMObK/26b202e539ef21b432b9336e6300c986/039_220108_PILLOW_TALK_PLUMP_P_MATTE_REV_ORIGINAL_OPEN_RJ_2402.png?fit=pad&fm=png&h=512&q=80&w=512",
+    "image": "https://images.ctfassets.net/wlke2cbybljx/6QLItVWaR3INrE5B8MMObK/26b202e539ef21b432b9336e6300c986/039_220108_PILLOW_TALK_PLUMP_P_MATTE_REV_ORIGINAL_OPEN_RJ_2402.png?fit=pad&fm=png&h=1200&q=90&w=1200",
     "stock": 19,
     "isNew": false,
     "isBestseller": true,
@@ -384,7 +384,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "fr": "Huile capillaire multi-usage pour apporter douceur et brillance.",
       "en": "Multi-use hair oil designed to add softness and shine."
     },
-    "image": "https://www.kerastase.co.uk/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-ker-master-catalog/en_GB/dwcc558ac0/2024/KER_00303/ELIXIR_75ml_1.webp?q=80&sfrm=jpg&sh=320&sm=cut&sw=320",
+    "image": "https://www.kerastase.co.uk/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-ker-master-catalog/en_GB/dwcc558ac0/2024/KER_00303/ELIXIR_75ml_1.webp?q=80&sfrm=jpg&sh=1200&sm=fit&sw=1200",
     "stock": 26,
     "isNew": false,
     "isBestseller": true,
