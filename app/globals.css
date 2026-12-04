@@ -296,19 +296,17 @@
 }
 
 
-/* Product packshots stay visible and consistent in both themes. */
+/* Warm beige product canvases, consistent across cards, detail pages and themes. */
 .glow-product-media {
-  background: #fff;
+  background: #f2e9dd !important;
   isolation: isolate;
 }
 .glow-product-media img {
   display: block;
   background: transparent;
-  mix-blend-mode: multiply;
   object-position: center;
 }
 .dark .glow-product-media {
-  background: #fff;
+  background: #f2e9dd !important;
 }
-
 .dark .glow-product-media img { mix-blend-mode: multiply; }
