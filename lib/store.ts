@@ -90,6 +90,8 @@ function loadDB(): DB {
     'hero-mighty-patch-original',
     'beauty-of-joseon-relief-sun',
     'cerave-foaming-facial-cleanser-236-ml',
+    'cerave-sa-smoothing-cleanser-236-ml',
+    'cerave-eye-repair-cream',
     'cerave-hydrating-cleanser',
     'chanel-rouge-allure-velvet',
     'dior-capture-totale-le-s-rum',
