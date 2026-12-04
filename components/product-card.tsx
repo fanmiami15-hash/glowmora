@@ -30,7 +30,15 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="glow-product-card group flex flex-col">
-      <div className="glow-product-media relative aspect-square overflow-hidden rounded-sm bg-[#f7f4ef]">
+      <div
+        className="glow-product-media relative aspect-square overflow-hidden rounded-sm bg-[#f7f4ef]"
+        onMouseEnter={() => { if (hasSecondaryImage) setShowSecondary(true) }}
+        onMouseLeave={() => setShowSecondary(false)}
+        onFocusCapture={() => { if (hasSecondaryImage) setShowSecondary(true) }}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setShowSecondary(false)
+        }}
+      >
         <Link
           href={`/product/${product.id}`}
           className="absolute inset-0 block"
@@ -39,7 +47,7 @@ export function ProductCard({ product }: { product: Product }) {
           <ProductImage
             src={product.image}
             alt={product.name}
-            className={`glow-product-image absolute inset-0 size-full object-contain p-3 transition-[opacity,transform] duration-500 ease-in-out sm:p-5 ${hasSecondaryImage && showSecondary ? 'opacity-0' : 'opacity-100'} ${hasSecondaryImage ? 'group-hover:scale-[1.025] group-hover:opacity-0 group-focus-within:opacity-0' : 'group-hover:scale-[1.025]'}`}
+            className={`glow-product-image absolute inset-0 size-full object-contain p-3 transition-[opacity,transform] duration-500 ease-in-out sm:p-5 ${hasSecondaryImage && showSecondary ? 'scale-[1.015] opacity-0' : 'scale-100 opacity-100'}`}
           />
           {hasSecondaryImage ? (
             <img
@@ -48,7 +56,7 @@ export function ProductCard({ product }: { product: Product }) {
               loading="lazy"
               decoding="async"
               onError={() => setSecondaryFailed(true)}
-              className={`absolute inset-0 size-full object-contain p-3 transition-opacity duration-500 ease-in-out sm:p-5 ${showSecondary ? 'opacity-100' : 'opacity-0'} group-hover:opacity-100 group-focus-within:opacity-100`}
+              className={`absolute inset-0 size-full object-contain p-3 transition-opacity duration-500 ease-in-out sm:p-5 ${showSecondary ? 'opacity-100' : 'opacity-0'}`}
             />
           ) : null}
         </Link>
