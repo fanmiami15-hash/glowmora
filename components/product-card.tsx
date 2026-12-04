@@ -56,7 +56,7 @@ export function ProductCard({ product }: { product: Product }) {
               loading="lazy"
               decoding="async"
               onError={() => setSecondaryFailed(true)}
-              className={`absolute inset-0 size-full object-contain p-3 transition-opacity duration-500 ease-in-out sm:p-5 ${showSecondary ? 'opacity-100' : 'opacity-0'}`}
+              className={`glow-product-image absolute inset-0 size-full object-contain p-3 transition-[opacity,transform,filter] duration-500 ease-in-out sm:p-5 ${showSecondary ? 'opacity-100' : 'opacity-0'}`}
             />
           ) : null}
         </Link>
