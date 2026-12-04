@@ -82,6 +82,8 @@ function loadDB(): DB {
   // Refresh the exact product photos requested for correction, including products already saved in browser localStorage.
   const forceRefreshImageIds = new Set([
     'chanel-chance-eau-tendre-eau-de-toilette',
+    'chanel-coco-mademoiselle-edp',
+    'chanel-bleu-de-chanel-eau-de-parfum',
     'chanel-sublimage-la-cr-me',
     'dior-rouge-dior-lipstick',
     'the-ordinary-azelaic-acid-suspension-10',
