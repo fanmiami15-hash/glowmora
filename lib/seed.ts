@@ -50,7 +50,7 @@ export const SEED_CATEGORIES: Category[] = [
     id: 'gift-sets',
     name: { fr: 'Pack Cadeaux', en: 'Gift Sets' },
     description: { fr: 'Des coffrets beauté prêts à offrir, pour chaque occasion.', en: 'Gift-ready beauty sets for every occasion.' },
-    image: 'https://www.sephora.com/productimages/sku/s2205417-main-zoom.jpg?imwidth=1200',
+    image: 'https://www.sephora.com/productimages/sku/s2205417-main-zoom.jpg?imwidth=315',
   },
   {
     id: 'body',
