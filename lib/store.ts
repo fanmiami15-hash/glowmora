@@ -76,6 +76,9 @@ function loadDB(): DB {
   const savedCategoryIds = new Set(next.categories.map((category) => category.id))
   next.categories = [...next.categories, ...SEED_CATEGORIES.filter((category) => !savedCategoryIds.has(category.id))]
   const seedProductsById = new Map(SEED_PRODUCTS.map((product) => [product.id, product]))
+  // Gift-set images are curated in seed data; refresh them for returning visitors too,
+  // otherwise stale broken URLs in localStorage hide every code-side image correction.
+  const giftPackImageIds = new Set(SEED_PRODUCTS.filter((product) => product.categoryId === 'gift-sets').map((product) => product.id))
   // Refresh the exact product photos requested for correction, including products already saved in browser localStorage.
   const forceRefreshImageIds = new Set([
     'chanel-chance-eau-tendre-eau-de-toilette',
@@ -110,7 +113,7 @@ function loadDB(): DB {
   next.products = next.products.map((product) => {
     const seedProduct = seedProductsById.get(product.id)
     if (!seedProduct) return product
-    const refreshImage = forceRefreshImageIds.has(product.id) || outdatedCatalogueImages.has(product.image) || (product.image.startsWith('/api/product-image') && seedProduct.image !== product.image)
+    const refreshImage = giftPackImageIds.has(product.id) || forceRefreshImageIds.has(product.id) || outdatedCatalogueImages.has(product.image) || (product.image.startsWith('/api/product-image') && seedProduct.image !== product.image)
     return {
       ...product,
       ...(refreshImage ? { image: seedProduct.image } : {}),
