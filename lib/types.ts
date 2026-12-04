@@ -6,6 +6,8 @@ export interface Category {
   name: Localized
   description: Localized
   image: string
+  /** Verified alternate gallery image, used for hover/touch previews. */
+  secondaryImage?: string
 }
 
 export interface Product {
