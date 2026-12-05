@@ -194,27 +194,193 @@ const BASE_SEED_REVIEWS: Review[] = [
 ]
 
 // Clearly marked storefront preview content, never presented as verified customer feedback.
-const previewComments: Record<string, { fr: [string, string]; en: [string, string] }> = {
-  skincare: { fr: ['Texture agréable et facile à intégrer à une routine quotidienne.', 'Une belle découverte pour compléter simplement sa routine beauté.'], en: ['A pleasant texture that is easy to add to a daily routine.', 'A lovely find to complete an everyday beauty routine.'] },
-  makeup: { fr: ['Application facile et joli rendu pour un look soigné.', 'Un bel essentiel pour compléter son maquillage au quotidien.'], en: ['Easy to apply, with a lovely finish for a polished look.', 'A lovely essential for an everyday makeup look.'] },
-  fragrance: { fr: ['Une senteur élégante qui apporte une belle touche au quotidien.', 'Un joli parfum, parfait pour compléter sa collection.'], en: ['An elegant scent that adds a lovely touch to everyday moments.', 'A lovely fragrance to add to a collection.'] },
-  haircare: { fr: ['Un geste simple à intégrer dans sa routine capillaire.', 'Une belle addition à une routine de soin des cheveux.'], en: ['An easy step to add to a haircare routine.', 'A lovely addition to a haircare routine.'] },
-  body: { fr: ['Une texture agréable pour un moment de soin tout en douceur.', 'Un joli essentiel pour prendre soin de soi au quotidien.'], en: ['A pleasant texture for a gentle self-care moment.', 'A lovely essential for everyday self-care.'] },
-  'gift-sets': { fr: ['Une jolie sélection, idéale pour offrir ou se faire plaisir.', 'Un coffret bien présenté pour une attention pleine de douceur.'], en: ['A lovely selection, perfect for gifting or treating yourself.', 'A nicely presented set for a thoughtful gift.'] },
+const previewComments: Record<string, { fr: string[]; en: string[] }> = {
+  skincare: {
+    fr: [
+      'Texture agréable et facile à intégrer à une routine quotidienne.',
+      'Une belle découverte pour compléter simplement sa routine beauté.',
+      'Application agréable et format pratique pour tous les jours.',
+      'Une présentation soignée et une utilisation toute simple.',
+      'Un produit intéressant pour varier sa routine de soin.',
+      'J’apprécie son côté pratique et sa texture agréable.',
+      'Une jolie addition à une routine beauté bien organisée.',
+      'Facile à utiliser et agréable dans une routine quotidienne.',
+      'Un format pratique qui trouve facilement sa place dans la salle de bain.',
+      'Une expérience d’utilisation agréable et sans complication.',
+    ],
+    en: [
+      'A pleasant texture that is easy to add to a daily routine.',
+      'A lovely find to complete an everyday beauty routine.',
+      'Pleasant to apply, with a practical everyday format.',
+      'Thoughtful presentation and simple everyday use.',
+      'An interesting option to add variety to a skincare routine.',
+      'I like how practical it is and how pleasant the texture feels.',
+      'A lovely addition to a well-organized beauty routine.',
+      'Easy to use and pleasant as part of a daily routine.',
+      'A practical size that fits easily into the bathroom.',
+      'A pleasant, uncomplicated user experience.',
+    ],
+  },
+  makeup: {
+    fr: [
+      'Application facile et joli rendu pour un look soigné.',
+      'Un bel essentiel pour compléter son maquillage au quotidien.',
+      'Une texture agréable et un format facile à utiliser.',
+      'J’aime beaucoup la présentation et la facilité d’application.',
+      'Un joli produit à intégrer à sa routine maquillage.',
+      'Pratique pour réaliser un maquillage simple et élégant.',
+      'Une belle option pour compléter sa trousse beauté.',
+      'Facile à appliquer avec un rendu délicat.',
+      'Un produit agréable à utiliser au quotidien.',
+      'Une présentation soignée et une utilisation intuitive.',
+    ],
+    en: [
+      'Easy to apply, with a lovely finish for a polished look.',
+      'A lovely essential for an everyday makeup look.',
+      'A pleasant texture and an easy-to-use format.',
+      'I really like the presentation and how easy it is to apply.',
+      'A lovely product to add to a makeup routine.',
+      'Practical for creating a simple, elegant makeup look.',
+      'A nice option to complete a beauty bag.',
+      'Easy to apply with a delicate-looking finish.',
+      'A pleasant product for everyday use.',
+      'Thoughtful presentation and intuitive use.',
+    ],
+  },
+  fragrance: {
+    fr: [
+      'Une senteur élégante qui apporte une belle touche au quotidien.',
+      'Un joli parfum, parfait pour compléter sa collection.',
+      'Une belle présentation et un parfum agréable à découvrir.',
+      'Un choix élégant pour les amateurs de belles fragrances.',
+      'Un parfum qui trouve facilement sa place dans une collection.',
+      'J’apprécie son univers et la présentation du flacon.',
+      'Une jolie idée pour varier ses parfums au quotidien.',
+      'Une fragrance agréable pour une touche raffinée.',
+      'Un bel objet à offrir ou à ajouter à sa collection.',
+      'Une présentation soignée qui met bien le parfum en valeur.',
+    ],
+    en: [
+      'An elegant scent that adds a lovely touch to everyday moments.',
+      'A lovely fragrance to add to a collection.',
+      'Beautiful presentation and a fragrance worth discovering.',
+      'An elegant choice for fragrance lovers.',
+      'A scent that fits easily into a fragrance collection.',
+      'I like its character and the bottle presentation.',
+      'A lovely way to vary everyday fragrance choices.',
+      'A pleasant fragrance for a refined touch.',
+      'A beautiful item to gift or add to a collection.',
+      'Thoughtful presentation that showcases the fragrance nicely.',
+    ],
+  },
+  haircare: {
+    fr: [
+      'Un geste simple à intégrer dans sa routine capillaire.',
+      'Une belle addition à une routine de soin des cheveux.',
+      'Format pratique et utilisation facile au quotidien.',
+      'Une présentation agréable et une routine simplifiée.',
+      'Un produit intéressant pour compléter ses essentiels cheveux.',
+      'Facile à utiliser dans une routine capillaire régulière.',
+      'Une option pratique pour prendre soin de ses cheveux.',
+      'J’apprécie le format et la simplicité d’utilisation.',
+      'Une jolie découverte pour compléter sa sélection capillaire.',
+      'Un produit agréable à intégrer à ses habitudes.',
+    ],
+    en: [
+      'An easy step to add to a haircare routine.',
+      'A lovely addition to a haircare routine.',
+      'A practical format and easy everyday use.',
+      'Pleasant presentation and a simpler routine.',
+      'An interesting addition to haircare essentials.',
+      'Easy to use as part of a regular haircare routine.',
+      'A practical option for everyday haircare.',
+      'I like the format and how simple it is to use.',
+      'A lovely find to complete a haircare selection.',
+      'A pleasant product to add to everyday habits.',
+    ],
+  },
+  body: {
+    fr: [
+      'Une texture agréable pour un moment de soin tout en douceur.',
+      'Un joli essentiel pour prendre soin de soi au quotidien.',
+      'Une présentation soignée et une utilisation agréable.',
+      'Un format pratique pour compléter ses produits de soin.',
+      'Une belle addition à un rituel de soin personnel.',
+      'Facile à intégrer dans une routine bien-être.',
+      'Une texture plaisante et une expérience toute simple.',
+      'Un produit agréable pour un moment de détente.',
+      'J’apprécie son côté pratique et sa présentation.',
+      'Une jolie découverte pour compléter ses essentiels.',
+    ],
+    en: [
+      'A pleasant texture for a gentle self-care moment.',
+      'A lovely essential for everyday self-care.',
+      'Thoughtful presentation and pleasant everyday use.',
+      'A practical format to complete a personal care selection.',
+      'A lovely addition to a personal care ritual.',
+      'Easy to add to a wellness routine.',
+      'A pleasant texture and a simple experience.',
+      'A nice product for a relaxing moment.',
+      'I like how practical it is and its presentation.',
+      'A lovely find to complete everyday essentials.',
+    ],
+  },
+  'gift-sets': {
+    fr: [
+      'Une jolie sélection, idéale pour offrir ou se faire plaisir.',
+      'Un coffret bien présenté pour une attention pleine de douceur.',
+      'Une belle idée cadeau avec une sélection harmonieuse.',
+      'Une présentation soignée qui donne envie de l’offrir.',
+      'Un assortiment agréable pour découvrir plusieurs essentiels.',
+      'Une jolie attention pour une occasion spéciale.',
+      'Un coffret pratique pour faire plaisir facilement.',
+      'Une sélection bien pensée pour les amateurs de beauté.',
+      'Un bel ensemble à offrir ou à garder pour soi.',
+      'Une présentation élégante pour un cadeau réussi.',
+    ],
+    en: [
+      'A lovely selection, perfect for gifting or treating yourself.',
+      'A nicely presented set for a thoughtful gift.',
+      'A lovely gift idea with a harmonious selection.',
+      'Thoughtful presentation that makes it a pleasure to give.',
+      'A pleasant assortment for discovering several essentials.',
+      'A lovely gesture for a special occasion.',
+      'A practical set for making someone happy.',
+      'A well-considered selection for beauty lovers.',
+      'A beautiful set to gift or keep for yourself.',
+      'Elegant presentation for a thoughtful gift.',
+    ],
+  },
 }
+const reviewedCounts = new Map<string, number>()
+for (const review of BASE_SEED_REVIEWS) {
+  reviewedCounts.set(review.productId, (reviewedCounts.get(review.productId) ?? 0) + 1)
+}
+const previewNames = ['Amira', 'Lina', 'Nora', 'Maya', 'Salma', 'Inès', 'Yasmine', 'Camille', 'Rania', 'Meriem']
 
-const reviewedProductIds = new Set(BASE_SEED_REVIEWS.map((review) => review.productId))
-const previewNames = ['Amira', 'Lina', 'Nora', 'Maya', 'Salma', 'Inès', 'Yasmine', 'Camille']
-
+// Ten sample ratings/comments per catalogue product. Every generated entry is marked isDemo.
 const GENERATED_PREVIEW_REVIEWS: Review[] = SEED_PRODUCTS.flatMap((product) => {
-  if (reviewedProductIds.has(product.id)) return []
+  const existingCount = reviewedCounts.get(product.id) ?? 0
+  const remaining = Math.max(0, 10 - existingCount)
+  if (!remaining) return []
   const comments = previewComments[product.categoryId] ?? previewComments.skincare
   const nameIndex = Array.from(product.id).reduce((sum, char) => sum + char.charCodeAt(0), 0) % previewNames.length
-  const secondName = previewNames[(nameIndex + 3) % previewNames.length]
-  return [
-    { id: 'preview-catalog-' + product.id + '-1', productId: product.id, userId: 'preview-catalog-user-' + product.id + '-1', userName: previewNames[nameIndex], rating: 5, comment: comments.fr[0], commentEn: comments.en[0], createdAt: '2026-11-28T10:00:00.000Z', isDemo: true },
-    { id: 'preview-catalog-' + product.id + '-2', productId: product.id, userId: 'preview-catalog-user-' + product.id + '-2', userName: secondName, rating: 4, comment: comments.fr[1], commentEn: comments.en[1], createdAt: '2026-11-29T10:00:00.000Z', isDemo: true },
-  ]
+  return Array.from({ length: remaining }, (_, index) => {
+    const reviewNumber = existingCount + index + 1
+    const name = previewNames[(nameIndex + index) % previewNames.length]
+    const date = new Date(Date.UTC(2026, 10, 20 + (index % 10), 10 + (index % 8), 0, 0)).toISOString()
+    return {
+      id: 'preview-catalog-' + product.id + '-' + reviewNumber,
+      productId: product.id,
+      userId: 'preview-catalog-user-' + product.id + '-' + reviewNumber,
+      userName: name,
+      rating: index % 5 === 2 ? 4 : 5,
+      comment: comments.fr[(reviewNumber - 1) % comments.fr.length],
+      commentEn: comments.en[(reviewNumber - 1) % comments.en.length],
+      createdAt: date,
+      isDemo: true,
+    }
+  })
 })
 
 export const SEED_REVIEWS: Review[] = [...BASE_SEED_REVIEWS, ...GENERATED_PREVIEW_REVIEWS]
