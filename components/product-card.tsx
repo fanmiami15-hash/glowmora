@@ -18,7 +18,7 @@ export function ProductCard({ product }: { product: Product }) {
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const soldOut = product.stock <= 0
   const [secondaryImageIndex, setSecondaryImageIndex] = useState(0)
-  const sephoraBase = product.image.match(/^(https:\/\/www\\.sephora\\.com\/productimages\/sku\/s\\d+)-main-zoom\\.jpg(?:\\?.*)?$/)?.[1]
+  const sephoraBase = product.image.includes('sephora.com/productimages/sku/') ? product.image.split('?')[0].replace('-main-zoom.jpg', '') : undefined
   const secondaryCandidates = product.secondaryImage
     ? [product.secondaryImage]
     : sephoraBase
