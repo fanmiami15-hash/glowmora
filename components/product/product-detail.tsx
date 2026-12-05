@@ -36,8 +36,8 @@ export function ProductDetail({ id }: { id: string }) {
   const sephoraAlternate = product.image.includes('sephora.com/productimages/sku/')
     ? product.image.replace('-main-zoom.jpg', '-av-1-zoom.jpg')
     : undefined
-  const hasAlternate = Boolean(product.secondaryImage || (sephoraAlternate && !alternateFailed))
-  const alternateImage = product.secondaryImage ?? (hasAlternate ? sephoraAlternate! : product.image)
+  const hasAlternate = Boolean(!alternateFailed && (product.secondaryImage || sephoraAlternate))
+  const alternateImage = hasAlternate ? (product.secondaryImage ?? sephoraAlternate!) : product.image
 
   const add = (goToCart = false) => {
     addToCart(product.id, qty)
