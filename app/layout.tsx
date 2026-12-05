@@ -21,11 +21,9 @@ export const metadata: Metadata = {
   description:
     'Explorez la sélection Glowmora de maquillage, soins de la peau, parfums et essentiels beauté. Trouvez vos prochains favoris.',
   applicationName: 'Glowmora',
-  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'fr_MA',
-    url: siteUrl,
     siteName: 'Glowmora',
     title: 'Glowmora | Beauté, maquillage, soins & parfums',
     description: 'Maquillage, soins de la peau, parfums et essentiels beauté à découvrir sur Glowmora.',
