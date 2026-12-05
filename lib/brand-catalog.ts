@@ -4,6 +4,7 @@ import type { Product } from './types'
 export const BRAND_CATALOG_PRODUCTS: Product[] = [
   {
     "id": "cerave-foaming-facial-cleanser-236-ml",
+    "secondaryImage": "https://media.ulta.com/i/ulta/2254420cm_alt01?fmt=auto&h=600&w=600",
     "name": "Foaming Facial Cleanser 236 ml",
     "brand": "CeraVe",
     "categoryId": "skincare",
@@ -55,6 +56,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
   },
   {
     "id": "cerave-facial-moisturising-lotion-pm",
+    "secondaryImage": "https://media.ulta.com/i/ulta/2627773_alt01?fmt=auto&h=600&w=600",
     "name": "Facial Moisturising Lotion PM",
     "brand": "CeraVe",
     "categoryId": "skincare",
@@ -138,6 +140,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
   },
   {
     "id": "cerave-hydrating-hyaluronic-acid-serum",
+    "secondaryImage": "https://media.ulta.com/i/ulta/2540675cm_alt01?fmt=auto&h=600&w=600",
     "name": "Hydrating Hyaluronic Acid Serum",
     "brand": "CeraVe",
     "categoryId": "skincare",
