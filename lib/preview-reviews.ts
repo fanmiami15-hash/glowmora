@@ -36,15 +36,17 @@ export function getPreviewReviews(
   categoryId: string | undefined,
   existingReviews: Review[] = [],
 ): Review[] {
+  const comments = previewComments[categoryId ?? 'skincare'] ?? previewComments.skincare
   const existing = existingReviews
     .filter((review) => review.productId === productId && review.isDemo)
     .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
     .slice(0, 10)
+    .map((review, index) => review.commentEn
+      ? review
+      : { ...review, commentEn: comments.en[index % comments.en.length] })
 
   const remaining = Math.max(0, 10 - existing.length)
   if (!remaining) return existing
-
-  const comments = previewComments[categoryId ?? 'skincare'] ?? previewComments.skincare
   const nameIndex = Array.from(productId).reduce((sum, char) => sum + char.charCodeAt(0), 0) % previewNames.length
   const generated = Array.from({ length: remaining }, (_, index) => {
     const reviewNumber = existing.length + index + 1
