@@ -141,6 +141,7 @@ export const SEED_PRODUCTS: Product[] = [
       en: 'A serum with 10% niacinamide and 1% zinc, designed to target the appearance of blemishes and excess oil.',
     },
     image: 'https://www.mhtmultiservice.com/cdn/shop/files/0.-THE-ORDINARY-Niacinamide-10_-_-Zinc-1_-Formule-Anti-Imperfections-60-Ml-ordinary-38111633_1080x.jpg?v=1760913313',
+    secondaryImage: 'https://media.ulta.com/i/ulta/2551167cm_alt01?fmt=auto&h=600&w=600',
     stock: 20,
     isNew: false,
     isBestseller: true,
