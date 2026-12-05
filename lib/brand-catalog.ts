@@ -14,7 +14,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "en": "Foaming cleanser for normal to oily skin with essential ceramides and niacinamide."
     },
     "image": "https://skintypesolutions.com/cdn/shop/files/cerave-foaming-facial-cleanser-for-normal-to-oily-skin-cerave-8-oz-shop-at-skin-type-solutions_1680x.jpg?v=1730912638",
-    "secondaryImage": "https://kbellebliss.ae/cdn/shop/files/6182Lj1WlxL._AC_SL1500.png?v=1771756595&width=1946",    "stock": 8,
+    "stock": 8,
     "isNew": true,
     "isBestseller": false,
     "createdAt": "2026-12-02T10:00:00.000Z",

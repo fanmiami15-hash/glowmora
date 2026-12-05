@@ -8,6 +8,7 @@ import { toast } from 'sonner'
 import { Stars } from '@/components/stars'
 import { formatPrice, useT } from '@/lib/i18n'
 import { addToCart, getDisplayRating, useDB } from '@/lib/store'
+import { getSecondaryImageCandidates } from '@/lib/product-images'
 import type { Product } from '@/lib/types'
 
 export function ProductCard({ product }: { product: Product }) {
@@ -18,12 +19,7 @@ export function ProductCard({ product }: { product: Product }) {
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const soldOut = product.stock <= 0
   const [secondaryImageIndex, setSecondaryImageIndex] = useState(0)
-  const sephoraBase = product.image.includes('sephora.com/productimages/sku/') ? product.image.split('?')[0].replace('-main-zoom.jpg', '') : undefined
-  const secondaryCandidates = product.secondaryImage
-    ? [product.secondaryImage]
-    : sephoraBase
-      ? Array.from({ length: 9 }, (_, index) => `${sephoraBase}-av-${index + 1}-zoom.jpg?imwidth=315`)
-      : []
+  const secondaryCandidates = getSecondaryImageCandidates(product)
   const secondaryImage = secondaryCandidates[secondaryImageIndex]
   const showSecondaryImage = Boolean(secondaryImage)
 
@@ -45,6 +41,7 @@ export function ProductCard({ product }: { product: Product }) {
           {showSecondaryImage ? (
             <img
               src={secondaryImage!}
+              referrerPolicy="no-referrer"
               alt={`${product.name} — alternate view`}
               loading="lazy"
               decoding="async"
