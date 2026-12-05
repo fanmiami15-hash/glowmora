@@ -33,7 +33,7 @@ export function ProductDetail({ id }: { id: string }) {
   const related = products.filter((p) => p.categoryId === product.categoryId && p.id !== product.id).slice(0, 4)
   const soldOut = product.stock <= 0
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
-  const sephoraBase = product.image.match(/^(https:\/\/www\\.sephora\\.com\/productimages\/sku\/s\\d+)-main-zoom\\.jpg(?:\\?.*)?$/)?.[1]
+  const sephoraBase = product.image.includes('sephora.com/productimages/sku/') ? product.image.split('?')[0].replace('-main-zoom.jpg', '') : undefined
   const alternateCandidates = product.secondaryImage
     ? [product.secondaryImage]
     : sephoraBase
