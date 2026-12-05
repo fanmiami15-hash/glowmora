@@ -5,17 +5,45 @@ import { Providers } from '@/components/providers'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { MobileBottomNav } from '@/components/mobile-bottom-nav'
-import { AmbientMusic } from '@/components/ambient-music'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' })
 
+const siteUrl = new URL('https://glowmora-theta.vercel.app')
+
 export const metadata: Metadata = {
-  title: 'Glowmora · Beauty, makeup, skincare & fragrance',
+  metadataBase: siteUrl,
+  title: {
+    default: 'Glowmora | Beauté, maquillage, soins & parfums',
+    template: '%s | Glowmora',
+  },
   description:
-    'Discover authentic beauty, skincare, makeup and fragrance at Glowmora. Free shipping on orders over $50.',
-  generator: 'v0.app',
+    'Explorez la sélection Glowmora de maquillage, soins de la peau, parfums et essentiels beauté. Trouvez vos prochains favoris.',
+  applicationName: 'Glowmora',
+  openGraph: {
+    type: 'website',
+    locale: 'fr_MA',
+    siteName: 'Glowmora',
+    title: 'Glowmora | Beauté, maquillage, soins & parfums',
+    description: 'Maquillage, soins de la peau, parfums et essentiels beauté à découvrir sur Glowmora.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Glowmora | Beauté & soins',
+    description: 'Découvrez maquillage, soins, parfums et essentiels beauté sur Glowmora.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   icons: { icon: '/icon.svg', shortcut: '/icon.svg', apple: '/icon.svg' },
 }
 
@@ -36,7 +64,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main className="flex-1">{children}</main>
           <SiteFooter />
           <MobileBottomNav />
-          <AmbientMusic />
         </Providers>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

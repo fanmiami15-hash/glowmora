@@ -1,7 +1,16 @@
 import type { Metadata } from 'next'
 import { ShopView } from '@/components/shop/shop-view'
 
-export const metadata: Metadata = { title: 'Boutique · Glowmora' }
+export const metadata: Metadata = {
+  title: 'Boutique',
+  description: 'Parcourez la sélection Glowmora de maquillage, soins, parfums et essentiels beauté.',
+  alternates: { canonical: '/shop' },
+  openGraph: {
+    url: 'https://glowmora-theta.vercel.app/shop',
+    title: 'Boutique | Glowmora',
+    description: 'Parcourez la sélection Glowmora de maquillage, soins, parfums et essentiels beauté.',
+  },
+}
 
 export default async function ShopPage({
   searchParams,

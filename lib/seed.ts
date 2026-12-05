@@ -193,28 +193,4 @@ const BASE_SEED_REVIEWS: Review[] = [
   ...TRENDING_REVIEWS,
 ]
 
-// Clearly marked storefront preview content, never presented as verified customer feedback.
-const previewComments: Record<string, { fr: [string, string]; en: [string, string] }> = {
-  skincare: { fr: ['Texture agréable et facile à intégrer à une routine quotidienne.', 'Une belle découverte pour compléter simplement sa routine beauté.'], en: ['A pleasant texture that is easy to add to a daily routine.', 'A lovely find to complete an everyday beauty routine.'] },
-  makeup: { fr: ['Application facile et joli rendu pour un look soigné.', 'Un bel essentiel pour compléter son maquillage au quotidien.'], en: ['Easy to apply, with a lovely finish for a polished look.', 'A lovely essential for an everyday makeup look.'] },
-  fragrance: { fr: ['Une senteur élégante qui apporte une belle touche au quotidien.', 'Un joli parfum, parfait pour compléter sa collection.'], en: ['An elegant scent that adds a lovely touch to everyday moments.', 'A lovely fragrance to add to a collection.'] },
-  haircare: { fr: ['Un geste simple à intégrer dans sa routine capillaire.', 'Une belle addition à une routine de soin des cheveux.'], en: ['An easy step to add to a haircare routine.', 'A lovely addition to a haircare routine.'] },
-  body: { fr: ['Une texture agréable pour un moment de soin tout en douceur.', 'Un joli essentiel pour prendre soin de soi au quotidien.'], en: ['A pleasant texture for a gentle self-care moment.', 'A lovely essential for everyday self-care.'] },
-  'gift-sets': { fr: ['Une jolie sélection, idéale pour offrir ou se faire plaisir.', 'Un coffret bien présenté pour une attention pleine de douceur.'], en: ['A lovely selection, perfect for gifting or treating yourself.', 'A nicely presented set for a thoughtful gift.'] },
-}
-
-const reviewedProductIds = new Set(BASE_SEED_REVIEWS.map((review) => review.productId))
-const previewNames = ['Amira', 'Lina', 'Nora', 'Maya', 'Salma', 'Inès', 'Yasmine', 'Camille']
-
-const GENERATED_PREVIEW_REVIEWS: Review[] = SEED_PRODUCTS.flatMap((product) => {
-  if (reviewedProductIds.has(product.id)) return []
-  const comments = previewComments[product.categoryId] ?? previewComments.skincare
-  const nameIndex = Array.from(product.id).reduce((sum, char) => sum + char.charCodeAt(0), 0) % previewNames.length
-  const secondName = previewNames[(nameIndex + 3) % previewNames.length]
-  return [
-    { id: 'preview-catalog-' + product.id + '-1', productId: product.id, userId: 'preview-catalog-user-' + product.id + '-1', userName: previewNames[nameIndex], rating: 5, comment: comments.fr[0], commentEn: comments.en[0], createdAt: '2026-11-28T10:00:00.000Z', isDemo: true },
-    { id: 'preview-catalog-' + product.id + '-2', productId: product.id, userId: 'preview-catalog-user-' + product.id + '-2', userName: secondName, rating: 4, comment: comments.fr[1], commentEn: comments.en[1], createdAt: '2026-11-29T10:00:00.000Z', isDemo: true },
-  ]
-})
-
-export const SEED_REVIEWS: Review[] = [...BASE_SEED_REVIEWS, ...GENERATED_PREVIEW_REVIEWS]
+export const SEED_REVIEWS: Review[] = BASE_SEED_REVIEWS

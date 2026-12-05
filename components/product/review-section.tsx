@@ -8,6 +8,7 @@ import { Textarea } from '@/components/field'
 import { Stars } from '@/components/stars'
 import { formatDate, useT } from '@/lib/i18n'
 import { addReview, getCurrentUser, getRating, useDB } from '@/lib/store'
+import { getPreviewReviews } from '@/lib/preview-reviews'
 import { cn } from '@/lib/utils'
 
 export function ReviewSection({ productId }: { productId: string }) {
@@ -16,8 +17,12 @@ export function ReviewSection({ productId }: { productId: string }) {
   const user = getCurrentUser(db)
   const allProductReviews = db.reviews.filter((r) => r.productId === productId)
   const verifiedReviews = allProductReviews.filter((r) => !r.isDemo)
-  const sampleReviews = allProductReviews.filter((r) => r.isDemo)
-  const list = verifiedReviews.length > 0 ? verifiedReviews : sampleReviews
+  const product = db.products.find((item) => item.id === productId)
+  const sampleReviews = verifiedReviews.length === 0
+    ? getPreviewReviews(productId, product?.categoryId, allProductReviews)
+    : []
+  const list = [...(verifiedReviews.length > 0 ? verifiedReviews : sampleReviews)]
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
   const verifiedRating = getRating(db.reviews, productId)
   const avg = verifiedRating.count > 0 ? verifiedRating.avg : sampleReviews.length
     ? sampleReviews.reduce((sum, review) => sum + review.rating, 0) / sampleReviews.length
