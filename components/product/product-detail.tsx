@@ -147,8 +147,8 @@ export function ProductDetail({ id }: { id: string }) {
             )}
           </p>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <div className="flex h-12 items-center border" role="group" aria-label={t('quantity')}>
+          <div className="mt-6">
+            <div className="mb-3 flex h-12 w-fit items-center border" role="group" aria-label={t('quantity')}>
               <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1 || soldOut} aria-label={t('decrease')} className="flex h-full w-12 items-center justify-center hover:bg-muted disabled:opacity-40">
                 <Minus className="size-4" />
               </button>
@@ -157,13 +157,15 @@ export function ProductDetail({ id }: { id: string }) {
                 <Plus className="size-4" />
               </button>
             </div>
-            <button type="button" disabled={soldOut} onClick={() => add()} className="h-12 flex-1 bg-foreground px-6 text-xs font-semibold uppercase tracking-[0.2em] text-background transition-opacity hover:opacity-85 disabled:opacity-40">
-              {soldOut ? t('outOfStock') : t('addToCart')}
-            </button>
+            <div className="grid grid-cols-2 gap-3">
+              <button type="button" disabled={soldOut} onClick={() => add()} className="h-12 w-full border border-foreground bg-foreground px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-85 disabled:opacity-40 sm:text-xs sm:tracking-[0.16em]">
+                {soldOut ? t('outOfStock') : t('addToCart')}
+              </button>
+              <button type="button" disabled={soldOut} onClick={() => add(true)} className="h-12 w-full border border-foreground px-3 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background disabled:opacity-40 sm:text-xs sm:tracking-[0.16em]">
+                {t('buyNow')}
+              </button>
+            </div>
           </div>
-          <button type="button" disabled={soldOut} onClick={() => add(true)} className="mt-3 h-12 border border-foreground text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:bg-foreground hover:text-background disabled:opacity-40">
-            {t('buyNow')}
-          </button>
 
           <ul className="mt-8 grid gap-3 border-t pt-6 text-sm sm:grid-cols-3">
             <li className="flex items-center gap-2"><Truck className="size-4" aria-hidden="true" />{t('freeShippingNote')}</li>
