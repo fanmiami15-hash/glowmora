@@ -3,6 +3,7 @@ import { LEGACY_PRODUCTS } from './legacy-products'
 import { BRAND_CATALOG_PRODUCTS } from './brand-catalog'
 import { TRENDING_PRODUCTS } from './trending-products'
 import { SEPHORA_BESTSELLER_PRODUCTS } from './sephora-bestsellers'
+import { SEPHORA_FRANCE_PRODUCTS } from './sephora-france-products'
 import { GIFT_PACK_PRODUCTS } from './gift-packs'
 import { TRENDING_REVIEWS } from './trending-reviews'
 
@@ -141,6 +142,7 @@ export const SEED_PRODUCTS: Product[] = [
       en: 'A serum with 10% niacinamide and 1% zinc, designed to target the appearance of blemishes and excess oil.',
     },
     image: 'https://www.mhtmultiservice.com/cdn/shop/files/0.-THE-ORDINARY-Niacinamide-10_-_-Zinc-1_-Formule-Anti-Imperfections-60-Ml-ordinary-38111633_1080x.jpg?v=1760913313',
+    secondaryImage: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/T/THE_ORDINARY/P3921091/49602-media_1-0.jpg?scaleWidth=3840&scaleMode=fit",
     secondaryImage: 'https://media.ulta.com/i/ulta/2551167cm_alt01?fmt=auto&h=600&w=600',
     stock: 20,
     isNew: false,
@@ -170,6 +172,7 @@ export const SEED_PRODUCTS: Product[] = [
   ...TRENDING_PRODUCTS,
   ...SEPHORA_BESTSELLER_PRODUCTS,
   ...GIFT_PACK_PRODUCTS,
+  ...SEPHORA_FRANCE_PRODUCTS,
 ]
 
 const r = (
