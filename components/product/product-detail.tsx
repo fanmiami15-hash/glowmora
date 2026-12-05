@@ -73,18 +73,20 @@ export function ProductDetail({ id }: { id: string }) {
               <img
                 src={alternateImage}
                 alt={`${product.name} — deuxième vue`}
-                onError={() => { setAlternateFailed(true); setActiveImage(1) }}
+                onError={() => { setAlternateFailed(true); setActiveImage(0) }}
                 className="glow-product-image size-full object-contain p-5 md:p-8"
               />
             )}
             {discount > 0 ? (
               <span className="absolute left-4 top-4 bg-foreground px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-background">-{discount}%</span>
             ) : null}
-            <span className="absolute bottom-4 right-4 bg-background/85 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground backdrop-blur">
-              {activeImage === 0 ? '01 / 02' : '02 / 02'}
-            </span>
+            {hasAlternate ? (
+              <span className="absolute bottom-4 right-4 bg-background/85 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground backdrop-blur">
+                {activeImage === 0 ? '01 / 02' : '02 / 02'}
+              </span>
+            ) : null}
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-3" aria-label="Galerie produit">
+          <div className={`mt-3 grid ${hasAlternate ? 'grid-cols-2' : 'grid-cols-1'} gap-3`} aria-label="Galerie produit">
             <button
               type="button"
               onClick={() => setActiveImage(0)}
@@ -96,21 +98,19 @@ export function ProductDetail({ id }: { id: string }) {
               </span>
               <span className="mt-2 block text-[10px] uppercase tracking-widest text-muted-foreground">Vue principale</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setActiveImage(1)}
-              aria-pressed={activeImage === 1}
-              className={`group overflow-hidden border p-2 text-left transition-colors ${activeImage === 1 ? 'border-foreground' : 'border-border hover:border-foreground/50'}`}
-            >
-              <span className="block aspect-[4/3] overflow-hidden bg-[#f5f1e9]">
-                {hasAlternate ? (
+            {hasAlternate ? (
+              <button
+                type="button"
+                onClick={() => setActiveImage(1)}
+                aria-pressed={activeImage === 1}
+                className={`group overflow-hidden border p-2 text-left transition-colors ${activeImage === 1 ? 'border-foreground' : 'border-border hover:border-foreground/50'}`}
+              >
+                <span className="block aspect-[4/3] overflow-hidden bg-[#f5f1e9]">
                   <img src={alternateImage} alt="" onError={() => setAlternateFailed(true)} className="size-full object-contain p-1" />
-                ) : (
-                  <img src={product.image} alt="" className="glow-detail-zoom size-full object-contain p-1" />
-                )}
-              </span>
-              <span className="mt-2 block text-[10px] uppercase tracking-widest text-muted-foreground">{hasAlternate ? 'Deuxième vue' : 'Détail rapproché'}</span>
-            </button>
+                </span>
+                <span className="mt-2 block text-[10px] uppercase tracking-widest text-muted-foreground">Deuxième vue</span>
+              </button>
+            ) : null}
           </div>
         </div>
 
