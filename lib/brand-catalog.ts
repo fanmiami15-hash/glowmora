@@ -657,6 +657,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "en": "Targeted exfoliating serum for blemish-prone skin."
     },
     "image": "https://www.lojaglamourosa.com/resources/medias/shop/products/thumbnails/shop-brand-large/shop-rt-02178-01-salicylic-acid-2-solution---30ml--1.jpg",
+    "secondaryImage": "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/T/THE_ORDINARY/P10026117/73509-media_1.jpg?scaleWidth=3840&scaleMode=fit",
     "stock": 10,
     "isNew": false,
     "isBestseller": true,
@@ -757,7 +758,8 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Exfoliant puissant à utiliser avec précaution et selon les instructions.",
       "en": "Strong exfoliating solution to use carefully and as directed."
     },
-    "image": "https://ordinary.com.ua/images/detailed/24/the-ordinary-aha-30-bha-2-peeling-solution-kyslotnyi-piling-dlia-oblychchia-30-ml-63606568880988__b2c3c36d94_y64y-fb.png",    "stock": 19,
+    "image": "https://ordinary.com.ua/images/detailed/24/the-ordinary-aha-30-bha-2-peeling-solution-kyslotnyi-piling-dlia-oblychchia-30-ml-63606568880988__b2c3c36d94_y64y-fb.png",
+    "secondaryImage": "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/T/THE_ORDINARY/P3921095/49606-media_1.jpg?scaleWidth=3840&scaleMode=fit",    "stock": 19,
     "isNew": true,
     "isBestseller": true,
     "createdAt": "2026-12-02T10:00:00.000Z",
