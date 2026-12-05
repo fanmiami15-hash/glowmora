@@ -296,10 +296,14 @@
 }
 
 
-/* Product listing: transparent stage, no background panel and no shadow. */
+/* Product listing: soft beige stage, square corners, no border or shadow. */
+.glow-product-card {
+  border-radius: 0 !important;
+}
 .glow-product-card .glow-product-media {
-  background: transparent !important;
+  background: #f5f1e9 !important;
   border: 0 !important;
+  border-radius: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
   isolation: isolate;
@@ -316,21 +320,27 @@
   object-position: center;
   image-rendering: auto;
   backface-visibility: hidden;
-  transform: none;
+  transform: scale(1);
+  transform-origin: center;
   mix-blend-mode: multiply;
   filter: none !important;
   box-shadow: none !important;
-}
-.glow-product-card .glow-product-media img.glow-product-image {
-  transition: none;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1);
 }
 .glow-product-card:hover .glow-product-media img.glow-product-image {
+  transform: scale(1.035) !important;
   filter: none !important;
-  transform: none !important;
 }
 .dark .glow-product-card .glow-product-media {
-  background: transparent !important;
+  background: #2b2721 !important;
+  border-radius: 0 !important;
 }
 .dark .glow-product-card .glow-product-media img {
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
+}
+@media (max-width: 767px) {
+  .glow-product-card,
+  .glow-product-card .glow-product-media {
+    border-radius: 0 !important;
+  }
 }
