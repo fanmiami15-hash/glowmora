@@ -1,4 +1,10 @@
+import type { Metadata } from 'next'
 import { Hero } from '@/components/home/hero'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { url: 'https://glowmora-theta.vercel.app', title: 'Glowmora | Beauté, maquillage, soins & parfums' },
+}
 import { WelcomePopup } from '@/components/home/welcome-popup'
 import { Benefits } from '@/components/home/benefits'
 import { Brands } from '@/components/home/brands'
