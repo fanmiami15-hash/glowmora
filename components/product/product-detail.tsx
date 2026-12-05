@@ -123,8 +123,8 @@ export function ProductDetail({ id }: { id: string }) {
           <a href="#reviews" className="mt-4 flex w-fit items-center gap-2 text-sm hover:underline underline-offset-4">
             <Stars value={avg} label={t('outOf5', { n: avg.toFixed(1) })} />
             <span className="font-medium tabular-nums">{avg.toFixed(1)}</span>
-            <span className="text-[10px] uppercase tracking-wider">Rating</span>
-            <span className="text-muted-foreground">· {t('reviewsCount', { n: count })}{isSample ? ' · aperçu' : ''}</span>
+            <span className="text-[10px] uppercase tracking-wider">{t('rating')}</span>
+            <span className="text-muted-foreground">· {t('reviewsCount', { n: count })}{isSample ? (lang === 'en' ? ' · sample' : ' · aperçu') : ''}</span>
           </a>
 
           <div className="mt-6 flex items-baseline gap-3">
