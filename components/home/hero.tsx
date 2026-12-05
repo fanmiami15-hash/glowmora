@@ -3,9 +3,21 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
-import { useT } from '@/lib/i18n'
+import { useT, type TKey } from '@/lib/i18n'
 
-const slides = [
+type HeroSlide = {
+  image: string
+  eyebrow: TKey
+  title: TKey
+  subtitle: TKey
+  cta: TKey
+  href: string
+  secondary?: TKey
+  secondaryHref?: string
+  position: string
+}
+
+const slides: HeroSlide[] = [
   {
     image: '/images/hero.png',
     eyebrow: 'heroEyebrow',
@@ -84,7 +96,7 @@ export function Hero() {
             </Link>
             {slide.secondary && (
               <Link
-                href={slide.secondaryHref}
+                href={slide.secondaryHref ?? '/shop?promo=1'}
                 className="inline-flex h-12 items-center border border-white/80 px-7 text-xs font-semibold uppercase tracking-[0.2em] transition-colors hover:bg-white hover:text-black"
               >
                 {t(slide.secondary)}
