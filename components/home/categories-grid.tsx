@@ -8,11 +8,12 @@ import { useDB } from '@/lib/store'
 export function CategoriesGrid() {
   const { t, l } = useT()
   const { categories, products } = useDB()
+  const visibleCategories = categories.filter((category) => category.id !== 'gift-sets').slice(0, 5)
   return (
     <section className="mx-auto max-w-7xl px-4 py-20 md:px-6">
       <SectionHeading title={t('categoriesTitle')} subtitle={t('categoriesSubtitle')} />
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 md:gap-4">
-        {categories.map((c) => (
+        {visibleCategories.map((c) => (
           <li key={c.id}>
             <Link href={`/shop?category=${c.id}`} className="group relative block aspect-[3/4] overflow-hidden bg-muted">
               <img

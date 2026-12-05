@@ -16,12 +16,12 @@ export default function HomePage() {
       <Benefits />
       <Brands />
       <CategoriesGrid />
-      <ProductRail kind="gifts" title="giftPacksTitle" subtitle="giftPacksSubtitle" href="/shop?category=gift-sets" />
       <ProductRail kind="bestsellers" title="bestsellersTitle" subtitle="bestsellersSubtitle" href="/shop?sort=rating" />
       <PromoBanner />
       <ProductRail kind="new" title="newTitle" subtitle="newSubtitle" href="/shop?sort=newest" />
       <ProductRail kind="sale" title="saleTitle" subtitle="saleSubtitle" href="/shop?promo=1" />
       <Testimonials />
+      <ProductRail kind="gifts" title="giftPacksTitle" subtitle="giftPacksSubtitle" href="/shop?category=gift-sets" />
       <FaqSection />
       <Newsletter />
     </>
