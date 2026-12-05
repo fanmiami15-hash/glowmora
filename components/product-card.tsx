@@ -14,7 +14,7 @@ import type { Product } from '@/lib/types'
 export function ProductCard({ product }: { product: Product }) {
   const { t, l, lang } = useT()
   const { reviews, categories } = useDB()
-  const { avg: displayedRating, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 4.5, product.categoryId)
+  const { avg: displayedRating, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 4.5)
   const category = categories.find((c) => c.id === product.categoryId)
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const soldOut = product.stock <= 0
