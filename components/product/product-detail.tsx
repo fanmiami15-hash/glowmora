@@ -72,6 +72,7 @@ export function ProductDetail({ id }: { id: string }) {
             ) : (
               <img
                 src={alternateImage}
+                referrerPolicy="no-referrer"
                 alt={`${product.name} — deuxième vue`}
                 onError={() => { tryNextAlternate(); setActiveImage(0) }}
                 className="glow-product-image size-full object-contain p-5 md:p-8"
@@ -106,7 +107,7 @@ export function ProductDetail({ id }: { id: string }) {
                 className={`group overflow-hidden border p-2 text-left transition-colors ${activeImage === 1 ? 'border-foreground' : 'border-border hover:border-foreground/50'}`}
               >
                 <span className="block aspect-[4/3] overflow-hidden bg-[#f5f1e9]">
-                  <img src={alternateImage} alt="" onError={tryNextAlternate} className="size-full object-contain p-1" />
+                  <img src={alternateImage} alt="" referrerPolicy="no-referrer" onError={tryNextAlternate} className="size-full object-contain p-1" />
                 </span>
                 <span className="mt-2 block text-[10px] uppercase tracking-widest text-muted-foreground">Deuxième vue</span>
               </button>
