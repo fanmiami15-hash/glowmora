@@ -12,7 +12,8 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "fr": "Nettoyant moussant pour peaux normales à grasses, avec céramides essentiels et niacinamide.",
       "en": "Foaming cleanser for normal to oily skin with essential ceramides and niacinamide."
     },
-    "image": "https://skintypesolutions.com/cdn/shop/files/cerave-foaming-facial-cleanser-for-normal-to-oily-skin-cerave-8-oz-shop-at-skin-type-solutions_1680x.jpg?v=1730912638",    "stock": 8,
+    "image": "https://skintypesolutions.com/cdn/shop/files/cerave-foaming-facial-cleanser-for-normal-to-oily-skin-cerave-8-oz-shop-at-skin-type-solutions_1680x.jpg?v=1730912638",
+    "secondaryImage": "https://kbellebliss.ae/cdn/shop/files/6182Lj1WlxL._AC_SL1500.png?v=1771756595&width=1946",    "stock": 8,
     "isNew": true,
     "isBestseller": false,
     "createdAt": "2026-12-02T10:00:00.000Z",
@@ -163,6 +164,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "en": "Soothing repairing balm for irritated and fragile skin."
     },
     "image": "https://wifna.com/cdn/shop/files/rn-image_picker_lib_temp_fef0c91b-7bdf-4307-a8eb-2e10b7c2414c.png?v=1768161302&width=1080",
+    "secondaryImage": "https://image.hsv-tech.io/1920x0/bbx/common/97b36d09-3f70-4042-9d7d-f86c2b301311.webp",
     "stock": 38,
     "isNew": false,
     "isBestseller": false,
@@ -316,6 +318,7 @@ export const BRAND_CATALOG_PRODUCTS: Product[] = [
       "en": "An iconic floral aldehyde fragrance with timeless, elegant notes."
     },
     "image": "https://www.chanel.com/images/t_one/w_0.51%2Ch_0.51%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1240/n-5-eau-de-parfum-spray-6-8fl-oz--packshot-default-125560-8840082063390.jpg",
+    "secondaryImage": "https://media.marionnaud.fr/medias/sys_master/prd-images/h80/h74/12457212575774/prd-back-100005089_2000x2000/prd-back-100005089-2000x2000.png",
     "stock": 35,
     "isNew": false,
     "isBestseller": false,
