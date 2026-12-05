@@ -1,4 +1,4 @@
-'import type { Product } from './types'
+import type { Product } from './types'
 
 /**
  * Returns a short, ordered list of alternate gallery assets for the same product.
