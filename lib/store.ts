@@ -127,6 +127,7 @@ function loadDB(): DB {
     return {
       ...product,
       ...(refreshImage ? { image: seedProduct.image } : {}),
+      ...(seedProduct.secondaryImage ? { secondaryImage: seedProduct.secondaryImage } : {}),
       ...(product.demoRating == null && seedProduct.demoRating != null ? { demoRating: seedProduct.demoRating } : {}),
     }
   })
