@@ -20,7 +20,7 @@ export function ProductDetail({ id }: { id: string }) {
   const { products, categories, reviews } = useDB()
   const [qty, setQty] = useState(1)
   const [activeImage, setActiveImage] = useState(0)
-  const [alternateFailed, setAlternateFailed] = useState(false)
+  const [alternateImageIndex, setAlternateImageIndex] = useState(0)
 
   const product = products.find((p) => p.id === id)
   if (!product) {
@@ -33,11 +33,15 @@ export function ProductDetail({ id }: { id: string }) {
   const related = products.filter((p) => p.categoryId === product.categoryId && p.id !== product.id).slice(0, 4)
   const soldOut = product.stock <= 0
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
-  const sephoraAlternate = product.image.includes('sephora.com/productimages/sku/')
-    ? product.image.replace('-main-zoom.jpg', '-av-1-zoom.jpg')
-    : undefined
-  const hasAlternate = Boolean(!alternateFailed && (product.secondaryImage || sephoraAlternate))
-  const alternateImage = hasAlternate ? (product.secondaryImage ?? sephoraAlternate!) : product.image
+  const sephoraBase = product.image.match(/^(https:\/\/www\\.sephora\\.com\/productimages\/sku\/s\\d+)-main-zoom\\.jpg(?:\\?.*)?$/)?.[1]
+  const alternateCandidates = product.secondaryImage
+    ? [product.secondaryImage]
+    : sephoraBase
+      ? Array.from({ length: 9 }, (_, index) => `${sephoraBase}-av-${index + 1}-zoom.jpg?imwidth=315`)
+      : []
+  const alternateImage = alternateCandidates[alternateImageIndex]
+  const hasAlternate = Boolean(alternateImage)
+  const tryNextAlternate = () => setAlternateImageIndex((index) => index + 1 < alternateCandidates.length ? index + 1 : alternateCandidates.length)
 
   const add = (goToCart = false) => {
     addToCart(product.id, qty)
@@ -73,7 +77,7 @@ export function ProductDetail({ id }: { id: string }) {
               <img
                 src={alternateImage}
                 alt={`${product.name} — deuxième vue`}
-                onError={() => { setAlternateFailed(true); setActiveImage(0) }}
+                onError={() => { tryNextAlternate(); setActiveImage(0) }}
                 className="glow-product-image size-full object-contain p-5 md:p-8"
               />
             )}
@@ -106,7 +110,7 @@ export function ProductDetail({ id }: { id: string }) {
                 className={`group overflow-hidden border p-2 text-left transition-colors ${activeImage === 1 ? 'border-foreground' : 'border-border hover:border-foreground/50'}`}
               >
                 <span className="block aspect-[4/3] overflow-hidden bg-[#f5f1e9]">
-                  <img src={alternateImage} alt="" onError={() => setAlternateFailed(true)} className="size-full object-contain p-1" />
+                  <img src={alternateImage} alt="" onError={tryNextAlternate} className="size-full object-contain p-1" />
                 </span>
                 <span className="mt-2 block text-[10px] uppercase tracking-widest text-muted-foreground">Deuxième vue</span>
               </button>
