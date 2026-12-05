@@ -357,3 +357,21 @@
     border-radius: 0 !important;
   }
 }
+
+
+/* Product gallery: consistent second view for every catalogue item. */
+.glow-product-image-zoom,
+.glow-detail-zoom {
+  transform: scale(1.38);
+  transform-origin: center;
+}
+.glow-product-image-secondary.glow-product-image-zoom {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glow-product-card:hover .glow-product-image-secondary.glow-product-image-zoom,
+  .glow-product-card:focus-within .glow-product-image-secondary.glow-product-image-zoom {
+    opacity: 1;
+    transform: scale(1.42);
+  }
+}

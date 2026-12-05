@@ -19,6 +19,8 @@ export function ProductDetail({ id }: { id: string }) {
   const hydrated = useHydrated()
   const { products, categories, reviews } = useDB()
   const [qty, setQty] = useState(1)
+  const [activeImage, setActiveImage] = useState(0)
+  const [alternateFailed, setAlternateFailed] = useState(false)
 
   const product = products.find((p) => p.id === id)
   if (!product) {
@@ -31,6 +33,11 @@ export function ProductDetail({ id }: { id: string }) {
   const related = products.filter((p) => p.categoryId === product.categoryId && p.id !== product.id).slice(0, 4)
   const soldOut = product.stock <= 0
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
+  const sephoraAlternate = product.image.includes('sephora.com/productimages/sku/')
+    ? product.image.replace('-main-zoom.jpg', '-av-1-zoom.jpg')
+    : undefined
+  const hasAlternate = Boolean(!alternateFailed && (product.secondaryImage || sephoraAlternate))
+  const alternateImage = hasAlternate ? (product.secondaryImage ?? sephoraAlternate!) : product.image
 
   const add = (goToCart = false) => {
     addToCart(product.id, qty)
@@ -53,11 +60,58 @@ export function ProductDetail({ id }: { id: string }) {
       </nav>
 
       <div className="grid gap-10 md:grid-cols-2 lg:gap-16">
-        <div className="glow-product-media relative aspect-square overflow-hidden rounded-sm animate-in fade-in duration-500">
-          <ProductImage src={product.image} alt={product.name} className="glow-product-image size-full object-contain p-5 md:p-8" priority />
-          {discount > 0 ? (
-            <span className="absolute left-4 top-4 bg-foreground px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-background">-{discount}%</span>
-          ) : null}
+        <div className="animate-in fade-in duration-500">
+          <div className="glow-product-media relative aspect-square overflow-hidden rounded-sm">
+            {activeImage === 0 || (activeImage === 1 && !hasAlternate) ? (
+              <ProductImage
+                src={product.image}
+                alt={activeImage === 0 ? product.name : `${product.name} — détail rapproché`}
+                className={`glow-product-image size-full object-contain p-5 md:p-8 ${activeImage === 1 ? 'glow-detail-zoom' : ''}`}
+                priority
+              />
+            ) : (
+              <img
+                src={alternateImage}
+                alt={`${product.name} — deuxième vue`}
+                onError={() => { setAlternateFailed(true); setActiveImage(1) }}
+                className="glow-product-image size-full object-contain p-5 md:p-8"
+              />
+            )}
+            {discount > 0 ? (
+              <span className="absolute left-4 top-4 bg-foreground px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-background">-{discount}%</span>
+            ) : null}
+            <span className="absolute bottom-4 right-4 bg-background/85 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground backdrop-blur">
+              {activeImage === 0 ? '01 / 02' : '02 / 02'}
+            </span>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-3" aria-label="Galerie produit">
+            <button
+              type="button"
+              onClick={() => setActiveImage(0)}
+              aria-pressed={activeImage === 0}
+              className={`group overflow-hidden border p-2 text-left transition-colors ${activeImage === 0 ? 'border-foreground' : 'border-border hover:border-foreground/50'}`}
+            >
+              <span className="block aspect-[4/3] overflow-hidden bg-[#f5f1e9]">
+                <img src={product.image} alt="" className="size-full object-contain p-1" />
+              </span>
+              <span className="mt-2 block text-[10px] uppercase tracking-widest text-muted-foreground">Vue principale</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveImage(1)}
+              aria-pressed={activeImage === 1}
+              className={`group overflow-hidden border p-2 text-left transition-colors ${activeImage === 1 ? 'border-foreground' : 'border-border hover:border-foreground/50'}`}
+            >
+              <span className="block aspect-[4/3] overflow-hidden bg-[#f5f1e9]">
+                {hasAlternate ? (
+                  <img src={alternateImage} alt="" onError={() => setAlternateFailed(true)} className="size-full object-contain p-1" />
+                ) : (
+                  <img src={product.image} alt="" className="glow-detail-zoom size-full object-contain p-1" />
+                )}
+              </span>
+              <span className="mt-2 block text-[10px] uppercase tracking-widest text-muted-foreground">{hasAlternate ? 'Deuxième vue' : 'Détail rapproché'}</span>
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-700">
