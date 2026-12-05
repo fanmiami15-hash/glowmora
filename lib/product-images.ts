@@ -1,9 +1,8 @@
 import type { Product } from './types'
 
 /**
- * Returns a short, ordered list of alternate gallery assets for the same product.
- * The supplied catalogue image is always tried first; fallbacks only use the
- * same Sephora/Ulta product asset identifiers, never another product.
+ * Build fallback URLs from the same product's own image gallery.
+ * The catalogue's second image is always attempted first.
  */
 export function getSecondaryImageCandidates(product: Pick<Product, 'image' | 'secondaryImage'>): string[] {
   const candidates: string[] = []
@@ -13,12 +12,11 @@ export function getSecondaryImageCandidates(product: Pick<Product, 'image' | 'se
 
   add(product.secondaryImage)
 
-  const source = product.secondaryImage || product.image
-  if (source.includes('media.sephora.eu/content/')) {
-    const [path, query = ''] = source.split('?')
+  const addSephoraGalleryVariants = (url: string) => {
+    if (!url.includes('media.sephora.eu/content/')) return
+    const [path, query = ''] = url.split('?')
     const suffix = query ? `?${query}` : ''
     const file = path.split('/').pop() || ''
-    const extension = file.match(/\.(?:jpe?g|png|webp)$/i)?.[0] || '.jpg'
     const variants = [
       'media_1', 'media_1-0', 'media_1-1', 'media_1-2',
       'media_2', 'media_2-0', 'media_2-1',
@@ -30,14 +28,22 @@ export function getSecondaryImageCandidates(product: Pick<Product, 'image' | 'se
     }
   }
 
-  if (source.includes('media.ulta.com/i/ulta/')) {
-    const [path, query = ''] = source.split('?')
+  const addUltaGalleryVariants = (url: string) => {
+    if (!url.includes('media.ulta.com/i/ulta/')) return
+    const [path, query = ''] = url.split('?')
     const suffix = query ? `?${query}` : ''
     for (const n of ['02', '03', '04']) {
       const next = path.replace(/_alt0?\d+$/i, `_alt${n}`)
       if (next !== path) add(next + suffix)
     }
   }
+
+  if (product.secondaryImage) {
+    addSephoraGalleryVariants(product.secondaryImage)
+    addUltaGalleryVariants(product.secondaryImage)
+  }
+  addSephoraGalleryVariants(product.image)
+  addUltaGalleryVariants(product.image)
 
   if (product.image.includes('sephora.com/productimages/sku/')) {
     const base = product.image.split('?')[0].replace('-main-zoom.jpg', '')
