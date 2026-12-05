@@ -63,7 +63,7 @@ export function SiteHeader() {
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
 
-        <Link href="/" className="font-serif text-2xl font-semibold tracking-[0.2em] md:text-3xl" aria-label="Glowmora">
+        <Link href="/" className="shrink-0 whitespace-nowrap font-serif text-[18px] font-semibold tracking-[0.08em] sm:text-2xl sm:tracking-[0.14em] md:text-3xl" aria-label="Glowmora">
           GLO<span className="relative inline-block">W<span aria-hidden="true" className="absolute -top-[0.42em] right-[-0.42em] text-[0.58em] leading-none text-[#b59b7b]">*</span></span>MORA
         </Link>
 
