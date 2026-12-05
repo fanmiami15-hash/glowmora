@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useState } from 'react'
 import { ShoppingBag } from 'lucide-react'
 import { ProductImage } from '@/components/product/product-image'
 import { toast } from 'sonner'
@@ -16,6 +17,13 @@ export function ProductCard({ product }: { product: Product }) {
   const category = categories.find((c) => c.id === product.categoryId)
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const soldOut = product.stock <= 0
+  const [secondaryImageFailed, setSecondaryImageFailed] = useState(false)
+  const secondaryImage = product.secondaryImage ?? (
+    product.image.includes('sephora.com/productimages/sku/')
+      ? product.image.replace('-main-zoom.jpg', '-av-1-zoom.jpg')
+      : undefined
+  )
+  const showSecondaryImage = Boolean(secondaryImage && secondaryImage !== product.image && !secondaryImageFailed)
 
   return (
     <article className="glow-product-card group flex flex-col">
@@ -30,8 +38,18 @@ export function ProductCard({ product }: { product: Product }) {
           <ProductImage
             src={product.image}
             alt={product.name}
-            className="glow-product-image absolute inset-0 size-full object-contain p-3 sm:p-5"
+            className={`glow-product-image glow-product-image-primary absolute inset-0 size-full object-contain p-3 sm:p-5 ${showSecondaryImage ? 'glow-has-secondary' : ''}`}
           />
+          {showSecondaryImage ? (
+            <img
+              src={secondaryImage}
+              alt={`${product.name} — alternate view`}
+              loading="lazy"
+              decoding="async"
+              onError={() => setSecondaryImageFailed(true)}
+              className="glow-product-image glow-product-image-secondary pointer-events-none absolute inset-0 size-full object-contain p-3 sm:p-5"
+            />
+          ) : null}
         </Link>
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
           {product.categoryId === 'gift-sets' ? (
