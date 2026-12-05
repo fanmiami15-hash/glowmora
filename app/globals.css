@@ -296,32 +296,41 @@
 }
 
 
-/* Soft beige product studio: blend away white photo squares and add gentle depth. */
-.glow-product-media {
-  background: #f6f1ea !important;
+/* Product listing: transparent stage, no background panel and no shadow. */
+.glow-product-card .glow-product-media {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
   isolation: isolate;
   position: relative;
+  overflow: hidden;
 }
-.glow-product-media img {
+.glow-product-card .glow-product-media::before {
+  content: none !important;
+  display: none !important;
+}
+.glow-product-card .glow-product-media img {
   display: block;
-  background: transparent;
+  background: transparent !important;
   object-position: center;
   image-rendering: auto;
   backface-visibility: hidden;
-  transform: translateZ(0);
+  transform: none;
   mix-blend-mode: multiply;
-  transform-origin: center;
-  filter: drop-shadow(0 11px 9px rgb(67 49 31 / 17%)) drop-shadow(0 3px 3px rgb(67 49 31 / 9%));
+  filter: none !important;
+  box-shadow: none !important;
 }
-.glow-product-media img.glow-product-image {
-  transition: filter .3s ease;
+.glow-product-card .glow-product-media img.glow-product-image {
+  transition: none;
 }
-@media (hover: hover) and (pointer: fine) {
-  .glow-product-card:hover .glow-product-media img.glow-product-image {
-    filter: drop-shadow(0 13px 10px rgb(67 49 31 / 19%));
-  }
+.glow-product-card:hover .glow-product-media img.glow-product-image {
+  filter: none !important;
+  transform: none !important;
 }
-.dark .glow-product-media {
-  background: #f6f1ea !important;
+.dark .glow-product-card .glow-product-media {
+  background: transparent !important;
 }
-.dark .glow-product-media img { mix-blend-mode: multiply; }
+.dark .glow-product-card .glow-product-media img {
+  mix-blend-mode: multiply;
+}
