@@ -30,7 +30,7 @@ export function ProductDetail({ id }: { id: string }) {
   }
 
   const category = categories.find((c) => c.id === product.categoryId)
-  const { avg, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
+  const { avg, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 0, product.categoryId)
   const related = products.filter((p) => p.categoryId === product.categoryId && p.id !== product.id).slice(0, 4)
   const soldOut = product.stock <= 0
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
