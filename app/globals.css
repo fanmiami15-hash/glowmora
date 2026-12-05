@@ -296,9 +296,9 @@
 }
 
 
-/* Seamless beige product stage: no image-frame shadow, only a soft ground shadow. */
-.glow-product-media {
-  background: radial-gradient(ellipse at 50% 42%, #fbf8f3 0%, #f6f0e7 70%, #f3ece2 100%) !important;
+/* Product listing: transparent stage, no background panel and no shadow. */
+.glow-product-card .glow-product-media {
+  background: transparent !important;
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
@@ -306,45 +306,31 @@
   position: relative;
   overflow: hidden;
 }
-.glow-product-media::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  left: 21%;
-  right: 21%;
-  bottom: 12%;
-  height: 9%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(68 49 29 / 23%) 0%, rgb(68 49 29 / 10%) 42%, transparent 74%);
-  filter: blur(12px);
-  pointer-events: none;
+.glow-product-card .glow-product-media::before {
+  content: none !important;
+  display: none !important;
 }
-.glow-product-media > a,
-.glow-product-media > img,
-.glow-product-media > div {
-  z-index: 1;
-}
-.glow-product-media img {
+.glow-product-card .glow-product-media img {
   display: block;
   background: transparent !important;
   object-position: center;
   image-rendering: auto;
   backface-visibility: hidden;
-  transform: translateZ(0);
+  transform: none;
   mix-blend-mode: multiply;
-  transform-origin: center;
-  filter: contrast(1.025) saturate(1.025);
+  filter: none !important;
+  box-shadow: none !important;
 }
-.glow-product-media img.glow-product-image {
-  transition: filter .3s ease, transform .3s ease;
+.glow-product-card .glow-product-media img.glow-product-image {
+  transition: none;
 }
-@media (hover: hover) and (pointer: fine) {
-  .glow-product-card:hover .glow-product-media img.glow-product-image {
-    filter: contrast(1.04) saturate(1.04);
-    transform: translateY(-2px) translateZ(0);
-  }
+.glow-product-card:hover .glow-product-media img.glow-product-image {
+  filter: none !important;
+  transform: none !important;
 }
-.dark .glow-product-media {
-  background: radial-gradient(ellipse at 50% 42%, #fbf8f3 0%, #f6f0e7 70%, #f3ece2 100%) !important;
+.dark .glow-product-card .glow-product-media {
+  background: transparent !important;
 }
-.dark .glow-product-media img { mix-blend-mode: multiply; }
+.dark .glow-product-card .glow-product-media img {
+  mix-blend-mode: multiply;
+}
