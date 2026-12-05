@@ -88,7 +88,7 @@ export function ProductCard({ product }: { product: Product }) {
           <span className="font-medium tabular-nums">{displayedRating.toFixed(1)}</span>
           <span className="text-[10px] uppercase tracking-wider">{t('rating')}</span>
           {count > 0 ? <span>({t('reviewsCount', { n: count })})</span> : null}
-          {isSample ? <span className="text-[10px] italic">· Avis illustratifs</span> : null}
+          {isSample ? <span className="text-[10px] italic">· {lang === 'en' ? 'Sample reviews' : 'Avis illustratifs'}</span> : null}
         </div>
         <div className="mt-1 flex items-baseline gap-2">
           <span className="font-semibold">{formatPrice(product.price, lang)}</span>
