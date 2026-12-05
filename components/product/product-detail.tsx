@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ChevronRight, Minus, Plus, RotateCcw, ShieldCheck, Truck } from 'lucide-react'
+import { ChevronRight, Minus, Plus, RotateCcw, ShieldCheck, ShoppingBag, Truck } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageLoading, PageMessage } from '@/components/page-state'
 import { ProductCard } from '@/components/product-card'
@@ -170,6 +170,20 @@ export function ProductDetail({ id }: { id: string }) {
             <li className="flex items-center gap-2"><ShieldCheck className="size-4" aria-hidden="true" />{t('authenticNote')}</li>
             <li className="flex items-center gap-2"><RotateCcw className="size-4" aria-hidden="true" />{t('returnsNote')}</li>
           </ul>
+        </div>
+      </div>
+
+
+      <div className="fixed inset-x-0 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] z-40 border-t border-border bg-background/95 px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,0.10)] backdrop-blur-xl md:hidden">
+        <div className="mx-auto flex max-w-xl items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <span className="block text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Prix</span>
+            <span className="block truncate text-lg font-semibold tabular-nums">{formatPrice(product.price, lang)}</span>
+          </div>
+          <button type="button" disabled={soldOut} onClick={() => add()} className="inline-flex h-12 min-w-[58%] items-center justify-center gap-2 rounded-sm bg-foreground px-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-background shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-40">
+            <ShoppingBag className="size-4" aria-hidden="true" />
+            {soldOut ? t('outOfStock') : t('addToCart')}
+          </button>
         </div>
       </div>
 
