@@ -17,12 +17,15 @@ export function ProductCard({ product }: { product: Product }) {
   const category = categories.find((c) => c.id === product.categoryId)
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const soldOut = product.stock <= 0
-  const [secondaryImageFailed, setSecondaryImageFailed] = useState(false)
-  const sephoraAlternate = product.image.includes('sephora.com/productimages/sku/')
-    ? product.image.replace('-main-zoom.jpg', '-av-1-zoom.jpg')
-    : undefined
-  const secondaryImage = product.secondaryImage ?? sephoraAlternate
-  const showSecondaryImage = Boolean(secondaryImage && !secondaryImageFailed)
+  const [secondaryImageIndex, setSecondaryImageIndex] = useState(0)
+  const sephoraBase = product.image.includes('sephora.com/productimages/sku/') ? product.image.split('?')[0].replace('-main-zoom.jpg', '') : undefined
+  const secondaryCandidates = product.secondaryImage
+    ? [product.secondaryImage]
+    : sephoraBase
+      ? Array.from({ length: 9 }, (_, index) => `${sephoraBase}-av-${index + 1}-zoom.jpg?imwidth=315`)
+      : []
+  const secondaryImage = secondaryCandidates[secondaryImageIndex]
+  const showSecondaryImage = Boolean(secondaryImage)
 
   return (
     <article className="glow-product-card group flex flex-col">
@@ -45,7 +48,7 @@ export function ProductCard({ product }: { product: Product }) {
               alt={`${product.name} — alternate view`}
               loading="lazy"
               decoding="async"
-              onError={() => setSecondaryImageFailed(true)}
+              onError={() => setSecondaryImageIndex((index) => index + 1 < secondaryCandidates.length ? index + 1 : secondaryCandidates.length)}
               className="glow-product-image glow-product-image-secondary pointer-events-none absolute inset-0 size-full object-contain p-3 sm:p-5"
             />
           ) : null}
