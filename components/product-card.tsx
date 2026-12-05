@@ -41,6 +41,7 @@ export function ProductCard({ product }: { product: Product }) {
           {showSecondaryImage ? (
             <img
               src={secondaryImage!}
+              referrerPolicy="no-referrer"
               alt={`${product.name} — alternate view`}
               loading="lazy"
               decoding="async"
