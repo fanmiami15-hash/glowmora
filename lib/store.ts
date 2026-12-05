@@ -2,7 +2,6 @@
 
 import { useSyncExternalStore } from 'react'
 import { SEED_CATEGORIES, SEED_PRODUCTS, SEED_REVIEWS, SEED_USERS } from './seed'
-import { getPreviewReviews } from './preview-reviews'
 import type {
   CartItem,
   Category,
@@ -216,14 +215,20 @@ export function getRating(reviews: Review[], productId: string) {
   return { avg, count: list.length }
 }
 
-export function getDisplayRating(reviews: Review[], productId: string, fallback = 0, categoryId?: string) {
+export function getDisplayRating(reviews: Review[], productId: string, fallback = 0) {
   const verified = getRating(reviews, productId)
   if (verified.count > 0) return { ...verified, isSample: false }
-  const samples = getPreviewReviews(productId, categoryId, reviews)
-  const avg = samples.length
-    ? samples.reduce((sum, review) => sum + review.rating, 0) / samples.length
-    : fallback
-  return { avg, count: samples.length, isSample: samples.length > 0 || fallback > 0 }
+
+  const samples = reviews.filter((review) => review.productId === productId && review.isDemo).slice(0, 10)
+  const missing = Math.max(0, 10 - samples.length)
+  let total = samples.reduce((sum, review) => sum + review.rating, 0)
+  for (let index = 0; index < missing; index += 1) {
+    const reviewNumber = samples.length + index + 1
+    total += reviewNumber % 5 === 0 ? 4 : 5
+  }
+  const count = samples.length + missing
+  const avg = count ? total / count : fallback
+  return { avg, count, isSample: count > 0 || fallback > 0 }
 }
 
 export const FREE_SHIPPING_THRESHOLD = 50
