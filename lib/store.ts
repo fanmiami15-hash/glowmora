@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 import { SEED_CATEGORIES, SEED_PRODUCTS, SEED_REVIEWS, SEED_USERS } from './seed'
+import { getPreviewReviews } from './preview-reviews'
 import type {
   CartItem,
   Category,
@@ -215,10 +216,10 @@ export function getRating(reviews: Review[], productId: string) {
   return { avg, count: list.length }
 }
 
-export function getDisplayRating(reviews: Review[], productId: string, fallback = 0) {
+export function getDisplayRating(reviews: Review[], productId: string, fallback = 0, categoryId?: string) {
   const verified = getRating(reviews, productId)
   if (verified.count > 0) return { ...verified, isSample: false }
-  const samples = reviews.filter((r) => r.productId === productId && r.isDemo)
+  const samples = getPreviewReviews(productId, categoryId, reviews)
   const avg = samples.length
     ? samples.reduce((sum, review) => sum + review.rating, 0) / samples.length
     : fallback
