@@ -5,7 +5,6 @@ import { Providers } from '@/components/providers'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { MobileBottomNav } from '@/components/mobile-bottom-nav'
-import { AmbientMusic } from '@/components/ambient-music'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -36,7 +35,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <main className="flex-1">{children}</main>
           <SiteFooter />
           <MobileBottomNav />
-          <AmbientMusic />
         </Providers>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
