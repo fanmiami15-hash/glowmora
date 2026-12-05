@@ -21,9 +21,8 @@ export function ProductCard({ product }: { product: Product }) {
   const sephoraAlternate = product.image.includes('sephora.com/productimages/sku/')
     ? product.image.replace('-main-zoom.jpg', '-av-1-zoom.jpg')
     : undefined
-  const secondaryImage = product.secondaryImage ?? sephoraAlternate ?? product.image
-  const useZoomSecondary = secondaryImageFailed || (!product.secondaryImage && !sephoraAlternate)
-  const showSecondaryImage = true
+  const secondaryImage = product.secondaryImage ?? sephoraAlternate
+  const showSecondaryImage = Boolean(secondaryImage && !secondaryImageFailed)
 
   return (
     <article className="glow-product-card group flex flex-col">
@@ -42,12 +41,12 @@ export function ProductCard({ product }: { product: Product }) {
           />
           {showSecondaryImage ? (
             <img
-              src={useZoomSecondary ? product.image : secondaryImage}
+              src={secondaryImage!}
               alt={`${product.name} — alternate view`}
               loading="lazy"
               decoding="async"
               onError={() => setSecondaryImageFailed(true)}
-              className={`glow-product-image glow-product-image-secondary pointer-events-none absolute inset-0 size-full object-contain p-3 sm:p-5 ${useZoomSecondary ? 'glow-product-image-zoom' : ''}`}
+              className="glow-product-image glow-product-image-secondary pointer-events-none absolute inset-0 size-full object-contain p-3 sm:p-5"
             />
           ) : null}
         </Link>
