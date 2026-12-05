@@ -123,6 +123,7 @@ export const SEED_PRODUCTS: Product[] = [
       en: 'Dior Addict Lip Glow lip balm in shade 001 Pink, designed to reveal a natural-looking rosy tint.',
     },
     image: 'https://img.pchome.com.tw/cs/items/DDBH21A900GLP7E/000001_1701763369.jpg',
+    secondaryImage: 'https://a.cdnsbn.com/images/products/xl/26531780102-1.jpg',
     stock: 14,
     isNew: true,
     isBestseller: true,

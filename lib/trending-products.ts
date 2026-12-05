@@ -31,6 +31,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "en": "Glycolic acid exfoliating toner for smoother, brighter-looking skin."
     },
     "image": "https://www.blankbeautybh.com/cdn/shop/files/e4Ufcdg37Mp3d6LJn5wgPYPZko9KQh2MxJubldKy.webp?v=1726599193&width=1946",
+    "secondaryImage": "https://image-optimizer-th.production.sephora-asia.net/eyJlZGl0cyI6eyJyZXNpemUiOnt9fX0%3D/images/product_images/1_Product_769915234060-The-Ordinary-Glycolic-Acid-7-Exfoliat_009448827f48ce6811303f8ffa43979e48ab035d_1734426305.png",
     "stock": 19,
     "isNew": false,
     "isBestseller": true,
@@ -48,6 +49,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "en": "Hydrating snail mucin essence for soft, comfortable-looking skin."
     },
     "image": "https://nectarbeautyhub.com/cdn/shop/files/cosrx-advanced-snail-96-mucin-power-essence-100ml-8126257_1024x1024.png?v=1774023847",
+    "secondaryImage": "https://static.thcdn.com/productimg/original/11401174-1325238016812216.jpg",
     "stock": 26,
     "isNew": false,
     "isBestseller": true,
@@ -81,6 +83,7 @@ export const TRENDING_PRODUCTS: Product[] = [
       "en": "Iconic liquid lip and cheek tint with a fresh, natural-looking finish."
     },
     "image": "https://freshbeautyco.com.au/cdn/shop/files/FBC-253606_1400x.png?v=1698110033",
+    "secondaryImage": "https://static.thcdn.com/productimg/1600/1600/12434491-4694804423241955.jpg",
     "stock": 12,
     "isNew": false,
     "isBestseller": true,
