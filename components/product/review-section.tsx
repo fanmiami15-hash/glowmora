@@ -128,7 +128,7 @@ export function ReviewSection({ productId }: { productId: string }) {
                 </div>
                 <time dateTime={r.createdAt} className="text-xs text-muted-foreground">{formatDate(r.createdAt, lang)}</time>
               </div>
-              <p className="mt-3 leading-relaxed">{r.comment}</p>
+              <p className="mt-3 leading-relaxed">{lang === 'en' && r.commentEn ? r.commentEn : r.comment}</p>
               {r.isDemo ? <p className="mt-2 text-[10px] uppercase tracking-wider text-muted-foreground">{lang === 'fr' ? 'Avis illustratif' : 'Sample review'}</p> : null}
             </li>
           ))}

@@ -35,6 +35,7 @@ export interface Review {
   userName: string
   rating: number
   comment: string
+  commentEn?: string
   createdAt: string
   isDemo?: boolean
 }
