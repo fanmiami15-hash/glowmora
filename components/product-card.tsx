@@ -22,8 +22,8 @@ export function ProductCard({ product }: { product: Product }) {
     ? product.image.replace('-main-zoom.jpg', '-av-1-zoom.jpg')
     : undefined
   const secondaryImage = product.secondaryImage ?? sephoraAlternate ?? product.image
-  const useZoomSecondary = !product.secondaryImage && (!sephoraAlternate || secondaryImageFailed)
-  const showSecondaryImage = !secondaryImageFailed || useZoomSecondary
+  const useZoomSecondary = secondaryImageFailed || (!product.secondaryImage && !sephoraAlternate)
+  const showSecondaryImage = true
 
   return (
     <article className="glow-product-card group flex flex-col">
@@ -42,7 +42,7 @@ export function ProductCard({ product }: { product: Product }) {
           />
           {showSecondaryImage ? (
             <img
-              src={secondaryImage}
+              src={useZoomSecondary ? product.image : secondaryImage}
               alt={`${product.name} — alternate view`}
               loading="lazy"
               decoding="async"
