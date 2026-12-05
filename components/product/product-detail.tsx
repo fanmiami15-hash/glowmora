@@ -11,6 +11,7 @@ import { Stars } from '@/components/stars'
 import { ReviewSection } from '@/components/product/review-section'
 import { ProductImage } from '@/components/product/product-image'
 import { formatPrice, useT } from '@/lib/i18n'
+import { getSecondaryImageCandidates } from '@/lib/product-images'
 import { addToCart, getDisplayRating, useDB, useHydrated } from '@/lib/store'
 
 export function ProductDetail({ id }: { id: string }) {
@@ -33,12 +34,7 @@ export function ProductDetail({ id }: { id: string }) {
   const related = products.filter((p) => p.categoryId === product.categoryId && p.id !== product.id).slice(0, 4)
   const soldOut = product.stock <= 0
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
-  const sephoraBase = product.image.includes('sephora.com/productimages/sku/') ? product.image.split('?')[0].replace('-main-zoom.jpg', '') : undefined
-  const alternateCandidates = product.secondaryImage
-    ? [product.secondaryImage]
-    : sephoraBase
-      ? Array.from({ length: 9 }, (_, index) => `${sephoraBase}-av-${index + 1}-zoom.jpg?imwidth=315`)
-      : []
+  const alternateCandidates = getSecondaryImageCandidates(product)
   const alternateImage = alternateCandidates[alternateImageIndex]
   const hasAlternate = Boolean(alternateImage)
   const tryNextAlternate = () => setAlternateImageIndex((index) => index + 1 < alternateCandidates.length ? index + 1 : alternateCandidates.length)
