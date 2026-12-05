@@ -8,7 +8,7 @@ export function ProductImage({ src, alt, className = '', priority = false }: { s
 
   if (failed || !src) {
     return (
-      <div role="img" aria-label={alt} className={`flex items-center justify-center bg-[#f6f1ea] text-[#8b7864] ${className}`}>
+      <div role="img" aria-label={alt} className={`flex items-center justify-center bg-transparent text-[#8b7864] ${className}`}>
         <div className="flex flex-col items-center gap-2 p-4 text-center">
           <ImageOff className="size-8 opacity-60" aria-hidden="true" />
           <span className="text-[10px] font-medium uppercase tracking-[0.14em]">Image indisponible</span>
