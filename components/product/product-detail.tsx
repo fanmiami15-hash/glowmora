@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ChevronRight, Minus, Plus, RotateCcw, ShieldCheck, ShoppingBag, Truck } from 'lucide-react'
@@ -18,10 +18,11 @@ export function ProductDetail({ id }: { id: string }) {
   const { t, l, lang } = useT()
   const router = useRouter()
   const hydrated = useHydrated()
-  const { products, categories, reviews } = useDB()
+  const { products, categories, reviews, countryName } = useDB()
   const [qty, setQty] = useState(1)
   const [activeImage, setActiveImage] = useState(0)
   const [alternateImageIndex, setAlternateImageIndex] = useState(0)
+  const [deliveryWindow, setDeliveryWindow] = useState('')
 
   const product = products.find((p) => p.id === id)
   if (!product) {
@@ -31,7 +32,22 @@ export function ProductDetail({ id }: { id: string }) {
 
   const category = categories.find((c) => c.id === product.categoryId)
   const { avg, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
-  const related = products.filter((p) => p.categoryId === product.categoryId && p.id !== product.id).slice(0, 4)
+  const productName = product.name.toLowerCase()
+  const isCleanser = /cleanser|nettoyant|cleansing|gel lavant/.test(productName)
+  const complementary = isCleanser ? products.filter((p) => p.id !== product.id && p.brand.toLowerCase() === product.brand.toLowerCase() && /moistur|hydrat|cream|lotion|baume/.test(p.name.toLowerCase())) : []
+  const related = [...complementary, ...products.filter((p) => p.categoryId === product.categoryId && p.id !== product.id && !complementary.some((c) => c.id === p.id))].slice(0, 4)
+  useEffect(() => {
+    const normalized = countryName.toLowerCase()
+    const days = /morocco|maroc/.test(normalized) ? [2, 5] : /france|germany|allemagne|spain|espagne|italy|italie|belgium|belgique|netherlands|pays-bas|portugal/.test(normalized) ? [3, 6] : /united kingdom|royaume-uni|uk/.test(normalized) ? [4, 7] : /united states|états-unis|canada/.test(normalized) ? [7, 12] : /united arab emirates|émirats|saudi|arabie saoudite|qatar|kuwait|koweït/.test(normalized) ? [4, 8] : [7, 14]
+    const addBusinessDays = (start: Date, count: number) => {
+      const date = new Date(start)
+      let added = 0
+      while (added < count) { date.setDate(date.getDate() + 1); if (date.getDay() !== 0 && date.getDay() !== 6) added += 1 }
+      return date
+    }
+    const formatter = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short' })
+    setDeliveryWindow(formatter.format(addBusinessDays(new Date(), days[0])) + ' – ' + formatter.format(addBusinessDays(new Date(), days[1])))
+  }, [countryName, lang])
   const soldOut = product.stock <= 0
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const alternateCandidates = getSecondaryImageCandidates(product)
@@ -173,6 +189,7 @@ export function ProductDetail({ id }: { id: string }) {
             <li className="flex items-center gap-2"><ShieldCheck className="size-4" aria-hidden="true" />{t('authenticNote')}</li>
             <li className="flex items-center gap-2"><RotateCcw className="size-4" aria-hidden="true" />{t('returnsNote')}</li>
           </ul>
+          {deliveryWindow ? <p className="mt-4 flex items-start gap-2 text-sm text-muted-foreground"><Truck className="mt-0.5 size-4 shrink-0" aria-hidden="true" /><span>{lang === 'fr' ? 'Livraison estimée au' : 'Estimated delivery to'} <strong className="font-medium text-foreground">{countryName}</strong> : <strong className="font-medium text-foreground">{deliveryWindow}</strong>. <span className="text-xs">{lang === 'fr' ? 'Estimation indicative, selon le transporteur et la disponibilité.' : 'Indicative estimate, subject to carrier and stock availability.'}</span></span></p> : null}
         </div>
       </div>
 
