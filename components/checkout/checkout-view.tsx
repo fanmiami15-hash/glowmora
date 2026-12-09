@@ -72,7 +72,6 @@ export function CheckoutView() {
   const [processing, setProcessing] = useState(false)
 
   if (!hydrated) return <PageLoading />
-  if (!user) return <PageMessage title={t('loginRequired')} href="/login?redirect=/checkout" cta={t('login')} />
   if (lines.length === 0 && !processing) {
     return <PageMessage title={t('cartEmpty')} text={t('cartEmptyHint')} href="/shop" cta={t('continueShopping')} />
   }
@@ -126,7 +125,10 @@ export function CheckoutView() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-14">
       <h1 className="mb-3 font-serif text-4xl md:text-5xl">{t('checkoutTitle')}</h1>
-      <p className="mb-10 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t('currencyNotice')}</p>
+      <p className="mb-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t('currencyNotice')}</p>
+      <p className="mb-10 max-w-2xl rounded-md border border-[#e8ddcf] bg-[#f8f4ed] px-4 py-3 text-sm text-[#655544] dark:border-[#51483d] dark:bg-[#29251f] dark:text-[#e8ddcf]">
+        {lang === 'fr' ? 'Commande invité disponible : aucun compte n’est nécessaire. Un récapitulatif sera associé à votre adresse e-mail.' : 'Guest checkout is available: no account is required. Your order summary will be associated with your email address.'}
+      </p>
       <form onSubmit={submit} noValidate className="grid gap-10 lg:grid-cols-[1fr_400px]">
         <div className="flex flex-col gap-10">
           <fieldset disabled={processing} className="flex flex-col gap-5">
@@ -237,6 +239,7 @@ export function CheckoutView() {
               )}
             </button>
             <p className="text-center text-xs text-muted-foreground">{t('secureNote')}</p>
+            <p className="text-center text-[11px] leading-relaxed text-muted-foreground">{lang === 'fr' ? 'Les taxes éventuelles et frais de douane dépendent de la destination et doivent être confirmés avant tout paiement réel.' : 'Any applicable taxes and customs charges depend on destination and must be confirmed before a real payment.'}</p>
           </OrderSummary>
         </div>
       </form>
