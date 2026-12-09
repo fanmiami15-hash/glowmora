@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { CreditCard, Lock } from 'lucide-react'
 import { toast } from 'sonner'
@@ -41,20 +41,20 @@ export function CheckoutView() {
   const user = getCurrentUser(db)
   const { lines, subtotal, shipping, total } = getCartTotals(db)
 
-  const [form, setForm] = useState<FormState>(() => ({
+  const countryTouched = useRef(false)\n  const [form, setForm] = useState<FormState>(() => ({
     fullName: user?.name ?? '',
     email: user?.email ?? '',
     phone: '',
     address: '',
     city: '',
     postalCode: '',
-    country: 'France',
+    country: db.countryName || 'France',
     cardNumber: '',
     cardName: user?.name ?? '',
     expiry: '',
     cvc: '',
   }))
-  const [errors, setErrors] = useState<Errors>({})
+  useEffect(() => {\n    if (!countryTouched.current) setForm((current) => ({ ...current, country: db.countryName || current.country }))\n  }, [db.countryName])\n\n  const [errors, setErrors] = useState<Errors>({})
   const [processing, setProcessing] = useState(false)
 
   if (!hydrated) return <PageLoading />
@@ -120,7 +120,7 @@ export function CheckoutView() {
             <div className="grid gap-4 sm:grid-cols-2">
               {SHIPPING_FIELDS.map((f) => (
                 <Field key={f.key} label={t(f.label)} htmlFor={`co-${f.key}`} error={errors[f.key] && t(errors[f.key]!)} className={f.wide ? 'sm:col-span-2' : ''}>
-                  <Input {...inputProps(f.key)} type={f.type ?? 'text'} autoComplete={f.autoComplete} onChange={(e) => set(f.key, e.target.value)} />
+                  <Input {...inputProps(f.key)} type={f.type ?? 'text'} autoComplete={f.autoComplete} onChange={(e) => { if (f.key === 'country') countryTouched.current = true; set(f.key, e.target.value) }} />
                 </Field>
               ))}
             </div>
