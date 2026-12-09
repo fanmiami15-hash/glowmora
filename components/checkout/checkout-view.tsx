@@ -40,6 +40,7 @@ export function CheckoutView() {
   const db = useDB()
   const user = getCurrentUser(db)
   const { lines, subtotal, shipping, total } = getCartTotals(db)
+  const requiresSkinType = lines.some(({ product }) => product.categoryId === 'skincare')
 
   const countryTouched = useRef(false)
   const [form, setForm] = useState<FormState>(() => ({
@@ -84,7 +85,7 @@ export function CheckoutView() {
   const validate = () => {
     const next: Errors = {}
     for (const f of SHIPPING_FIELDS) if (!form[f.key].trim()) next[f.key] = 'requiredField'
-    if (!form.skinType) next.skinType = 'requiredField'
+    if (requiresSkinType && !form.skinType) next.skinType = 'requiredField'
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = 'invalidEmail'
     if (!form.cardName.trim()) next.cardName = 'requiredField'
     if (!luhnValid(form.cardNumber)) next.cardNumber = 'invalidCard'
@@ -105,7 +106,7 @@ export function CheckoutView() {
       return
     }
     const { cardNumber, cardName: _n, expiry: _e, cvc: _c, skinType, ...shippingFields } = form
-    const shippingInfo: ShippingInfo = { ...shippingFields, skinType: skinType as SkinType }
+    const shippingInfo: ShippingInfo = { ...shippingFields, ...(requiresSkinType && skinType ? { skinType: skinType as SkinType } : {}) }
     const order = placeOrder(shippingInfo, { brand: cardBrand(cardNumber), last4: digitsOnly(cardNumber).slice(-4) })
     if (!order) {
       setProcessing(false)
@@ -139,7 +140,7 @@ export function CheckoutView() {
                   <Input {...inputProps(f.key)} type={f.type ?? 'text'} autoComplete={f.autoComplete} onChange={(e) => { if (f.key === 'country') countryTouched.current = true; set(f.key, e.target.value) }} />
                 </Field>
               ))}
-              <Field
+              {requiresSkinType ? <Field
                 label={lang === 'fr' ? 'Votre type de peau' : 'Your skin type'}
                 htmlFor="co-skinType"
                 error={errors.skinType && t(errors.skinType)}
@@ -168,7 +169,7 @@ export function CheckoutView() {
                     ? 'Cette information nous aide à mieux comprendre vos préférences beauté.'
                     : 'This helps us better understand your beauty preferences.'}
                 </p>
-              </Field>
+              </Field> : null}
             </div>
           </fieldset>
 
