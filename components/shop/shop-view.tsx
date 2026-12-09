@@ -145,13 +145,17 @@ export function ShopView({
               { value: 'dry', fr: 'Peau sèche', en: 'Dry skin' },
               { value: 'sensitive', fr: 'Peau sensible', en: 'Sensitive skin' },
               { value: 'combination', fr: 'Peau mixte', en: 'Combination skin' },
-            ] as const).map((need) => (
-              <label key={need.value} className="flex cursor-pointer items-center gap-3 text-sm">
-                <input type="checkbox" className={checkbox} checked={skinNeeds.includes(need.value)} onChange={() => toggle(skinNeeds, need.value, setSkinNeeds)} />
-                {lang === 'fr' ? need.fr : need.en}
-              </label>
-            ))}
-            <p className="text-[11px] leading-relaxed text-muted-foreground">{lang === 'fr' ? 'Les résultats dépendent des informations de peau renseignées pour chaque produit.' : 'Results depend on the skin-type information available for each product.'}</p>
+            ] as const).map((need) => {
+              const availableCount = products.filter((product) => product.skinTypes?.includes(need.value)).length
+              return (
+                <label key={need.value} className={cn('flex items-center gap-3 text-sm', availableCount === 0 ? 'cursor-not-allowed opacity-45' : 'cursor-pointer')}>
+                  <input type="checkbox" className={checkbox} checked={skinNeeds.includes(need.value)} disabled={availableCount === 0} onChange={() => toggle(skinNeeds, need.value, setSkinNeeds)} />
+                  <span>{lang === 'fr' ? need.fr : need.en}</span>
+                  <span className="ml-auto text-xs tabular-nums text-muted-foreground">{availableCount}</span>
+                </label>
+              )
+            })}
+            <p className="text-[11px] leading-relaxed text-muted-foreground">{lang === 'fr' ? 'Le nombre indique les produits avec une compatibilité renseignée et vérifiée. Les produits sans donnée ne sont pas classés automatiquement.' : 'Counts show products with recorded, verified suitability. Items without this information are not automatically classified.'}</p>
           </fieldset>
 
           <fieldset className="flex flex-col gap-2.5">
