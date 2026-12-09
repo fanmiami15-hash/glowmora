@@ -17,15 +17,3 @@ export const FAQ: Record<Lang, { q: string; a: string }[]> = {
   ],
 }
 
-export const TESTIMONIALS: Record<Lang, { name: string; role: string; quote: string; rating: number }[]> = {
-  fr: [
-    { name: 'Camille D.', role: 'Avis illustratif · démonstration', quote: 'Une sélection impeccable et une livraison ultra rapide. Les échantillons offerts sont un vrai plus !', rating: 5 },
-    { name: 'Inès B.', role: 'Avis illustratif · démonstration', quote: 'Le sérum vitamine C a transformé ma peau. Le site est élégant et tellement simple à utiliser.', rating: 5 },
-    { name: 'Sofia M.', role: 'Avis illustratif · démonstration', quote: 'J’ai trouvé mon parfum signature grâce aux descriptions détaillées. Service client aux petits soins.', rating: 4 },
-  ],
-  en: [
-    { name: 'Camille D.', role: 'Illustrative preview · demo', quote: 'An impeccable selection and super fast delivery. The free samples are a real bonus!', rating: 5 },
-    { name: 'Inès B.', role: 'Illustrative preview · demo', quote: 'The vitamin C serum transformed my skin. The site is elegant and so easy to use.', rating: 5 },
-    { name: 'Sofia M.', role: 'Illustrative preview · demo', quote: 'I found my signature scent thanks to the detailed descriptions. Attentive customer service.', rating: 4 },
-  ],
-}
