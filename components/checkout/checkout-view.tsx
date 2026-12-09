@@ -41,7 +41,8 @@ export function CheckoutView() {
   const user = getCurrentUser(db)
   const { lines, subtotal, shipping, total } = getCartTotals(db)
 
-  const countryTouched = useRef(false)\n  const [form, setForm] = useState<FormState>(() => ({
+  const countryTouched = useRef(false)
+  const [form, setForm] = useState<FormState>(() => ({
     fullName: user?.name ?? '',
     email: user?.email ?? '',
     phone: '',
@@ -54,7 +55,11 @@ export function CheckoutView() {
     expiry: '',
     cvc: '',
   }))
-  useEffect(() => {\n    if (!countryTouched.current) setForm((current) => ({ ...current, country: db.countryName || current.country }))\n  }, [db.countryName])\n\n  const [errors, setErrors] = useState<Errors>({})
+  useEffect(() => {
+    if (!countryTouched.current) setForm((current) => ({ ...current, country: db.countryName || current.country }))
+  }, [db.countryName])
+
+  const [errors, setErrors] = useState<Errors>({})
   const [processing, setProcessing] = useState(false)
 
   if (!hydrated) return <PageLoading />
