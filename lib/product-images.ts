@@ -28,7 +28,7 @@ export function getSecondaryImageCandidates(product: Pick<Product, 'image' | 'se
     ]
     for (const variant of variants) {
       const nextFile = file.replace(
-        /media_(?:1(?:-\\d+)?|2(?:-\\d+)?|principal(?:-\\d+)?|swatch(?:-\\d+)?)(?=\\.(?:jpe?g|png|webp)$)/i,
+        /media_(?:1(?:-\d+)?|2(?:-\d+)?|principal(?:-\d+)?|swatch(?:-\d+)?)(?=\.(?:jpe?g|png|webp)$)/i,
         variant,
       )
       if (nextFile !== file) add(path.slice(0, path.length - file.length) + nextFile + suffix)
@@ -40,7 +40,7 @@ export function getSecondaryImageCandidates(product: Pick<Product, 'image' | 'se
     const [path, query = ''] = url.split('?')
     const suffix = query ? `?${query}` : ''
     for (const n of ['02', '03', '04', '05', '06', '07', '08']) {
-      const next = path.replace(/_alt0?\\d+$/i, `_alt${n}`)
+      const next = path.replace(/_alt0?\d+$/i, `_alt${n}`)
       if (next !== path) add(next + suffix)
     }
   }
