@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
 import { Input, Select } from '@/components/field'
 import { ProductCard } from '@/components/product-card'
@@ -8,6 +8,7 @@ import { Stars } from '@/components/stars'
 import { useT } from '@/lib/i18n'
 import { getRating, useDB } from '@/lib/store'
 import { cn } from '@/lib/utils'
+import type { SkinType } from '@/lib/types'
 
 type Sort = 'featured' | 'price-asc' | 'price-desc' | 'rating' | 'newest'
 const SORTS: Sort[] = ['featured', 'price-asc', 'price-desc', 'rating', 'newest']
@@ -30,7 +31,22 @@ export function ShopView({
   const [query, setQuery] = useState(initialQuery)
   const [cats, setCats] = useState<string[]>(initialCategory ? [initialCategory] : [])
   const [brands, setBrands] = useState<string[]>(initialBrand ? [initialBrand] : [])
-  const [skinNeeds, setSkinNeeds] = useState<string[]>([])
+  const [selectedSkinType, setSelectedSkinType] = useState<SkinType | ''>('')
+  const [skinChoiceReady, setSkinChoiceReady] = useState(false)
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem('glowmora_skin_type')
+    if (saved === 'oily' || saved === 'dry' || saved === 'sensitive' || saved === 'combination') {
+      setSelectedSkinType(saved)
+    }
+    setSkinChoiceReady(true)
+  }, [])
+
+  const chooseSkinType = (value: SkinType | '') => {
+    setSelectedSkinType(value)
+    if (value) window.localStorage.setItem('glowmora_skin_type', value)
+    else window.localStorage.removeItem('glowmora_skin_type')
+  }
   const [minPrice, setMinPrice] = useState('')
   const [maxPrice, setMaxPrice] = useState('')
   const [minRating, setMinRating] = useState(0)
@@ -56,7 +72,7 @@ export function ShopView({
         }
         if (cats.length && !cats.includes(p.categoryId)) return false
         if (brands.length && !brands.includes(p.brand)) return false
-        if (skinNeeds.length && !skinNeeds.some((need) => p.skinTypes?.includes(need as 'oily' | 'dry' | 'sensitive' | 'combination'))) return false
+        if (selectedSkinType && !p.skinTypes?.includes(selectedSkinType)) return false
         if (p.price < min || p.price > max) return false
         if (minRating && rating.avg < minRating) return false
         if (promoOnly && !(p.oldPrice && p.oldPrice > p.price)) return false
@@ -69,7 +85,7 @@ export function ShopView({
     if (sort === 'newest') sorted.sort((a, b) => b.product.createdAt.localeCompare(a.product.createdAt))
     if (sort === 'featured') sorted.sort((a, b) => Number(b.product.isBestseller) - Number(a.product.isBestseller))
     return sorted.map((r) => r.product)
-  }, [products, reviews, categories, query, cats, brands, skinNeeds, minPrice, maxPrice, minRating, promoOnly, sort, exchangeRate])
+  }, [products, reviews, categories, query, cats, brands, selectedSkinType, minPrice, maxPrice, minRating, promoOnly, sort, exchangeRate])
 
   const toggle = (list: string[], value: string, set: (v: string[]) => void) =>
     set(list.includes(value) ? list.filter((v) => v !== value) : [...list, value])
@@ -78,7 +94,7 @@ export function ShopView({
     setQuery('')
     setCats([])
     setBrands([])
-    setSkinNeeds([])
+    chooseSkinType('')
     setMinPrice('')
     setMaxPrice('')
     setMinRating(0)
@@ -106,6 +122,35 @@ export function ShopView({
         </p>
       </div>
 
+
+      <section className="mb-8 rounded-2xl border border-[#e8ddcf] bg-[#f8f4ed] p-5 text-[#3e342a] shadow-sm dark:border-[#4b4136] dark:bg-[#28241f] dark:text-[#f4ede3]" aria-labelledby="skin-match-title">
+        <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9b8061]">{lang === 'fr' ? 'Routine personnalisée' : 'Personalised skincare'}</p>
+            <h2 id="skin-match-title" className="mt-1 font-serif text-2xl md:text-3xl">{lang === 'fr' ? 'Quel est votre type de peau ?' : 'What is your skin type?'}</h2>
+            <p className="mt-2 max-w-2xl text-sm text-[#75685a] dark:text-[#c9bdae]">{lang === 'fr' ? 'Choisissez votre type de peau pour voir les soins qui lui correspondent.' : 'Choose your skin type to see skincare products suited to it.'}</p>
+          </div>
+          {selectedSkinType ? <button type="button" onClick={() => chooseSkinType('')} className="mt-2 self-start text-xs font-semibold underline underline-offset-4 md:mt-0">{lang === 'fr' ? 'Voir tous les produits' : 'Show all products'}</button> : null}
+        </div>
+        <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {([
+            { value: 'oily', fr: 'Peau grasse', en: 'Oily skin', descFr: 'Brillance & pores', descEn: 'Shine & pores' },
+            { value: 'dry', fr: 'Peau sèche', en: 'Dry skin', descFr: 'Confort & nutrition', descEn: 'Comfort & moisture' },
+            { value: 'combination', fr: 'Peau mixte', en: 'Combination skin', descFr: 'Zone T & joues', descEn: 'T-zone & cheeks' },
+            { value: 'sensitive', fr: 'Peau sensible', en: 'Sensitive skin', descFr: 'Douceur & apaisement', descEn: 'Gentle & soothing' },
+          ] as const).map((skin) => (
+            <button key={skin.value} type="button" aria-pressed={selectedSkinType === skin.value} onClick={() => chooseSkinType(skin.value)}
+              className={cn('min-h-24 rounded-xl border px-3 py-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#b59b7b] hover:shadow-sm',
+                selectedSkinType === skin.value ? 'border-[#9d8060] bg-white shadow-sm ring-1 ring-[#b59b7b] dark:bg-[#3a3229]' : 'border-[#e4d8c9] bg-white/70 dark:border-[#51463a] dark:bg-[#332d26]')}>
+              <span className="block text-sm font-semibold">{lang === 'fr' ? skin.fr : skin.en}</span>
+              <span className="mt-1 block text-[11px] text-[#8b7b69] dark:text-[#c9bdae]">{lang === 'fr' ? skin.descFr : skin.descEn}</span>
+              {selectedSkinType === skin.value ? <span className="mt-2 block text-[10px] font-semibold uppercase tracking-wider text-[#947655]">{lang === 'fr' ? 'Sélectionné' : 'Selected'}</span> : null}
+            </button>
+          ))}
+        </div>
+        {selectedSkinType ? <p className="mt-4 text-xs text-[#75685a] dark:text-[#c9bdae]" aria-live="polite">{lang === 'fr' ? 'Les résultats affichés correspondent aux produits dont la compatibilité avec ce type de peau est renseignée.' : 'Results are limited to products with recorded suitability for this skin type.'}</p> : null}
+      </section>
+
       <div className="flex flex-col gap-8 lg:flex-row">
         <aside
           className={cn('w-full shrink-0 flex-col gap-7 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm lg:sticky lg:top-36 lg:flex lg:max-h-[calc(100vh-10rem)] lg:w-64 lg:self-start lg:overflow-y-auto', showFilters ? 'flex' : 'hidden')}
@@ -114,7 +159,7 @@ export function ShopView({
           <div className="flex items-center justify-between border-b border-border pb-3">
             <h2 className="font-serif text-xl">{t('filters')}</h2>
             <span className="text-xs tabular-nums text-muted-foreground">
-              {cats.length + brands.length + skinNeeds.length + (minPrice ? 1 : 0) + (maxPrice ? 1 : 0) + (minRating ? 1 : 0) + (promoOnly ? 1 : 0)}
+              {cats.length + brands.length + (selectedSkinType ? 1 : 0) + (minPrice ? 1 : 0) + (maxPrice ? 1 : 0) + (minRating ? 1 : 0) + (promoOnly ? 1 : 0)}
             </span>
           </div>
           <div className="flex flex-col gap-2">
@@ -139,23 +184,20 @@ export function ShopView({
           </fieldset>
 
           <fieldset className="flex flex-col gap-2.5">
-            <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{lang === 'fr' ? 'Besoin de votre peau' : 'Your skin needs'}</legend>
+            <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{lang === 'fr' ? 'Type de peau' : 'Skin type'}</legend>
             {([
               { value: 'oily', fr: 'Peau grasse', en: 'Oily skin' },
               { value: 'dry', fr: 'Peau sèche', en: 'Dry skin' },
               { value: 'sensitive', fr: 'Peau sensible', en: 'Sensitive skin' },
               { value: 'combination', fr: 'Peau mixte', en: 'Combination skin' },
-            ] as const).map((need) => {
-              const availableCount = products.filter((product) => product.skinTypes?.includes(need.value)).length
-              return (
-                <label key={need.value} className={cn('flex items-center gap-3 text-sm', availableCount === 0 ? 'cursor-not-allowed opacity-45' : 'cursor-pointer')}>
-                  <input type="checkbox" className={checkbox} checked={skinNeeds.includes(need.value)} disabled={availableCount === 0} onChange={() => toggle(skinNeeds, need.value, setSkinNeeds)} />
-                  <span>{lang === 'fr' ? need.fr : need.en}</span>
-                  <span className="ml-auto text-xs tabular-nums text-muted-foreground">{availableCount}</span>
-                </label>
-              )
-            })}
-            <p className="text-[11px] leading-relaxed text-muted-foreground">{lang === 'fr' ? 'Le nombre indique les produits avec une compatibilité renseignée et vérifiée. Les produits sans donnée ne sont pas classés automatiquement.' : 'Counts show products with recorded, verified suitability. Items without this information are not automatically classified.'}</p>
+            ] as const).map((skin) => (
+              <label key={skin.value} className="flex cursor-pointer items-center gap-3 text-sm">
+                <input type="radio" name="skin-type-filter" className={checkbox} checked={selectedSkinType === skin.value} onChange={() => chooseSkinType(skin.value)} />
+                <span>{lang === 'fr' ? skin.fr : skin.en}</span>
+                <span className="ml-auto text-xs tabular-nums text-muted-foreground">{products.filter((product) => product.skinTypes?.includes(skin.value)).length}</span>
+              </label>
+            ))}
+            <button type="button" onClick={() => chooseSkinType('')} className="self-start text-xs text-muted-foreground underline underline-offset-4">{lang === 'fr' ? 'Tous les types' : 'All types'}</button>
           </fieldset>
 
           <fieldset className="flex flex-col gap-2.5">
@@ -227,7 +269,9 @@ export function ShopView({
             </div>
           </div>
 
-          {results.length === 0 ? (
+          {!skinChoiceReady ? (
+            <div className="py-16 text-center text-sm text-muted-foreground">{lang === 'fr' ? 'Chargement de vos préférences…' : 'Loading your preferences…'}</div>
+          ) : results.length === 0 ? (
             <div className="flex flex-col items-center gap-3 py-24 text-center">
               <p className="font-serif text-2xl">{t('noResults')}</p>
               <p className="text-muted-foreground">{t('noResultsHint')}</p>
