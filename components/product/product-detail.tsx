@@ -53,6 +53,7 @@ export function ProductDetail({ id }: { id: string }) {
 
   const category = categories.find((c) => c.id === product.categoryId)
   const hasCompleteProductMetadata = Boolean(product.countryOfOrigin && product.skinTypes?.length && product.ingredientsINCI)
+  const requiresSkinType = product.categoryId === 'skincare'
   const { avg, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
   const productName = product.name.toLowerCase()
   const isCleanser = /cleanser|nettoyant|cleansing|gel lavant/.test(productName)
@@ -73,11 +74,11 @@ export function ProductDetail({ id }: { id: string }) {
   const tryNextAlternate = () => setAlternateImageIndex((index) => index + 1 < alternateCandidates.length ? index + 1 : alternateCandidates.length)
 
   const add = (goToCart = false) => {
-    if (!skinType) {
+    if (requiresSkinType && !skinType) {
       toast.error(lang === 'fr' ? 'Veuillez sélectionner votre type de peau avant de continuer.' : 'Please select your skin type before continuing.')
       return
     }
-    window.localStorage.setItem('glowmora_skin_type', skinType)
+    if (requiresSkinType && skinType) window.localStorage.setItem('glowmora_skin_type', skinType)
     addToCart(product.id, qty)
     if (goToCart) router.push('/cart')
     else toast.success(t('added'), { description: `${qty} × ${product.name}` })
@@ -176,6 +177,7 @@ export function ProductDetail({ id }: { id: string }) {
             )}
           </p>
 
+          {requiresSkinType ? (
           <section className="mt-6 rounded-sm border border-[#e8ddcf] bg-[#f8f4ed] p-4 text-[#3e342a] dark:border-[#4b4136] dark:bg-[#28241f] dark:text-[#f4ede3]" aria-labelledby="product-skin-type">
             <label id="product-skin-type" htmlFor="product-skin-select" className="block text-sm font-semibold">
               {lang === 'fr' ? 'Quel est votre type de peau ?' : 'What is your skin type?'}
@@ -197,6 +199,7 @@ export function ProductDetail({ id }: { id: string }) {
               <option value="sensitive">{lang === 'fr' ? 'Peau sensible' : 'Sensitive skin'}</option>
             </select>
           </section>
+          ) : null}
 
           <div className="mt-6">
             <div className="mb-3 flex h-12 w-fit items-center border" role="group" aria-label={t('quantity')}>
@@ -209,7 +212,7 @@ export function ProductDetail({ id }: { id: string }) {
               </button>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <button type="button" disabled={soldOut || !skinType} onClick={() => add()} className="h-12 w-full border border-foreground bg-foreground px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-85 disabled:opacity-40 sm:text-xs sm:tracking-[0.16em]">
+              <button type="button" disabled={soldOut || (requiresSkinType && !skinType)} onClick={() => add()} className="h-12 w-full border border-foreground bg-foreground px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-85 disabled:opacity-40 sm:text-xs sm:tracking-[0.16em]">
                 {soldOut ? t('outOfStock') : t('addToCart')}
               </button>
               <button type="button" disabled={soldOut || !skinType} onClick={() => add(true)} className="h-12 w-full border border-foreground px-3 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background disabled:opacity-40 sm:text-xs sm:tracking-[0.16em]">
