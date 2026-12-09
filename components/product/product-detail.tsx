@@ -45,6 +45,7 @@ export function ProductDetail({ id }: { id: string }) {
   }
 
   const category = categories.find((c) => c.id === product.categoryId)
+  const hasCompleteProductMetadata = Boolean(product.countryOfOrigin && product.skinTypes?.length && product.ingredientsINCI)
   const { avg, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
   const productName = product.name.toLowerCase()
   const isCleanser = /cleanser|nettoyant|cleansing|gel lavant/.test(productName)
@@ -193,13 +194,14 @@ export function ProductDetail({ id }: { id: string }) {
       </div>
 
 
+      {hasCompleteProductMetadata ? (
       <section className="mt-16 border-t border-border pt-10">
         <div className="mb-7 max-w-3xl">
           <h2 className="font-serif text-3xl">{lang === 'fr' ? 'Détails du produit' : 'Product details'}</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {lang === 'fr'
-              ? 'Retrouvez ici les informations disponibles pour cette référence. Les données non confirmées sont signalées clairement : vérifiez toujours l’emballage du produit reçu.'
-              : 'Find the information currently available for this item. Unverified details are clearly identified; always check the packaging of the product you receive.'}
+              ? 'Informations produit : origine, types de peau et composition INCI.'
+              : 'Product information: origin, skin types and INCI ingredients.'}
           </p>
         </div>
         <div className="grid gap-8 rounded-sm border border-border bg-card p-5 sm:p-6 md:grid-cols-2">
@@ -210,7 +212,7 @@ export function ProductDetail({ id }: { id: string }) {
             </div>
             <div>
               <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Pays d’origine' : 'Country of origin'}</dt>
-              <dd className="mt-1 font-medium">{product.countryOfOrigin || (lang === 'fr' ? 'Non confirmé' : 'Not confirmed')}</dd>
+              <dd className="mt-1 font-medium">{product.countryOfOrigin}</dd>
             </div>
             <div>
               <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Catégorie' : 'Category'}</dt>
@@ -219,7 +221,7 @@ export function ProductDetail({ id }: { id: string }) {
             <div className="col-span-2">
               <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Types de peau' : 'Skin types'}</dt>
               <dd className="mt-2 flex flex-wrap gap-2">
-                {product.skinTypes?.length ? product.skinTypes.map((type) => <span key={type} className="border border-border bg-muted/50 px-3 py-1.5 text-xs">{({ oily: lang === 'fr' ? 'Grasse' : 'Oily', dry: lang === 'fr' ? 'Sèche' : 'Dry', sensitive: lang === 'fr' ? 'Sensible' : 'Sensitive', combination: lang === 'fr' ? 'Mixte' : 'Combination' })[type]}</span>) : <span className="text-sm text-muted-foreground">{['fragrance', 'gift-sets'].includes(product.categoryId) ? (lang === 'fr' ? 'Non applicable à cette catégorie.' : 'Not applicable to this category.') : (lang === 'fr' ? 'À confirmer — aucune indication vérifiée pour le moment.' : 'To be confirmed — no verified information available yet.')}</span>}
+                {product.skinTypes!.map((type) => <span key={type} className="border border-border bg-muted/50 px-3 py-1.5 text-xs">{({ oily: lang === 'fr' ? 'Grasse' : 'Oily', dry: lang === 'fr' ? 'Sèche' : 'Dry', sensitive: lang === 'fr' ? 'Sensible' : 'Sensitive', combination: lang === 'fr' ? 'Mixte' : 'Combination' })[type]}</span>)}
               </dd>
             </div>
           </dl>
@@ -233,11 +235,12 @@ export function ProductDetail({ id }: { id: string }) {
         <details className="mt-5 rounded-sm border border-border px-5 py-4">
           <summary className="cursor-pointer text-xs font-semibold uppercase tracking-[0.16em]">{lang === 'fr' ? 'Liste des ingrédients (INCI)' : 'Ingredients (INCI)'}</summary>
           <p className="mt-4 text-sm leading-7 text-muted-foreground">
-            {product.ingredientsINCI || (lang === 'fr' ? 'La liste INCI vérifiée n’est pas encore disponible pour cette référence. Consultez la liste imprimée sur l’emballage avant utilisation.' : 'A verified INCI list is not yet available for this item. Check the ingredient list printed on the packaging before use.')}
+            {product.ingredientsINCI}
           </p>
           {product.ingredientsNote ? <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{l(product.ingredientsNote)}</p> : null}
         </details>
       </section>
+      ) : null}
 
       <div className="fixed inset-x-0 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] z-40 border-t border-border bg-background/95 px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,0.10)] backdrop-blur-xl md:hidden">
         <div className="mx-auto flex max-w-xl items-center gap-3">
