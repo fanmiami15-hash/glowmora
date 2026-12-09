@@ -159,6 +159,24 @@ const PRODUCT_ENRICHMENT: Record<string, Partial<Product>> = {
     ingredientsNote: { fr: 'Liste et conseils publiés par La Roche-Posay pour Effaclar Duo+M 40 ml. La marque le formule pour les peaux grasses à tendance acnéique et indique qu’il convient aussi aux peaux sensibles. Vérifier l’emballage reçu.', en: 'Ingredient list and directions published by La Roche-Posay for Effaclar Duo+M 40 ml. The brand formulates it for oily, acne-prone skin and says it is also suitable for sensitive skin. Check the received packaging.' },
     howToUse: { fr: 'Appliquer une petite quantité sur l’ensemble du visage matin et/ou soir après le nettoyage. Éviter le contour des yeux.', en: 'Apply a small amount to the whole face morning and/or evening after cleansing. Avoid the eye contour.' },
   },
+  'la-roche-posay-toleriane-dermo-cleanser': {
+    skinTypes: ['dry', 'sensitive'],
+    ingredientsINCI: 'AQUA / WATER, ETHYLHEXYL PALMITATE, GLYCERIN, DIPROPYLENE GLYCOL, CARBOMER, SODIUM HYDROXIDE, CAPRYL GLYCOL / CAPRYLYL GLYCOL, ETHYLHEXYLGLYCERIN.',
+    ingredientsNote: { fr: 'Liste publiée par La Roche-Posay pour Toleriane Dermo-Cleanser. La marque le destine aux peaux sèches intolérantes et sensibles ; vérifier l’emballage reçu.', en: 'List published by La Roche-Posay for Toleriane Dermo-Cleanser. The brand describes it for dry intolerant and sensitive skin; check the received packaging.' },
+    howToUse: { fr: 'Appliquer du bout des doigts en mouvements circulaires légers, puis sécher délicatement. Le rinçage est facultatif ; le produit peut être retiré avec un coton ou un mouchoir.', en: 'Apply with fingertips using light circular motions, then pat dry gently. Rinsing is optional; the product can be removed with cotton or a tissue.' },
+  },
+  'la-roche-posay-hyalu-b5-serum': {
+    skinTypes: ['sensitive'],
+    ingredientsINCI: 'AQUA / WATER, GLYCERIN, ALCOHOL DENAT, PROPYLENE GLYCOL, PANTHENOL, PENTYLENE GLYCOL, DIMETHICONE, PEG-6 CAPRYLIC/CAPRIC GLYCERIDES, PPG-6-DECYLTETRADECETH-30, GLYCERYL ISOSTEARATE, MADECASSOSIDE, SODIUM HYALURONATE, AMMONIUM POLYACRYLOYLDIMETHYL TAURATE, DISODIUM EDTA, HYDROLYZED HYALURONIC ACID, CAPRYLYL GLYCOL, CITRIC ACID, XANTHAN GUM, BUTYLENE GLYCOL, TOCOPHEROL, PHENOXYETHANOL, PARFUM / FRAGRANCE.',
+    ingredientsNote: { fr: 'Liste publiée par La Roche-Posay pour Hyalu B5 Sérum. La gamme est présentée pour les peaux sensibles ; les formules peuvent évoluer, vérifier l’emballage reçu.', en: 'List published by La Roche-Posay for Hyalu B5 Serum. The range is presented for sensitive skin; formulas may change, so check the received packaging.' },
+    howToUse: { fr: 'Appliquer 3 à 4 gouttes matin et soir sur le visage, le cou et le décolleté propres, avant la crème.', en: 'Apply 3 to 4 drops morning and evening to clean face, neck and décolleté before moisturizer.' },
+  },
+  'la-roche-posay-lipikar-baume-ap-m': {
+    skinTypes: ['dry', 'sensitive'],
+    ingredientsINCI: 'AQUA / WATER, BUTYROSPERMUM PARKII BUTTER / SHEA BUTTER, GLYCERIN, DIMETHICONE, NIACINAMIDE, CETEARYL ALCOHOL, BRASSICA CAMPESTRIS SEED OIL / RAPESEED SEED OIL, GLYCERYL STEARATE, AMMONIUM POLYACRYLOYLDIMETHYL TAURATE, PEG-100 STEARATE, PROPANEDIOL, OPHIOPOGON JAPONICUS ROOT EXTRACT, PEG-20 METHYL GLUCOSE SESQUISTEARATE, SORBITAN TRISTEARATE, DIMETHICONOL, SODIUM CHLORIDE, MANNOSE, COCO-BETAINE, DISODIUM EDTA, CAPRYLOYL GLYCINE, CAPRYLYL GLYCOL, VITREOSCILLA FERMENT, CITRIC ACID, MALTODEXTRIN, XANTHAN GUM, TOCOPHEROL, PENTAERYTHRITYL TETRA-DI-T-BUTYL HYDROXYHYDROCINNAMATE.',
+    ingredientsNote: { fr: 'Liste publiée par La Roche-Posay pour Lipikar Baume AP+M. La marque le destine aux peaux très sèches, à tendance eczéma ou allergique ; vérifier l’emballage reçu.', en: 'List published by La Roche-Posay for Lipikar Baume AP+M. The brand describes it for very dry, eczema-prone or allergy-prone skin; check the received packaging.' },
+    howToUse: { fr: 'Appliquer une fois par jour sur le visage et le corps.', en: 'Apply once daily to face and body.' },
+  },
   'sephora-fr-take-the-day-off-125-ml-4': {
     size: '125 ml',
     countryOfOrigin: 'Japon (indiqué par Boots pour le baume 125 ml)',
