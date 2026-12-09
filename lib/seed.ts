@@ -177,6 +177,16 @@ const PRODUCT_ENRICHMENT: Record<string, Partial<Product>> = {
     ingredientsNote: { fr: 'Liste publiée par La Roche-Posay pour Lipikar Baume AP+M. La marque le destine aux peaux très sèches, à tendance eczéma ou allergique ; vérifier l’emballage reçu.', en: 'List published by La Roche-Posay for Lipikar Baume AP+M. The brand describes it for very dry, eczema-prone or allergy-prone skin; check the received packaging.' },
     howToUse: { fr: 'Appliquer une fois par jour sur le visage et le corps.', en: 'Apply once daily to face and body.' },
   },
+  'sephora-fr-double-serum-30-ml-5': {
+    size: '30 ml',
+    ingredientsINCI: 'AQUA/WATER/EAU, SQUALANE, HEXYL LAURATE, GLYCERIN, PENTYLENE GLYCOL, PROPANEDIOL, SILYBUM MARIANUM SEED OIL, BUTYLENE GLYCOL, ETHYLENE/PROPYLENE/STYRENE COPOLYMER, PARFUM/FRAGRANCE, FRUCTOSE, TROMETHAMINE, CARBOMER, HYDROXYACETOPHENONE, AVENA SATIVA (OAT) KERNEL EXTRACT, ESCIN, TOCOPHERYL ACETATE, ETHYLHEXYLGLYCERIN, ALOE BARBADENSIS LEAF JUICE POWDER, SODIUM ACETYLATED HYALURONATE, THEOBROMA CACAO (COCOA) EXTRACT, CAPRYLIC/CAPRIC TRIGLYCERIDE, AESCULUS HIPPOCASTANUM (HORSE CHESTNUT) EXTRACT, LEONTOPODIUM ALPINUM FLOWER/LEAF EXTRACT, DISODIUM EDTA, MALTODEXTRIN, XANTHAN GUM, BUTYLENE/ETHYLENE/STYRENE COPOLYMER, CURCUMA LONGA (TURMERIC) ROOT EXTRACT, PERSEA GRATISSIMA (AVOCADO) OIL UNSAPONIFIABLES.',
+    ingredientsNote: { fr: 'Liste publiée sur la page officielle Clarins pour Double Serum. La formule peut évoluer selon les éditions et marchés ; vérifier l’emballage du flacon reçu.', en: 'List published on the official Clarins Double Serum page. Formula may change across editions and markets; check the received bottle.' },
+  },
+  'sephora-fr-advanced-night-repair-30-ml-8': {
+    size: '30 ml',
+    ingredientsINCI: 'WATER/AQUA/EAU, BIFIDA FERMENT LYSATE, PEG-8, PROPANEDIOL, BIS-PEG-18 METHYL ETHER DIMETHYL SILANE, METHYL GLUCETH-20, GLYCERETH-26, PEG-75, BUTYLENE GLYCOL, ADANSONIA DIGITATA SEED EXTRACT, TRIPEPTIDE-32, SODIUM HYALURONATE, YEAST EXTRACT/FAEX/EXTRAIT DE LEVURE, LACTOBACILLUS FERMENT, COLA ACUMINATA SEED EXTRACT, ANTHEMIS NOBILIS (CHAMOMILE) FLOWER EXTRACT, HYDROLYZED ALGIN, PANTETHINE, CAFFEINE, LECITHIN, SODIUM RNA, BISABOLOL, SQUALANE, GLYCERIN, OLETH-3 PHOSPHATE, CAPRYLYL GLYCOL, OLETH-3, OLETH-5, CHOLETH-24, PINENE, HYDROGENATED LECITHIN, JOJOBA WAX PEG-120 ESTERS, CETETH-24, TOCOPHERYL ACETATE, CARBOMER, TRIETHANOLAMINE, TETRASODIUM EDTA, BHT, XANTHAN GUM, POTASSIUM SORBATE, DISODIUM EDTA, PHENOXYETHANOL, CI 14700, CI 19140.',
+    ingredientsNote: { fr: 'Liste publiée par Estée Lauder pour Advanced Night Repair. La référence du catalogue est en 30 ml ; la formule peut être mise à jour, vérifier l’emballage reçu.', en: 'List published by Estée Lauder for Advanced Night Repair. The catalogue reference is 30 ml; formulas may be updated, so check the received packaging.' },
+  },
   'sephora-fr-take-the-day-off-125-ml-4': {
     size: '125 ml',
     countryOfOrigin: 'Japon (indiqué par Boots pour le baume 125 ml)',
