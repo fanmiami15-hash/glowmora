@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ImageOff } from 'lucide-react'
 
 type ProductImageProps = {
@@ -20,15 +20,13 @@ export function ProductImage({
   fallbackSources = [],
   fallbackSrc,
 }: ProductImageProps) {
-  const sources = useMemo(
-    () => [...new Set([src, ...fallbackSources, fallbackSrc].filter((value): value is string => Boolean(value)))],
-    [src, fallbackSources, fallbackSrc],
-  )
+  const sourceKey = [...new Set([src, ...fallbackSources, fallbackSrc].filter(Boolean))].join('\\u0000')
+  const sources = sourceKey.split('\\u0000').filter(Boolean)
   const [sourceIndex, setSourceIndex] = useState(0)
 
   useEffect(() => {
     setSourceIndex(0)
-  }, [sources])
+  }, [sourceKey])
 
   const currentSrc = sources[sourceIndex]
 
