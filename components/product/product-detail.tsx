@@ -67,8 +67,12 @@ export function ProductDetail({ id }: { id: string }) {
   const galleryImages = [
     { src: product.image, alt: product.name, label: lang === 'fr' ? 'Emballage' : 'Packaging' },
     ...(product.galleryImages ?? []).map((image) => ({ src: image.src, alt: l(image.alt), label: l(image.label) })),
-    ...(alternateImage ? [{ src: alternateImage, alt: `${product.name} — ${lang === 'fr' ? 'vue complémentaire' : 'alternate view'}`, label: lang === 'fr' ? 'Vue complémentaire' : 'Alternate view' }] : []),
-  ].filter((image, index, all) => all.findIndex((candidate) => candidate.src === image.src) === index)
+    ...alternateCandidates.map((src, index) => ({
+      src,
+      alt: `${product.name} — ${lang === 'fr' ? 'vue complémentaire' : 'alternate view'} ${index + 1}`,
+      label: lang === 'fr' ? `Vue ${index + 2}` : `View ${index + 2}`,
+    })),
+  ].filter((image, index, all) => all.findIndex((candidate) => candidate.src === image.src) === index).slice(0, 6)
   const hasAlternate = galleryImages.length > 1
   const selectedImage = galleryImages[Math.min(activeImage, galleryImages.length - 1)] ?? galleryImages[0]
   const tryNextAlternate = () => setAlternateImageIndex((index) => index + 1 < alternateCandidates.length ? index + 1 : alternateCandidates.length)
