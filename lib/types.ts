@@ -1,5 +1,12 @@
 export type Lang = 'fr' | 'en'
 export type Localized = Record<Lang, string>
+export type SkinType = 'oily' | 'dry' | 'sensitive' | 'combination'
+
+export interface ProductGalleryImage {
+  src: string
+  alt: Localized
+  label: Localized
+}
 
 export interface Category {
   id: string
@@ -21,6 +28,14 @@ export interface Product {
   image: string
   /** Optional verified alternate image for product-card hover/tap previews. */
   secondaryImage?: string
+  /** Additional verified product-gallery images; the primary and secondary image remain supported. */
+  galleryImages?: ProductGalleryImage[]
+  ingredientsINCI?: string
+  ingredientsNote?: Localized
+  skinTypes?: SkinType[]
+  size?: string
+  countryOfOrigin?: string
+  howToUse?: Localized
   stock: number
   isNew: boolean
   isBestseller: boolean

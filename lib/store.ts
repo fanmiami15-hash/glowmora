@@ -140,6 +140,13 @@ function loadDB(): DB {
       ...product,
       ...(refreshImage ? { image: seedProduct.image } : {}),
       ...(seedProduct.secondaryImage ? { secondaryImage: seedProduct.secondaryImage } : {}),
+      ...(seedProduct.galleryImages ? { galleryImages: seedProduct.galleryImages } : {}),
+      ...(seedProduct.ingredientsINCI ? { ingredientsINCI: seedProduct.ingredientsINCI } : {}),
+      ...(seedProduct.ingredientsNote ? { ingredientsNote: seedProduct.ingredientsNote } : {}),
+      ...(seedProduct.skinTypes ? { skinTypes: seedProduct.skinTypes } : {}),
+      ...(seedProduct.size ? { size: seedProduct.size } : {}),
+      ...(seedProduct.countryOfOrigin ? { countryOfOrigin: seedProduct.countryOfOrigin } : {}),
+      ...(seedProduct.howToUse ? { howToUse: seedProduct.howToUse } : {}),
       ...(product.demoRating == null && seedProduct.demoRating != null ? { demoRating: seedProduct.demoRating } : {}),
     }
   })

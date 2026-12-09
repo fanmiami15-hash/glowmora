@@ -4,13 +4,14 @@ import type { Product } from './types'
  * Build fallback URLs from the same product's own image gallery.
  * The catalogue's second image is always attempted first.
  */
-export function getSecondaryImageCandidates(product: Pick<Product, 'image' | 'secondaryImage'>): string[] {
+export function getSecondaryImageCandidates(product: Pick<Product, 'image' | 'secondaryImage' | 'galleryImages'>): string[] {
   const candidates: string[] = []
   const add = (url?: string) => {
     if (url && url !== product.image && !candidates.includes(url)) candidates.push(url)
   }
 
   add(product.secondaryImage)
+  product.galleryImages?.forEach((image) => add(image.src))
 
   const addSephoraGalleryVariants = (url: string) => {
     if (!url.includes('media.sephora.eu/content/')) return
