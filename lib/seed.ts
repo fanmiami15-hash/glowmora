@@ -87,6 +87,18 @@ const PRODUCT_ENRICHMENT: Record<string, Partial<Product>> = {
     howToUse: { fr: 'Utiliser matin et soir sur peau humidifiée. Faire mousser délicatement puis rincer à l’eau.', en: 'Use morning and evening on damp skin. Gently lather, then rinse with water.' },
     ingredientsNote: { fr: 'La formule peut varier selon le pays et le lot. Vérifiez toujours la liste INCI imprimée sur votre emballage.', en: 'Formulas may vary by country and batch. Always check the INCI list printed on your package.' },
   },
+  'chanel-coco-mademoiselle-edp': {
+    countryOfOrigin: 'France',
+    ingredientsINCI: 'ALCOHOL, PARFUM (FRAGRANCE), AQUA (WATER), LINALOOL, POGOSTEMON CABLIN OIL, LINALYL ACETATE, TETRAMETHYL ACETYLOCTAHYDRONAPHTHALENES, LIMONENE, CITRUS AURANTIUM BERGAMIA PEEL OIL, CITRUS AURANTIUM PEEL OIL, TRIMETHYLBENZENEPROPANOL, BENZYL SALICYLATE, BUTYL METHOXYDIBENZOYLMETHANE, GERANYL ACETATE, CITRONELLOL, GERANIOL, HEXYL CINNAMAL, PINENE, COUMARIN, VANILLIN, ROSE KETONES, SANTALOL, ROSE FLOWER OIL/EXTRACT, CITRAL, BETA-CARYOPHYLLENE, HEXADECANOLACTONE, TERPINOLENE, TERPINEOL, BENZYL BENZOATE, DIMETHYL PHENETHYL ACETATE, ALPHA-TERPINENE, SANTALUM ALBUM OIL, JASMINE OIL/EXTRACT, BENZALDEHYDE, BENZYL ALCOHOL, CI 14700 (RED 4), CI 19140 (YELLOW 5), CI 42090 (BLUE 1), PS000042B',
+    ingredientsNote: { fr: 'Composition publiée par CHANEL pour Coco Mademoiselle Eau de Parfum. La formule et les colorants peuvent varier selon la référence et le lot : vérifier l’emballage reçu.', en: 'Ingredient list published by CHANEL for Coco Mademoiselle Eau de Parfum. Formula and colorants may vary by reference and batch; check the received packaging.' },
+  },
+  'the-ordinary-niacinamide-zinc': {
+    countryOfOrigin: 'Canada (indiqué par Boots ; à vérifier sur l’emballage reçu)',
+    skinTypes: ['oily', 'dry', 'sensitive', 'combination'],
+    ingredientsINCI: 'AQUA (WATER), NIACINAMIDE, PENTYLENE GLYCOL, ZINC PCA, DIMETHYL ISOSORBIDE, TAMARINDUS INDICA SEED GUM, XANTHAN GUM, ISOCETETH-20, ETHOXYDIGLYCOL, PHENOXYETHANOL, CHLORPHENESIN.',
+    ingredientsNote: { fr: 'Liste publiée par The Ordinary. La marque précise que la formule peut être actualisée et varier selon le lieu et la date d’achat ; vérifier l’emballage.', en: 'List published by The Ordinary. The brand notes that formulas may be updated and vary by purchase location and date; check the packaging.' },
+    howToUse: { fr: 'Appliquer quelques gouttes sur le visage propre et sec, matin et soir, avant les crèmes plus riches. Éviter le contour des yeux. En cas d’irritation, arrêter l’utilisation.', en: 'Apply a few drops to clean, dry skin morning and evening, before heavier creams. Avoid the eye area. Discontinue if irritation occurs.' },
+  },
   'cerave-facial-moisturising-lotion-pm': {
     size: '52 ml',
     skinTypes: ['oily', 'dry', 'sensitive', 'combination'],

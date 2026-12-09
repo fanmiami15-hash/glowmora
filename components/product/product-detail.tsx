@@ -216,14 +216,12 @@ export function ProductDetail({ id }: { id: string }) {
               <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Catégorie' : 'Category'}</dt>
               <dd className="mt-1 font-medium">{category ? l(category.name) : (lang === 'fr' ? 'Beauté' : 'Beauty')}</dd>
             </div>
-            {product.categoryId === 'skincare' ? (
-              <div className="col-span-2">
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Types de peau' : 'Skin types'}</dt>
-                <dd className="mt-2 flex flex-wrap gap-2">
-                  {product.skinTypes?.length ? product.skinTypes.map((type) => <span key={type} className="border border-border bg-muted/50 px-3 py-1.5 text-xs">{({ oily: lang === 'fr' ? 'Grasse' : 'Oily', dry: lang === 'fr' ? 'Sèche' : 'Dry', sensitive: lang === 'fr' ? 'Sensible' : 'Sensitive', combination: lang === 'fr' ? 'Mixte' : 'Combination' })[type]}</span>) : <span className="text-sm text-muted-foreground">{lang === 'fr' ? 'À confirmer — aucune indication vérifiée pour le moment.' : 'To be confirmed — no verified information available yet.'}</span>}
-                </dd>
-              </div>
-            ) : null}
+            <div className="col-span-2">
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Types de peau' : 'Skin types'}</dt>
+              <dd className="mt-2 flex flex-wrap gap-2">
+                {product.skinTypes?.length ? product.skinTypes.map((type) => <span key={type} className="border border-border bg-muted/50 px-3 py-1.5 text-xs">{({ oily: lang === 'fr' ? 'Grasse' : 'Oily', dry: lang === 'fr' ? 'Sèche' : 'Dry', sensitive: lang === 'fr' ? 'Sensible' : 'Sensitive', combination: lang === 'fr' ? 'Mixte' : 'Combination' })[type]}</span>) : <span className="text-sm text-muted-foreground">{['fragrance', 'gift-sets'].includes(product.categoryId) ? (lang === 'fr' ? 'Non applicable à cette catégorie.' : 'Not applicable to this category.') : (lang === 'fr' ? 'À confirmer — aucune indication vérifiée pour le moment.' : 'To be confirmed — no verified information available yet.')}</span>}
+              </dd>
+            </div>
           </dl>
           <div>
             <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Conseils d’utilisation' : 'How to use'}</h3>
