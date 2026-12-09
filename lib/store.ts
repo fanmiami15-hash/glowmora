@@ -222,7 +222,8 @@ export function setRegionalCurrency(settings: {
     current.countryCode === settings.countryCode &&
     current.countryName === settings.countryName
   ) return
-  update(() => settings)
+  db = { ...getSnapshot(), ...settings }
+  emit()
 }
 
 export function useDB(): DB {
