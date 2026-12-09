@@ -9,6 +9,7 @@ import { WelcomePopup } from '@/components/home/welcome-popup'
 import { Benefits } from '@/components/home/benefits'
 import { Brands } from '@/components/home/brands'
 import { CategoriesGrid } from '@/components/home/categories-grid'
+import { BeautyRoutineBuilder } from '@/components/home/beauty-routine-builder'
 import { ProductRail } from '@/components/home/product-rail'
 import { PromoBanner } from '@/components/home/promo-banner'
 import { FaqSection, Newsletter } from '@/components/home/faq-newsletter'
@@ -21,6 +22,7 @@ export default function HomePage() {
       <Benefits />
       <Brands />
       <CategoriesGrid />
+      <BeautyRoutineBuilder />
       <ProductRail kind="bestsellers" title="bestsellersTitle" subtitle="bestsellersSubtitle" href="/shop?sort=rating" />
       <PromoBanner />
       <ProductRail kind="new" title="newTitle" subtitle="newSubtitle" href="/shop?sort=newest" />
