@@ -8,7 +8,7 @@ import { toast } from 'sonner'
 import { Stars } from '@/components/stars'
 import { formatPrice, useT } from '@/lib/i18n'
 import { addToCart, getDisplayRating, useDB } from '@/lib/store'
-import { getSecondaryImageCandidates } from '@/lib/product-images'
+import { getProductFallbackImage, getSecondaryImageCandidates } from '@/lib/product-images'
 import type { Product } from '@/lib/types'
 
 export function ProductCard({ product }: { product: Product }) {
@@ -36,6 +36,8 @@ export function ProductCard({ product }: { product: Product }) {
           <ProductImage
             src={product.image}
             alt={product.name}
+            fallbackSources={secondaryCandidates}
+            fallbackSrc={getProductFallbackImage(product)}
             className={`glow-product-image glow-product-image-primary absolute inset-0 size-full object-contain p-3 sm:p-5 ${showSecondaryImage ? 'glow-has-secondary' : ''}`}
           />
           {showSecondaryImage ? (
