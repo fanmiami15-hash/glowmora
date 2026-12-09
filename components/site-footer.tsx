@@ -32,7 +32,7 @@ export function SiteFooter() {
           <ul className="flex flex-col gap-2 text-sm text-background/70">
             <li><Link href="/#faq" className="hover:text-background">{t('faq')}</Link></li>
             <li><Link href="/#faq" className="hover:text-background">{t('shippingReturns')}</Link></li>
-            <li><a href="mailto:support@glowmora.com" className="hover:text-background">{t('contact')}</a></li>
+            <li><a href="mailto:support@glowmora.com" aria-label="Email support@glowmora.com" className="hover:text-background">support@glowmora.com</a></li>
           </ul>
         </div>
         <div>
