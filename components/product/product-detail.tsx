@@ -137,7 +137,14 @@ export function ProductDetail({ id }: { id: string }) {
                 className={`group overflow-hidden border p-2 text-left transition-colors ${activeImage === index ? 'border-foreground' : 'border-border hover:border-foreground/50'}`}
               >
                 <span className="block aspect-[4/3] overflow-hidden bg-[#f5f1e9]">
-                  <img src={image.src} alt="" referrerPolicy="no-referrer" className="size-full object-contain p-1" />
+                  <img
+                  src={image.src}
+                  alt=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  onError={(event) => { event.currentTarget.closest('button')?.classList.add('hidden') }}
+                  className="size-full object-contain p-1"
+                />
                 </span>
                 <span className="mt-2 block text-[10px] uppercase tracking-widest text-muted-foreground">{image.label}</span>
               </button>
