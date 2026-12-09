@@ -188,7 +188,7 @@ export function CheckoutView() {
             <div className="border p-5 md:p-6">
               <div className="mb-5 flex items-center justify-between">
                 <span className="flex items-center gap-2 text-sm font-medium">
-                  <CreditCard className="size-4" aria-hidden="true" /> Stripe
+                  <CreditCard className="size-4" aria-hidden="true" /> {lang === 'fr' ? 'Paiement de démonstration' : 'Demo payment'}
                 </span>
                 <span className="text-xs font-semibold tracking-wider text-muted-foreground">{cardBrand(form.cardNumber)}</span>
               </div>
