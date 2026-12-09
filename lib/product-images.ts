@@ -59,3 +59,14 @@ export function getSecondaryImageCandidates(product: Pick<Product, 'image' | 'se
 
   return candidates
 }
+
+
+/** A polished, product-labelled local visual used only after every real gallery URL fails. */
+export function getProductFallbackImage(product: Pick<Product, 'id' | 'brand' | 'name'>): string {
+  const params = new URLSearchParams({
+    id: product.id,
+    brand: product.brand,
+    name: product.name,
+  })
+  return `/api/product-image?${params.toString()}`
+}
