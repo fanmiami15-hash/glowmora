@@ -20,7 +20,7 @@ const COUNTRY_CURRENCY: Record<string, string> = {
   NI: 'NIO', BO: 'BOB', PY: 'PYG', RO: 'RON', MD: 'MDL', BY: 'BYN', BG: 'EUR',
   BZ: 'BZD', JM: 'JMD', TT: 'TTD', BS: 'BSD', BB: 'BBD', FJ: 'FJD', PG: 'PGK',
   MU: 'MUR', SC: 'SCR', MW: 'MWK', MZ: 'MZN', AO: 'AOA', NA: 'NAD', BW: 'BWP',
-  SZ: 'SZL', LS: 'LSL', YE: 'YER', SY: 'SYP', KH: 'KHR', BN: 'BND',
+  SZ: 'SZL', LS: 'LSL', YE: 'YER', SY: 'SYP', BN: 'BND',
 }
 
 function countryName(code: string) {
