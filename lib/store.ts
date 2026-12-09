@@ -448,7 +448,7 @@ export function placeOrder(shippingInfo: ShippingInfo, payment: { brand: string;
   const order: Order = {
     id: uid('ord'),
     invoiceNumber: `INV-${now.getFullYear()}-${String(state.orders.length + 1).padStart(5, '0')}`,
-    userId: user.id,
+    userId: user?.id ?? `guest:${shippingInfo.email.trim().toLowerCase()}`,
     items: lines.map((l) => ({
       productId: l.product.id,
       name: l.product.name,
