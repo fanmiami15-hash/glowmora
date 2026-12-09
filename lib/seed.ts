@@ -115,6 +115,37 @@ const PRODUCT_ENRICHMENT: Record<string, Partial<Product>> = {
     howToUse: { fr: 'Appliquer sur peau humide, masser doucement puis rincer abondamment. Éviter le contact direct avec les yeux.', en: 'Apply to wet skin, massage gently, then rinse thoroughly. Avoid direct contact with eyes.' },
     ingredientsNote: { fr: 'Liste publiée par CeraVe pour le nettoyant SA 236 ml ; l’emballage reçu reste la référence en cas de mise à jour de formule.', en: 'Ingredient list published by CeraVe for the 236 ml SA cleanser; the received package remains the reference if the formula is updated.' },
   },
+  'cerave-moisturising-cream-454-g': {
+    size: '454 g',
+    skinTypes: ['dry'],
+    ingredientsINCI: 'AQUA / WATER / EAU, GLYCERIN, CETEARYL ALCOHOL, CAPRYLIC/CAPRIC TRIGLYCERIDE, CETYL ALCOHOL, CETEARETH-20, PETROLATUM, POTASSIUM PHOSPHATE, CERAMIDE NP, CERAMIDE AP, CERAMIDE EOP, CARBOMER, DIMETHICONE, BEHENTRIMONIUM METHOSULFATE, SODIUM LAUROYL LACTYLATE, SODIUM HYALURONATE, CHOLESTEROL, PHENOXYETHANOL, DISODIUM EDTA, DIPOTASSIUM PHOSPHATE, TOCOPHEROL, PHYTOSPHINGOSINE, XANTHAN GUM, ETHYLHEXYLGLYCERIN.',
+    ingredientsNote: { fr: 'Liste publiée par CeraVe pour Moisturising Cream. La page officielle indique une crème destinée aux peaux sèches ; les formules peuvent varier selon le marché et le lot, vérifier l’emballage reçu.', en: 'Ingredient list published by CeraVe for Moisturising Cream. The official page describes it for dry skin; formulas may vary by market and batch, so check the received packaging.' },
+    howToUse: { fr: 'Appliquer généreusement sur le visage et le corps aussi souvent que nécessaire.', en: 'Apply generously to face and body as often as needed.' },
+  },
+  'cerave-am-facial-moisturising-lotion-spf-30': {
+    skinTypes: ['dry'],
+    ingredientsNote: { fr: 'La formule SPF 30 publiée par CeraVe aux États-Unis comprend des filtres solaires actifs et une liste d’ingrédients distincte. La référence régionale exacte de ce produit doit être confirmée sur l’emballage avant de publier une INCI unique.', en: 'The SPF 30 formula published by CeraVe in the United States includes active sunscreen filters and a separate ingredient list. The exact regional version of this product must be confirmed on the packaging before publishing a single INCI list.' },
+    howToUse: { fr: 'Pour la version SPF 30 américaine : appliquer généreusement 15 minutes avant l’exposition au soleil et renouveler au moins toutes les deux heures. Vérifier les consignes de la version reçue.', en: 'For the US SPF 30 version: apply generously 15 minutes before sun exposure and reapply at least every two hours. Check directions for the version received.' },
+  },
+  'cerave-resurfacing-retinol-serum': {
+    skinTypes: ['sensitive', 'oily', 'combination'],
+    ingredientsINCI: 'AQUA/WATER, PROPANEDIOL, DIMETHICONE, CETEARYL ETHYLHEXANOATE, NIACINAMIDE, AMMONIUM POLYACRYLOYLDIMETHYL TAURATE, DIPOTASSIUM GLYCYRRHIZATE, HYDROGENATED LECITHIN, POTASSIUM PHOSPHATE, CERAMIDE NP, CERAMIDE AP, CERAMIDE EOP, CARBOMER, CETEARYL ALCOHOL, BEHENTRIMONIUM METHOSULFATE, DIMETHICONOL, LECITHIN, SODIUM CITRATE, RETINOL, SODIUM HYALURONATE, SODIUM LAUROYL LACTYLATE, CHOLESTEROL, PHENOXYETHANOL, ALCOHOL, ISOPROPYL MYRISTATE, CAPRYLYL GLYCOL, CITRIC ACID, TRISODIUM ETHYLENEDIAMINE DISUCCINATE, PENTYLENE GLYCOL, PHYTOSPHINGOSINE, XANTHAN GUM, POLYSORBATE 20, ETHYLHEXYLGLYCERIN.',
+    ingredientsNote: { fr: 'Liste publiée par CeraVe Afrique pour Resurfacing Retinol Serum. La marque le décrit comme adapté aux peaux sensibles ; vérifier la liste de l’emballage reçu car les formules régionales peuvent varier.', en: 'Ingredient list published by CeraVe Africa for Resurfacing Retinol Serum. The brand describes it as suitable for sensitive skin; check the received package because regional formulas may vary.' },
+    howToUse: { fr: 'Appliquer une petite quantité le soir, commencer une fois par semaine puis augmenter progressivement selon la tolérance. Utiliser une protection solaire le jour.', en: 'Apply a small amount in the evening, starting once weekly and gradually increasing as tolerated. Use sun protection during the day.' },
+  },
+  'cerave-eye-repair-cream': {
+    ingredientsINCI: 'AQUA / WATER / EAU, NIACINAMIDE, CETYL ALCOHOL, CAPRYLIC/CAPRIC TRIGLYCERIDE, GLYCERIN, PROPANEDIOL, ISONONYL ISONONANOATE, JOJOBA ESTERS, PEG-20 METHYL GLUCOSE SESQUISTEARATE, CETEARYL ALCOHOL, DIMETHICONE, METHYL GLUCOSE SESQUISTEARATE, ASPARAGOPSIS ARMATA EXTRACT, CERAMIDE NP, CERAMIDE AP, POTASSIUM SORBATE, CERAMIDE EOP, SORBITOL, CARBOMER, ZINC CITRATE, BEHENTRIMONIUM METHOSULFATE, TRIETHANOLAMINE, ALOE BARBADENSIS LEAF EXTRACT, SODIUM LAUROYL LACTYLATE, SODIUM HYDROXIDE, EQUISETUM ARVENSE EXTRACT, SODIUM HYALURONATE, CHOLESTEROL, PHENOXYETHANOL, PRUNUS AMYGDALUS DULCIS OIL / SWEET ALMOND OIL, TOCOPHEROL, ASCOPHYLLUM NODOSUM EXTRACT, LAURETH-4, HYDROGENATED VEGETABLE OIL, TETRASODIUM EDTA, MALTODEXTRIN, PHYTOSPHINGOSINE, XANTHAN GUM, BUTYLENE GLYCOL, ETHYLHEXYLGLYCERIN, CHRYSANTHELLUM INDICUM EXTRACT.',
+    ingredientsNote: { fr: 'Liste publiée sur la page officielle CeraVe US pour Eye Repair Cream. La marque peut actualiser ses formules ; vérifier l’emballage reçu.', en: 'List published on CeraVe US official page for Eye Repair Cream. The brand may update formulas; check the received packaging.' },
+    howToUse: { fr: 'Déposer de petites touches autour du contour des yeux puis lisser délicatement jusqu’à absorption. Utiliser une à deux fois par jour.', en: 'Apply small dots around the eye area and gently smooth until absorbed. Use once or twice daily.' },
+  },
+  'la-roche-posay-cicaplast-baume-b5-40-ml': {
+    size: '40 ml',
+    countryOfOrigin: 'France (indiqué sur l’étiquette DailyMed de la référence 40 ml)',
+    skinTypes: ['dry', 'sensitive'],
+    ingredientsINCI: 'AQUA, HYDROGENATED POLYISOBUTENE, DIMETHICONE, GLYCERIN, BUTYROSPERMUM PARKII BUTTER, PANTHENOL, PROPANEDIOL, BUTYLENE GLYCOL, ALUMINUM STARCH OCTENYLSUCCINATE, CETYL PEG/PPG-10/1 DIMETHICONE, TRIHYDROXYSTEARIN, ZINC GLUCONATE, MADECASSOSIDE, TRIBIOMA, MANGANESE GLUCONATE, SILICA, ALUMINUM HYDROXIDE, MAGNESIUM SULFATE, DISODIUM EDTA, COPPER GLUCONATE, CAPRYLOYL GLYCINE, CITRIC ACID, ACETYLATED GLYCOL STEARATE, POLYGLYCERYL-4 ISOSTEARATE, TOCOPHEROL, PENTAERYTHRITYL TETRA-DI-T-BUTYL HYDROXYHYDROCINNAMATE, CI 77891 / TITANIUM DIOXIDE.',
+    ingredientsNote: { fr: 'Pays de fabrication et liste issus de l’étiquette 40 ml reproduite dans DailyMed. Une autre version ou un autre lot peut avoir une formule différente : vérifier le produit reçu.', en: 'Country of manufacture and ingredients transcribed from the 40 ml label reproduced in DailyMed. Another version or batch may have a different formula; check the received product.' },
+    howToUse: { fr: 'Appliquer sur peau propre et sèche deux fois par jour. Appliquer sur le visage, le corps et les lèvres ; éviter le contour des yeux.', en: 'Apply to clean, dry skin twice daily. Apply to face, body and lips; avoid the eye contour.' },
+  },
   'sephora-fr-take-the-day-off-125-ml-4': {
     size: '125 ml',
     countryOfOrigin: 'Japon (indiqué par Boots pour le baume 125 ml)',
