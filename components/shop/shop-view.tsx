@@ -25,11 +25,12 @@ export function ShopView({
   initialPromo: boolean
   initialSort: string
 }) {
-  const { t, l } = useT()
+  const { t, l, lang } = useT()
   const { products, categories, reviews, exchangeRate, currency } = useDB()
   const [query, setQuery] = useState(initialQuery)
   const [cats, setCats] = useState<string[]>(initialCategory ? [initialCategory] : [])
   const [brands, setBrands] = useState<string[]>(initialBrand ? [initialBrand] : [])
+  const [skinNeeds, setSkinNeeds] = useState<string[]>([])
   const [minPrice, setMinPrice] = useState('')
   const [maxPrice, setMaxPrice] = useState('')
   const [minRating, setMinRating] = useState(0)
@@ -55,6 +56,7 @@ export function ShopView({
         }
         if (cats.length && !cats.includes(p.categoryId)) return false
         if (brands.length && !brands.includes(p.brand)) return false
+        if (skinNeeds.length && !skinNeeds.some((need) => p.skinTypes?.includes(need as 'oily' | 'dry' | 'sensitive' | 'combination'))) return false
         if (p.price < min || p.price > max) return false
         if (minRating && rating.avg < minRating) return false
         if (promoOnly && !(p.oldPrice && p.oldPrice > p.price)) return false
@@ -67,7 +69,7 @@ export function ShopView({
     if (sort === 'newest') sorted.sort((a, b) => b.product.createdAt.localeCompare(a.product.createdAt))
     if (sort === 'featured') sorted.sort((a, b) => Number(b.product.isBestseller) - Number(a.product.isBestseller))
     return sorted.map((r) => r.product)
-  }, [products, reviews, categories, query, cats, brands, minPrice, maxPrice, minRating, promoOnly, sort, exchangeRate])
+  }, [products, reviews, categories, query, cats, brands, skinNeeds, minPrice, maxPrice, minRating, promoOnly, sort, exchangeRate])
 
   const toggle = (list: string[], value: string, set: (v: string[]) => void) =>
     set(list.includes(value) ? list.filter((v) => v !== value) : [...list, value])
@@ -76,6 +78,7 @@ export function ShopView({
     setQuery('')
     setCats([])
     setBrands([])
+    setSkinNeeds([])
     setMinPrice('')
     setMaxPrice('')
     setMinRating(0)
@@ -111,7 +114,7 @@ export function ShopView({
           <div className="flex items-center justify-between border-b border-border pb-3">
             <h2 className="font-serif text-xl">{t('filters')}</h2>
             <span className="text-xs tabular-nums text-muted-foreground">
-              {cats.length + brands.length + (minPrice ? 1 : 0) + (maxPrice ? 1 : 0) + (minRating ? 1 : 0) + (promoOnly ? 1 : 0)}
+              {cats.length + brands.length + skinNeeds.length + (minPrice ? 1 : 0) + (maxPrice ? 1 : 0) + (minRating ? 1 : 0) + (promoOnly ? 1 : 0)}
             </span>
           </div>
           <div className="flex flex-col gap-2">
@@ -133,6 +136,22 @@ export function ShopView({
                 <span className="ml-auto text-xs text-muted-foreground">{products.filter((p) => p.categoryId === c.id).length}</span>
               </label>
             ))}
+          </fieldset>
+
+          <fieldset className="flex flex-col gap-2.5">
+            <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{lang === 'fr' ? 'Besoin de votre peau' : 'Your skin needs'}</legend>
+            {([
+              { value: 'oily', fr: 'Peau grasse', en: 'Oily skin' },
+              { value: 'dry', fr: 'Peau sèche', en: 'Dry skin' },
+              { value: 'sensitive', fr: 'Peau sensible', en: 'Sensitive skin' },
+              { value: 'combination', fr: 'Peau mixte', en: 'Combination skin' },
+            ] as const).map((need) => (
+              <label key={need.value} className="flex cursor-pointer items-center gap-3 text-sm">
+                <input type="checkbox" className={checkbox} checked={skinNeeds.includes(need.value)} onChange={() => toggle(skinNeeds, need.value, setSkinNeeds)} />
+                {lang === 'fr' ? need.fr : need.en}
+              </label>
+            ))}
+            <p className="text-[11px] leading-relaxed text-muted-foreground">{lang === 'fr' ? 'Les résultats dépendent des informations de peau renseignées pour chaque produit.' : 'Results depend on the skin-type information available for each product.'}</p>
           </fieldset>
 
           <fieldset className="flex flex-col gap-2.5">
