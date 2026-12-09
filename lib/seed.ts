@@ -64,6 +64,11 @@ export const SEED_CATEGORIES: Category[] = [
 const PRODUCT_ENRICHMENT: Record<string, Partial<Product>> = {
   'cerave-hydrating-cleanser': {
     size: '236 ml',
+    secondaryImage: 'https://africa.cerave.com/en/-/media/Project/Loreal/BrandSites/CeraVe/Master/AfricaHub/English/New-Product-Images/CeraVe-Hygiene-Corps-Creme-Lavante-236ml-002.jpg',
+    galleryImages: [
+      { src: 'https://africa.cerave.com/en/-/media/Project/Loreal/BrandSites/CeraVe/Master/AfricaHub/English/Product/Hydrating_Cleanser_on_Face_4.jpg', alt: { fr: 'Application de la crème lavante hydratante', en: 'Applying the hydrating cleanser' }, label: { fr: 'Conseil d’utilisation', en: 'How to use' } },
+      { src: 'https://africa.cerave.com/en/-/media/Project/Loreal/BrandSites/CeraVe/Master/AfricaHub/English/New-Product-Images/Picture1.png', alt: { fr: 'Présentation du nettoyant CeraVe', en: 'CeraVe cleanser product visual' }, label: { fr: 'Présentation', en: 'Product view' } },
+    ],
     skinTypes: ['dry', 'sensitive'],
     countryOfOrigin: 'États-Unis (à confirmer sur l’emballage)',
     ingredientsINCI: 'AQUA/WATER, GLYCERIN, CETEARYL ALCOHOL, PHENOXYETHANOL, STEARYL ALCOHOL, CETYL ALCOHOL, PEG-40 STEARATE, BEHENTRIMONIUM METHOSULFATE, GLYCERYL STEARATE, POLYSORBATE 20, ETHYLHEXYLGLYCERIN, POTASSIUM PHOSPHATE, DISODIUM EDTA, DIPOTASSIUM PHOSPHATE, SODIUM LAUROYL LACTYLATE, CERAMIDE NP, CERAMIDE AP, PHYTOSPHINGOSINE, CHOLESTEROL, SODIUM HYALURONATE, XANTHAN GUM, CARBOMER, TOCOPHEROL, CERAMIDE EOP.',
@@ -72,6 +77,11 @@ const PRODUCT_ENRICHMENT: Record<string, Partial<Product>> = {
   },
   'cerave-foaming-facial-cleanser-236-ml': {
     size: '236 ml',
+    secondaryImage: 'https://africa.cerave.com/fr/-/media/Project/Loreal/BrandSites/CeraVe/Master/AfricaHub/French/New-Product-Images/CeraVe-Hygiene-Visage-Gel-Moussant-Purifiant-236ml-2.jpg',
+    galleryImages: [
+      { src: 'https://africa.cerave.com/fr/-/media/Project/Loreal/BrandSites/CeraVe/Master/AfricaHub/French/New-Product-Images/CeraVe-Hygiene-Visage-Gel-Moussant-Purifiant-236ml-4.jpg', alt: { fr: 'Visuel des trois céramides essentiels', en: 'Three essential ceramides visual' }, label: { fr: 'Actifs clés', en: 'Key ingredients' } },
+      { src: 'https://africa.cerave.com/fr/-/media/Project/Loreal/BrandSites/CeraVe/Master/AfricaHub/French/New-Product-Images/CeraVe-Hygiene-Visage-Gel-Moussant-Purifiant-236ml-6.jpg', alt: { fr: 'Texture gel moussante du nettoyant', en: 'Foaming gel cleanser texture' }, label: { fr: 'Texture', en: 'Texture' } },
+    ],
     skinTypes: ['oily', 'combination', 'sensitive'],
     ingredientsINCI: 'AQUA/WATER, GLYCERIN, COCO-BETAINE, PROPYLENE GLYCOL, SODIUM COCOYL GLYCINATE, PEG-120 METHYL GLUCOSE DIOLEATE, SODIUM CHLORIDE, ACRYLATES COPOLYMER, CITRIC ACID, CAPRYLOYL GLYCINE, CAPRYLYL GLYCOL, SODIUM HYDROXIDE, NIACINAMIDE, DISODIUM EDTA, SODIUM HYALURONATE, SODIUM LAUROYL LACTYLATE, CERAMIDE NP, PHENOXYETHANOL, CERAMIDE AP, PHYTOSPHINGOSINE, CHOLESTEROL, XANTHAN GUM, CARBOMER, ETHYLHEXYLGLYCERIN, CERAMIDE EOP.',
     howToUse: { fr: 'Utiliser matin et soir sur peau humidifiée. Faire mousser délicatement puis rincer à l’eau.', en: 'Use morning and evening on damp skin. Gently lather, then rinse with water.' },
@@ -79,7 +89,7 @@ const PRODUCT_ENRICHMENT: Record<string, Partial<Product>> = {
   },
   'cerave-facial-moisturising-lotion-pm': {
     size: '52 ml',
-    skinTypes: ['oily', 'sensitive'],
+    skinTypes: ['oily', 'dry', 'sensitive', 'combination'],
     ingredientsINCI: 'AQUA/WATER/EAU, GLYCERIN, CAPRYLIC/CAPRIC TRIGLYCERIDE, NIACINAMIDE, CETEARYL ALCOHOL, POTASSIUM PHOSPHATE, CERAMIDE NP, CERAMIDE AP, CERAMIDE EOP, CARBOMER, DIMETHICONE, CETEARETH-20, BEHENTRIMONIUM METHOSULFATE, SODIUM LAUROYL LACTYLATE, SODIUM HYALURONATE, CHOLESTEROL, PHENOXYETHANOL, DISODIUM EDTA, DIPOTASSIUM PHOSPHATE, CAPRYLYL GLYCOL, PHYTOSPHINGOSINE, XANTHAN GUM, POLYGLYCERYL-3 DIISOSTEARATE, ETHYLHEXYLGLYCERIN.',
     howToUse: { fr: 'Appliquer généreusement le soir sur le visage et le cou, ou selon les conseils de votre professionnel de santé.', en: 'Apply liberally to the face and neck at night, or as directed by your healthcare professional.' },
     ingredientsNote: { fr: 'La formule peut varier selon le pays et le lot. Vérifiez toujours la liste INCI imprimée sur votre emballage.', en: 'Formulas may vary by country and batch. Always check the INCI list printed on your package.' },
