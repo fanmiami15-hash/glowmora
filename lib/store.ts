@@ -23,6 +23,10 @@ export interface DB {
   cart: CartItem[]
   session: string | null
   lang: Lang
+  currency: string
+  exchangeRate: number
+  countryCode: string
+  countryName: string
 }
 
 const KEYS: Record<keyof DB, string> = {
@@ -34,6 +38,10 @@ const KEYS: Record<keyof DB, string> = {
   cart: 'sephora_cart',
   session: 'sephora_session',
   lang: 'sephora_lang',
+  currency: 'glowmora_currency',
+  exchangeRate: 'glowmora_exchange_rate',
+  countryCode: 'glowmora_country_code',
+  countryName: 'glowmora_country_name',
 }
 
 const DEFAULTS: DB = {
@@ -45,6 +53,10 @@ const DEFAULTS: DB = {
   cart: [],
   session: null,
   lang: 'fr',
+  currency: 'EUR',
+  exchangeRate: 1,
+  countryCode: 'FR',
+  countryName: 'France',
 }
 
 let db: DB | null = null
@@ -185,6 +197,32 @@ function update(fn: (current: DB) => Partial<DB>) {
   db = { ...current, ...patch }
   for (const key of Object.keys(patch) as (keyof DB)[]) write(key, db[key])
   emit()
+}
+
+export function getCurrencySettings() {
+  const state = db ?? DEFAULTS
+  return {
+    currency: state.currency || 'EUR',
+    exchangeRate: Number.isFinite(state.exchangeRate) && state.exchangeRate > 0 ? state.exchangeRate : 1,
+    countryCode: state.countryCode || 'FR',
+    countryName: state.countryName || 'France',
+  }
+}
+
+export function setRegionalCurrency(settings: {
+  currency: string
+  exchangeRate: number
+  countryCode: string
+  countryName: string
+}) {
+  const current = getCurrencySettings()
+  if (
+    current.currency === settings.currency &&
+    current.exchangeRate === settings.exchangeRate &&
+    current.countryCode === settings.countryCode &&
+    current.countryName === settings.countryName
+  ) return
+  update(() => settings)
 }
 
 export function useDB(): DB {
