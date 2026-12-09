@@ -114,7 +114,8 @@ export function CheckoutView() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-14">
-      <h1 className="mb-10 font-serif text-4xl md:text-5xl">{t('checkoutTitle')}</h1>
+      <h1 className="mb-3 font-serif text-4xl md:text-5xl">{t('checkoutTitle')}</h1>
+      <p className="mb-10 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t('currencyNotice')}</p>
       <form onSubmit={submit} noValidate className="grid gap-10 lg:grid-cols-[1fr_400px]">
         <div className="flex flex-col gap-10">
           <fieldset disabled={processing} className="flex flex-col gap-5">
