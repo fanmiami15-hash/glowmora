@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useTheme } from 'next-themes'
 import { LayoutDashboard, Menu, Moon, Search, ShoppingBag, Sun, User, X } from 'lucide-react'
-import { useT } from '@/lib/i18n'
+import { formatPrice, useT } from '@/lib/i18n'
 import { getCurrentUser, setLang, useDB, useHydrated } from '@/lib/store'
 import { cn } from '@/lib/utils'
 
@@ -55,7 +55,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm">
       <div className="bg-foreground px-4 py-2 text-center text-[11px] uppercase tracking-[0.2em] text-background">
-        {t('topbar')}
+        {t('topbar', { amount: formatPrice(50, lang) })} <span className="ml-1 opacity-75">· {db.countryName} · {db.currency}</span>
       </div>
 
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-4 md:h-[4.5rem] md:gap-6 md:px-6">
