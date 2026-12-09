@@ -12,9 +12,9 @@ import { getSecondaryImageCandidates } from '@/lib/product-images'
 import type { Product } from '@/lib/types'
 
 export function ProductCard({ product }: { product: Product }) {
-  const { t, l, lang } = useT()
+  const { t, l } = useT()
   const { reviews, categories } = useDB()
-  const { avg: displayedRating, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 4.5)
+  const { avg: displayedRating, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 4.5)
   const category = categories.find((c) => c.id === product.categoryId)
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const soldOut = product.stock <= 0
@@ -83,13 +83,14 @@ export function ProductCard({ product }: { product: Product }) {
           {product.name}
         </Link>
         <p className="mt-1 line-clamp-2 min-h-10 text-xs leading-relaxed text-muted-foreground">{l(product.description)}</p>
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Stars value={displayedRating} label={t('outOf5', { n: displayedRating.toFixed(1) })} />
-          <span className="font-medium tabular-nums">{displayedRating.toFixed(1)}</span>
-          <span className="text-[10px] uppercase tracking-wider">{t('rating')}</span>
-          {count > 0 ? <span>({t('reviewsCount', { n: count })})</span> : null}
-          {isSample ? <span className="text-[10px] italic">· {lang === 'en' ? 'Sample reviews' : 'Avis illustratifs'}</span> : null}
-        </div>
+        {count > 0 ? (
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <Stars value={displayedRating} label={t('outOf5', { n: displayedRating.toFixed(1) })} />
+            <span className="font-medium tabular-nums">{displayedRating.toFixed(1)}</span>
+            <span className="text-[10px] uppercase tracking-wider">{t('rating')}</span>
+            <span>({t('reviewsCount', { n: count })})</span>
+          </div>
+        ) : null}
         <div className="mt-1 flex items-baseline gap-2">
           <span className="font-semibold">{formatPrice(product.price, lang)}</span>
           {product.oldPrice ? (

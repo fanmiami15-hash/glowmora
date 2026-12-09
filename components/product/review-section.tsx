@@ -8,26 +8,18 @@ import { Textarea } from '@/components/field'
 import { Stars } from '@/components/stars'
 import { formatDate, useT } from '@/lib/i18n'
 import { addReview, getCurrentUser, getRating, useDB } from '@/lib/store'
-import { getPreviewReviews } from '@/lib/preview-reviews'
 import { cn } from '@/lib/utils'
 
 export function ReviewSection({ productId }: { productId: string }) {
   const { t, lang } = useT()
   const db = useDB()
   const user = getCurrentUser(db)
-  const allProductReviews = db.reviews.filter((r) => r.productId === productId)
-  const verifiedReviews = allProductReviews.filter((r) => !r.isDemo)
-  const product = db.products.find((item) => item.id === productId)
-  const sampleReviews = verifiedReviews.length === 0
-    ? getPreviewReviews(productId, product?.categoryId, allProductReviews)
-    : []
-  const list = [...(verifiedReviews.length > 0 ? verifiedReviews : sampleReviews)]
+  const list = db.reviews
+    .filter((review) => review.productId === productId && !review.isDemo)
     .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
-  const verifiedRating = getRating(db.reviews, productId)
-  const avg = verifiedRating.count > 0 ? verifiedRating.avg : sampleReviews.length
-    ? sampleReviews.reduce((sum, review) => sum + review.rating, 0) / sampleReviews.length
-    : 0
-  const count = verifiedRating.count > 0 ? verifiedRating.count : sampleReviews.length
+  const verifiedRating = getRating(db.reviews.filter((review) => !review.isDemo), productId)
+  const avg = verifiedRating.avg
+  const count = verifiedRating.count
   const alreadyReviewed = user ? list.some((r) => r.userId === user.id) : false
 
   const [rating, setRating] = useState(0)
@@ -51,7 +43,6 @@ export function ReviewSection({ productId }: { productId: string }) {
   return (
     <section id="reviews" className="mt-20 scroll-mt-40 border-t pt-14">
       <h2 className="mb-3 font-serif text-3xl">{t('customerReviews')}</h2>
-      {sampleReviews.length > 0 && verifiedRating.count === 0 ? <p className="mb-8 text-xs text-muted-foreground">{lang === 'fr' ? 'Avis illustratifs pour la présentation — ils ne proviennent pas de clients vérifiés.' : 'Illustrative preview reviews — these are not verified customer feedback.'}</p> : null}
       <div className="grid gap-12 lg:grid-cols-[320px_1fr]">
         <div className="flex flex-col gap-6">
           <div className="flex items-end gap-3">
@@ -134,7 +125,6 @@ export function ReviewSection({ productId }: { productId: string }) {
                 <time dateTime={r.createdAt} className="text-xs text-muted-foreground">{formatDate(r.createdAt, lang)}</time>
               </div>
               <p className="mt-3 leading-relaxed">{lang === 'en' && r.commentEn ? r.commentEn : r.comment}</p>
-              {r.isDemo ? <p className="mt-2 text-[10px] uppercase tracking-wider text-muted-foreground">{lang === 'fr' ? 'Avis illustratif' : 'Sample review'}</p> : null}
             </li>
           ))}
         </ul>

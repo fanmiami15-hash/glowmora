@@ -26,7 +26,7 @@ export function ShopView({
   initialSort: string
 }) {
   const { t, l } = useT()
-  const { products, categories, reviews } = useDB()
+  const { products, categories, reviews, exchangeRate, currency } = useDB()
   const [query, setQuery] = useState(initialQuery)
   const [cats, setCats] = useState<string[]>(initialCategory ? [initialCategory] : [])
   const [brands, setBrands] = useState<string[]>(initialBrand ? [initialBrand] : [])
@@ -41,8 +41,8 @@ export function ShopView({
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
-    const min = minPrice === '' ? -Infinity : Number(minPrice)
-    const max = maxPrice === '' ? Infinity : Number(maxPrice)
+    const min = minPrice === '' ? -Infinity : Number(minPrice) / exchangeRate
+    const max = maxPrice === '' ? Infinity : Number(maxPrice) / exchangeRate
     const list = products
       .map((p) => ({ product: p, rating: getRating(reviews, p.id) }))
       .filter(({ product: p, rating }) => {
@@ -67,7 +67,7 @@ export function ShopView({
     if (sort === 'newest') sorted.sort((a, b) => b.product.createdAt.localeCompare(a.product.createdAt))
     if (sort === 'featured') sorted.sort((a, b) => Number(b.product.isBestseller) - Number(a.product.isBestseller))
     return sorted.map((r) => r.product)
-  }, [products, reviews, categories, query, cats, brands, minPrice, maxPrice, minRating, promoOnly, sort])
+  }, [products, reviews, categories, query, cats, brands, minPrice, maxPrice, minRating, promoOnly, sort, exchangeRate])
 
   const toggle = (list: string[], value: string, set: (v: string[]) => void) =>
     set(list.includes(value) ? list.filter((v) => v !== value) : [...list, value])
@@ -146,7 +146,7 @@ export function ShopView({
           </fieldset>
 
           <fieldset>
-            <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em]">{t('price')} (€)</legend>
+            <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em]">{t('price')} ({currency})</legend>
             <div className="flex items-center gap-2">
               <label htmlFor="price-min" className="sr-only">{t('min')}</label>
               <Input id="price-min" type="number" min={0} inputMode="numeric" placeholder={t('min')} value={minPrice} onChange={(e) => setMinPrice(e.target.value)} />

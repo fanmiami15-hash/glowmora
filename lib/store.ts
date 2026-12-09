@@ -23,6 +23,10 @@ export interface DB {
   cart: CartItem[]
   session: string | null
   lang: Lang
+  currency: string
+  exchangeRate: number
+  countryCode: string
+  countryName: string
 }
 
 const KEYS: Record<keyof DB, string> = {
@@ -34,6 +38,10 @@ const KEYS: Record<keyof DB, string> = {
   cart: 'sephora_cart',
   session: 'sephora_session',
   lang: 'sephora_lang',
+  currency: 'glowmora_currency',
+  exchangeRate: 'glowmora_exchange_rate',
+  countryCode: 'glowmora_country_code',
+  countryName: 'glowmora_country_name',
 }
 
 const DEFAULTS: DB = {
@@ -45,6 +53,10 @@ const DEFAULTS: DB = {
   cart: [],
   session: null,
   lang: 'fr',
+  currency: 'EUR',
+  exchangeRate: 1,
+  countryCode: 'FR',
+  countryName: 'France',
 }
 
 let db: DB | null = null
@@ -187,6 +199,33 @@ function update(fn: (current: DB) => Partial<DB>) {
   emit()
 }
 
+export function getCurrencySettings() {
+  const state = db ?? DEFAULTS
+  return {
+    currency: state.currency || 'EUR',
+    exchangeRate: Number.isFinite(state.exchangeRate) && state.exchangeRate > 0 ? state.exchangeRate : 1,
+    countryCode: state.countryCode || 'FR',
+    countryName: state.countryName || 'France',
+  }
+}
+
+export function setRegionalCurrency(settings: {
+  currency: string
+  exchangeRate: number
+  countryCode: string
+  countryName: string
+}) {
+  const current = getCurrencySettings()
+  if (
+    current.currency === settings.currency &&
+    current.exchangeRate === settings.exchangeRate &&
+    current.countryCode === settings.countryCode &&
+    current.countryName === settings.countryName
+  ) return
+  db = { ...getSnapshot(), ...settings }
+  emit()
+}
+
 export function useDB(): DB {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }
@@ -215,20 +254,9 @@ export function getRating(reviews: Review[], productId: string) {
   return { avg, count: list.length }
 }
 
-export function getDisplayRating(reviews: Review[], productId: string, fallback = 0) {
-  const verified = getRating(reviews, productId)
-  if (verified.count > 0) return { ...verified, isSample: false }
-
-  const samples = reviews.filter((review) => review.productId === productId && review.isDemo).slice(0, 10)
-  const missing = Math.max(0, 10 - samples.length)
-  let total = samples.reduce((sum, review) => sum + review.rating, 0)
-  for (let index = 0; index < missing; index += 1) {
-    const reviewNumber = samples.length + index + 1
-    total += reviewNumber % 5 === 0 ? 4 : 5
-  }
-  const count = samples.length + missing
-  const avg = count ? total / count : fallback
-  return { avg, count, isSample: count > 0 || fallback > 0 }
+export function getDisplayRating(reviews: Review[], productId: string, _fallback = 0) {
+  // Never display generated/demo ratings as genuine customer feedback.
+  return { ...getRating(reviews.filter((review) => !review.isDemo), productId), isSample: false }
 }
 
 export const FREE_SHIPPING_THRESHOLD = 50

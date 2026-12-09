@@ -1,11 +1,11 @@
 'use client'
 
 import { useCallback } from 'react'
-import { useDB } from './store'
+import { getCurrencySettings, useDB } from './store'
 import type { Lang, Localized } from './types'
 
 const fr = {
-  topbar: 'Livraison offerte dès 50 $ · Échantillons offerts',
+  topbar: 'Livraison offerte dès {amount} · Échantillons offerts',
   home: 'Accueil',
   shop: 'Boutique',
   allProducts: 'Tous les produits',
@@ -157,6 +157,7 @@ const fr = {
   payNow: 'Payer {amount}',
   processing: 'Paiement en cours…',
   testMode: 'Stripe · Mode test',
+  currencyNotice: 'Les prix sont convertis dans votre devise locale à titre indicatif. Le paiement est actuellement en mode test.',
   testCardHint: 'Carte de test : 4242 4242 4242 4242, date future, CVC au choix. La carte 4000 0000 0000 0002 simule un refus.',
   secureNote: 'Paiement chiffré et sécurisé. Aucune donnée bancaire n’est conservée.',
   invalidCard: 'Numéro de carte invalide.',
@@ -288,7 +289,7 @@ const fr = {
 export type TKey = keyof typeof fr
 
 const en: Record<TKey, string> = {
-  topbar: 'Free shipping on orders over $50 · Free samples',
+  topbar: 'Free shipping on orders over {amount} · Free samples',
   home: 'Home',
   shop: 'Shop',
   allProducts: 'All products',
@@ -440,6 +441,7 @@ const en: Record<TKey, string> = {
   payNow: 'Pay {amount}',
   processing: 'Processing payment…',
   testMode: 'Stripe · Test mode',
+  currencyNotice: 'Prices are converted to your local currency for display. Checkout is currently in test mode.',
   testCardHint: 'Test card: 4242 4242 4242 4242, any future date, any CVC. Card 4000 0000 0000 0002 simulates a decline.',
   secureNote: 'Encrypted, secure payment. No card data is stored.',
   invalidCard: 'Invalid card number.',
@@ -584,7 +586,13 @@ export function useT() {
 }
 
 export function formatPrice(value: number, lang: Lang) {
-  return new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: 'EUR' }).format(value)
+  const { currency, exchangeRate } = getCurrencySettings()
+  const locale = lang === 'fr' ? 'fr-FR' : 'en-US'
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: ['JPY', 'KRW', 'VND', 'CLP'].includes(currency) ? 0 : 2,
+  }).format(value * exchangeRate)
 }
 
 export function formatDate(iso: string, lang: Lang) {

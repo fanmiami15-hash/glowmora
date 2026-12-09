@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { CreditCard, Lock } from 'lucide-react'
 import { toast } from 'sonner'
@@ -41,6 +41,7 @@ export function CheckoutView() {
   const user = getCurrentUser(db)
   const { lines, subtotal, shipping, total } = getCartTotals(db)
 
+  const countryTouched = useRef(false)
   const [form, setForm] = useState<FormState>(() => ({
     fullName: user?.name ?? '',
     email: user?.email ?? '',
@@ -48,12 +49,16 @@ export function CheckoutView() {
     address: '',
     city: '',
     postalCode: '',
-    country: 'France',
+    country: db.countryName || 'France',
     cardNumber: '',
     cardName: user?.name ?? '',
     expiry: '',
     cvc: '',
   }))
+  useEffect(() => {
+    if (!countryTouched.current) setForm((current) => ({ ...current, country: db.countryName || current.country }))
+  }, [db.countryName])
+
   const [errors, setErrors] = useState<Errors>({})
   const [processing, setProcessing] = useState(false)
 
@@ -109,7 +114,8 @@ export function CheckoutView() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-14">
-      <h1 className="mb-10 font-serif text-4xl md:text-5xl">{t('checkoutTitle')}</h1>
+      <h1 className="mb-3 font-serif text-4xl md:text-5xl">{t('checkoutTitle')}</h1>
+      <p className="mb-10 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t('currencyNotice')}</p>
       <form onSubmit={submit} noValidate className="grid gap-10 lg:grid-cols-[1fr_400px]">
         <div className="flex flex-col gap-10">
           <fieldset disabled={processing} className="flex flex-col gap-5">
@@ -120,7 +126,7 @@ export function CheckoutView() {
             <div className="grid gap-4 sm:grid-cols-2">
               {SHIPPING_FIELDS.map((f) => (
                 <Field key={f.key} label={t(f.label)} htmlFor={`co-${f.key}`} error={errors[f.key] && t(errors[f.key]!)} className={f.wide ? 'sm:col-span-2' : ''}>
-                  <Input {...inputProps(f.key)} type={f.type ?? 'text'} autoComplete={f.autoComplete} onChange={(e) => set(f.key, e.target.value)} />
+                  <Input {...inputProps(f.key)} type={f.type ?? 'text'} autoComplete={f.autoComplete} onChange={(e) => { if (f.key === 'country') countryTouched.current = true; set(f.key, e.target.value) }} />
                 </Field>
               ))}
             </div>
