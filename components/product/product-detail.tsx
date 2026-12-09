@@ -18,15 +18,16 @@ export function ProductDetail({ id }: { id: string }) {
   const { t, l, lang } = useT()
   const router = useRouter()
   const hydrated = useHydrated()
-  const { products, categories, reviews, countryName } = useDB()
+  const { products, categories, reviews, countryName, countryCode } = useDB()
   const [qty, setQty] = useState(1)
   const [activeImage, setActiveImage] = useState(0)
   const [alternateImageIndex, setAlternateImageIndex] = useState(0)
   const [deliveryWindow, setDeliveryWindow] = useState('')
 
   useEffect(() => {
+    const code = countryCode.toUpperCase()
     const normalized = countryName.toLowerCase()
-    const days = /morocco|maroc/.test(normalized) ? [2, 5] : /france|germany|allemagne|spain|espagne|italy|italie|belgium|belgique|netherlands|pays-bas|portugal/.test(normalized) ? [3, 6] : /united kingdom|royaume-uni|uk/.test(normalized) ? [4, 7] : /united states|états-unis|canada/.test(normalized) ? [7, 12] : /united arab emirates|émirats|saudi|arabie saoudite|qatar|kuwait|koweït/.test(normalized) ? [4, 8] : [7, 14]
+    const days = code === 'MA' || /morocco|maroc/.test(normalized) ? [2, 5] : ['FR', 'DE', 'ES', 'IT', 'BE', 'NL', 'PT', 'IE', 'AT'].includes(code) ? [3, 6] : code === 'GB' || /united kingdom|royaume-uni/.test(normalized) ? [4, 7] : ['US', 'CA'].includes(code) ? [7, 12] : ['AE', 'SA', 'QA', 'KW', 'BH', 'OM'].includes(code) ? [4, 8] : [7, 14]
     const addBusinessDays = (start: Date, count: number) => {
       const date = new Date(start)
       let added = 0
@@ -35,7 +36,7 @@ export function ProductDetail({ id }: { id: string }) {
     }
     const formatter = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short' })
     setDeliveryWindow(formatter.format(addBusinessDays(new Date(), days[0])) + ' – ' + formatter.format(addBusinessDays(new Date(), days[1])))
-  }, [countryName, lang])
+  }, [countryName, countryCode, lang])
 
   const product = products.find((p) => p.id === id)
   if (!product) {
@@ -53,7 +54,13 @@ export function ProductDetail({ id }: { id: string }) {
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const alternateCandidates = getSecondaryImageCandidates(product)
   const alternateImage = alternateCandidates[alternateImageIndex]
-  const hasAlternate = Boolean(alternateImage)
+  const galleryImages = [
+    { src: product.image, alt: product.name, label: lang === 'fr' ? 'Emballage' : 'Packaging' },
+    ...(product.galleryImages ?? []).map((image) => ({ src: image.src, alt: l(image.alt), label: l(image.label) })),
+    ...(alternateImage ? [{ src: alternateImage, alt: `${product.name} — ${lang === 'fr' ? 'vue complémentaire' : 'alternate view'}`, label: lang === 'fr' ? 'Vue complémentaire' : 'Alternate view' }] : []),
+  ].filter((image, index, all) => all.findIndex((candidate) => candidate.src === image.src) === index)
+  const hasAlternate = galleryImages.length > 1
+  const selectedImage = galleryImages[Math.min(activeImage, galleryImages.length - 1)] ?? galleryImages[0]
   const tryNextAlternate = () => setAlternateImageIndex((index) => index + 1 < alternateCandidates.length ? index + 1 : alternateCandidates.length)
 
   const add = (goToCart = false) => {
@@ -79,18 +86,18 @@ export function ProductDetail({ id }: { id: string }) {
       <div className="grid gap-10 md:grid-cols-2 lg:gap-16">
         <div className="animate-in fade-in duration-500">
           <div className="glow-product-media relative aspect-square overflow-hidden rounded-sm">
-            {activeImage === 0 || (activeImage === 1 && !hasAlternate) ? (
+            {activeImage === 0 ? (
               <ProductImage
                 src={product.image}
-                alt={activeImage === 0 ? product.name : `${product.name} — détail rapproché`}
-                className={`glow-product-image size-full object-contain p-5 md:p-8 ${activeImage === 1 ? 'glow-detail-zoom' : ''}`}
+                alt={product.name}
+                className="glow-product-image size-full object-contain p-5 md:p-8"
                 priority
               />
             ) : (
               <img
-                src={alternateImage}
+                src={selectedImage.src}
                 referrerPolicy="no-referrer"
-                alt={`${product.name} — deuxième vue`}
+                alt={selectedImage.alt}
                 onError={() => { tryNextAlternate(); setActiveImage(0) }}
                 className="glow-product-image size-full object-contain p-5 md:p-8"
               />
@@ -100,35 +107,25 @@ export function ProductDetail({ id }: { id: string }) {
             ) : null}
             {hasAlternate ? (
               <span className="absolute bottom-4 right-4 bg-background/85 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground backdrop-blur">
-                {activeImage === 0 ? '01 / 02' : '02 / 02'}
+                {String(activeImage + 1).padStart(2, '0')} / {String(galleryImages.length).padStart(2, '0')}
               </span>
             ) : null}
           </div>
-          <div className={`mt-3 grid ${hasAlternate ? 'grid-cols-2' : 'grid-cols-1'} gap-3`} aria-label="Galerie produit">
-            <button
-              type="button"
-              onClick={() => setActiveImage(0)}
-              aria-pressed={activeImage === 0}
-              className={`group overflow-hidden border p-2 text-left transition-colors ${activeImage === 0 ? 'border-foreground' : 'border-border hover:border-foreground/50'}`}
-            >
-              <span className="block aspect-[4/3] overflow-hidden bg-[#f5f1e9]">
-                <img src={product.image} alt="" className="size-full object-contain p-1" />
-              </span>
-              <span className="mt-2 block text-[10px] uppercase tracking-widest text-muted-foreground">Vue principale</span>
-            </button>
-            {hasAlternate ? (
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label="Galerie produit">
+            {galleryImages.map((image, index) => (
               <button
+                key={image.src}
                 type="button"
-                onClick={() => setActiveImage(1)}
-                aria-pressed={activeImage === 1}
-                className={`group overflow-hidden border p-2 text-left transition-colors ${activeImage === 1 ? 'border-foreground' : 'border-border hover:border-foreground/50'}`}
+                onClick={() => setActiveImage(index)}
+                aria-pressed={activeImage === index}
+                className={`group overflow-hidden border p-2 text-left transition-colors ${activeImage === index ? 'border-foreground' : 'border-border hover:border-foreground/50'}`}
               >
                 <span className="block aspect-[4/3] overflow-hidden bg-[#f5f1e9]">
-                  <img src={alternateImage} alt="" referrerPolicy="no-referrer" onError={tryNextAlternate} className="size-full object-contain p-1" />
+                  <img src={image.src} alt="" referrerPolicy="no-referrer" className="size-full object-contain p-1" />
                 </span>
-                <span className="mt-2 block text-[10px] uppercase tracking-widest text-muted-foreground">Deuxième vue</span>
+                <span className="mt-2 block text-[10px] uppercase tracking-widest text-muted-foreground">{image.label}</span>
               </button>
-            ) : null}
+            ))}
           </div>
         </div>
 
@@ -195,6 +192,27 @@ export function ProductDetail({ id }: { id: string }) {
       </div>
 
 
+      {(product.size || product.skinTypes?.length || product.countryOfOrigin || product.howToUse || product.ingredientsINCI) ? (
+        <section className="mt-16 border-t border-border pt-10">
+          <h2 className="mb-7 font-serif text-3xl">{lang === 'fr' ? 'Détails du produit' : 'Product details'}</h2>
+          <div className="grid gap-8 md:grid-cols-2">
+            <dl className="grid grid-cols-2 gap-x-5 gap-y-5 text-sm">
+              {product.size ? <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">{lang === 'fr' ? 'Format' : 'Size'}</dt><dd className="mt-1 font-medium">{product.size}</dd></div> : null}
+              {product.countryOfOrigin ? <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">{lang === 'fr' ? 'Pays d’origine' : 'Country of origin'}</dt><dd className="mt-1 font-medium">{product.countryOfOrigin}</dd></div> : null}
+              {product.skinTypes?.length ? <div className="col-span-2"><dt className="text-xs uppercase tracking-widest text-muted-foreground">{lang === 'fr' ? 'Types de peau' : 'Skin types'}</dt><dd className="mt-2 flex flex-wrap gap-2">{product.skinTypes.map((type) => <span key={type} className="border border-border bg-muted/50 px-3 py-1.5 text-xs">{({ oily: lang === 'fr' ? 'Grasse' : 'Oily', dry: lang === 'fr' ? 'Sèche' : 'Dry', sensitive: lang === 'fr' ? 'Sensible' : 'Sensitive', combination: lang === 'fr' ? 'Mixte' : 'Combination' })[type]}</span>)}</dd></div> : null}
+            </dl>
+            {product.howToUse ? <div><h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{lang === 'fr' ? 'Conseils d’utilisation' : 'How to use'}</h3><p className="mt-2 text-sm leading-relaxed">{l(product.howToUse)}</p></div> : null}
+          </div>
+          {product.ingredientsINCI ? (
+            <details className="mt-8 border-t border-border pt-5">
+              <summary className="cursor-pointer text-xs font-semibold uppercase tracking-widest">{lang === 'fr' ? 'Liste des ingrédients (INCI)' : 'Ingredients (INCI)'}</summary>
+              <p className="mt-4 text-xs leading-7 text-muted-foreground">{product.ingredientsINCI}</p>
+              {product.ingredientsNote ? <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{l(product.ingredientsNote)}</p> : null}
+            </details>
+          ) : null}
+        </section>
+      ) : null}
+
       <div className="fixed inset-x-0 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] z-40 border-t border-border bg-background/95 px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,0.10)] backdrop-blur-xl md:hidden">
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <div className="min-w-0 flex-1">
@@ -212,7 +230,7 @@ export function ProductDetail({ id }: { id: string }) {
 
       {related.length ? (
         <section className="mt-20">
-          <h2 className="mb-8 font-serif text-3xl">{t('relatedProducts')}</h2>
+          <h2 className="mb-8 font-serif text-3xl">{isCleanser ? (lang === 'fr' ? 'Complétez votre routine' : 'Complete your routine') : t('relatedProducts')}</h2>
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
             {related.map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
