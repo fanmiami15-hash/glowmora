@@ -105,7 +105,7 @@ const PRODUCT_ENRICHMENT: Record<string, Partial<Product>> = {
     ingredientsINCI: 'AQUA/WATER/EAU, GLYCERIN, CAPRYLIC/CAPRIC TRIGLYCERIDE, NIACINAMIDE, CETEARYL ALCOHOL, POTASSIUM PHOSPHATE, CERAMIDE NP, CERAMIDE AP, CERAMIDE EOP, CARBOMER, DIMETHICONE, CETEARETH-20, BEHENTRIMONIUM METHOSULFATE, SODIUM LAUROYL LACTYLATE, SODIUM HYALURONATE, CHOLESTEROL, PHENOXYETHANOL, DISODIUM EDTA, DIPOTASSIUM PHOSPHATE, CAPRYLYL GLYCOL, PHYTOSPHINGOSINE, XANTHAN GUM, POLYGLYCERYL-3 DIISOSTEARATE, ETHYLHEXYLGLYCERIN.',
     howToUse: { fr: 'Appliquer généreusement le soir sur le visage et le cou, ou selon les conseils de votre professionnel de santé.', en: 'Apply liberally to the face and neck at night, or as directed by your healthcare professional.' },
     ingredientsNote: { fr: 'La formule peut varier selon le pays et le lot. Vérifiez toujours la liste INCI imprimée sur votre emballage.', en: 'Formulas may vary by country and batch. Always check the INCI list printed on your package.' },
-  },,
+  },
 
   'cerave-sa-smoothing-cleanser-236-ml': {
     size: '236 ml',
