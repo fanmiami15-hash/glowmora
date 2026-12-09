@@ -42,7 +42,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(
       {
         countryCode,
-        countryName: COUNTRY_NAMES[countryCode] || countryCode,
+        countryName: COUNTRY_NAMES[countryCode] || new Intl.DisplayNames(['fr'], { type: 'region' }).of(countryCode) || countryCode,
         currency,
         exchangeRate: validRate ? rate : 1,
         rateDate: data?.time_last_update_utc || null,
