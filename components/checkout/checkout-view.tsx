@@ -60,6 +60,13 @@ export function CheckoutView() {
     if (!countryTouched.current) setForm((current) => ({ ...current, country: db.countryName || current.country }))
   }, [db.countryName])
 
+  useEffect(() => {
+    const savedSkinType = window.localStorage.getItem('glowmora_skin_type')
+    if (savedSkinType === 'oily' || savedSkinType === 'dry' || savedSkinType === 'sensitive' || savedSkinType === 'combination') {
+      setForm((current) => ({ ...current, skinType: savedSkinType }))
+    }
+  }, [])
+
   const [errors, setErrors] = useState<Errors>({})
   const [processing, setProcessing] = useState(false)
 
@@ -143,7 +150,10 @@ export function CheckoutView() {
                   value={form.skinType}
                   aria-invalid={Boolean(errors.skinType)}
                   aria-describedby={errors.skinType ? 'co-skinType-error' : undefined}
-                  onChange={(e) => set('skinType', e.target.value)}
+                  onChange={(e) => {
+                    set('skinType', e.target.value)
+                    window.localStorage.setItem('glowmora_skin_type', e.target.value)
+                  }}
                   required
                   className="h-12 w-full border border-input bg-background px-3 text-sm outline-none transition-colors focus:border-foreground"
                 >
