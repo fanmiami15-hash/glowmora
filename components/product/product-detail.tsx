@@ -13,6 +13,7 @@ import { ProductImage } from '@/components/product/product-image'
 import { formatPrice, useT } from '@/lib/i18n'
 import { getSecondaryImageCandidates } from '@/lib/product-images'
 import { addToCart, getDisplayRating, useDB, useHydrated } from '@/lib/store'
+import type { SkinType } from '@/lib/types'
 
 export function ProductDetail({ id }: { id: string }) {
   const { t, l, lang } = useT()
@@ -23,6 +24,12 @@ export function ProductDetail({ id }: { id: string }) {
   const [activeImage, setActiveImage] = useState(0)
   const [alternateImageIndex, setAlternateImageIndex] = useState(0)
   const [deliveryWindow, setDeliveryWindow] = useState('')
+  const [skinType, setSkinType] = useState<SkinType | ''>('')
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem('glowmora_skin_type')
+    if (saved === 'oily' || saved === 'dry' || saved === 'sensitive' || saved === 'combination') setSkinType(saved)
+  }, [])
 
   useEffect(() => {
     const code = countryCode.toUpperCase()
@@ -66,6 +73,11 @@ export function ProductDetail({ id }: { id: string }) {
   const tryNextAlternate = () => setAlternateImageIndex((index) => index + 1 < alternateCandidates.length ? index + 1 : alternateCandidates.length)
 
   const add = (goToCart = false) => {
+    if (!skinType) {
+      toast.error(lang === 'fr' ? 'Veuillez sélectionner votre type de peau avant de continuer.' : 'Please select your skin type before continuing.')
+      return
+    }
+    window.localStorage.setItem('glowmora_skin_type', skinType)
     addToCart(product.id, qty)
     if (goToCart) router.push('/cart')
     else toast.success(t('added'), { description: `${qty} × ${product.name}` })
@@ -164,6 +176,28 @@ export function ProductDetail({ id }: { id: string }) {
             )}
           </p>
 
+          <section className="mt-6 rounded-sm border border-[#e8ddcf] bg-[#f8f4ed] p-4 text-[#3e342a] dark:border-[#4b4136] dark:bg-[#28241f] dark:text-[#f4ede3]" aria-labelledby="product-skin-type">
+            <label id="product-skin-type" htmlFor="product-skin-select" className="block text-sm font-semibold">
+              {lang === 'fr' ? 'Quel est votre type de peau ?' : 'What is your skin type?'}
+            </label>
+            <p className="mt-1 text-xs text-[#75685a] dark:text-[#c9bdae]">
+              {lang === 'fr' ? 'Sélectionnez votre type de peau avant d’ajouter ce produit au panier.' : 'Choose your skin type before adding this product to your cart.'}
+            </p>
+            <select
+              id="product-skin-select"
+              value={skinType}
+              onChange={(event) => setSkinType(event.target.value as SkinType | '')}
+              className="mt-3 h-12 w-full border border-[#d8c9b7] bg-white px-3 text-sm text-[#3e342a] outline-none focus:border-[#9d8060] dark:border-[#51463a] dark:bg-[#332d26] dark:text-[#f4ede3]"
+              required
+            >
+              <option value="" disabled>{lang === 'fr' ? 'Choisir mon type de peau' : 'Select my skin type'}</option>
+              <option value="oily">{lang === 'fr' ? 'Peau grasse' : 'Oily skin'}</option>
+              <option value="dry">{lang === 'fr' ? 'Peau sèche' : 'Dry skin'}</option>
+              <option value="combination">{lang === 'fr' ? 'Peau mixte' : 'Combination skin'}</option>
+              <option value="sensitive">{lang === 'fr' ? 'Peau sensible' : 'Sensitive skin'}</option>
+            </select>
+          </section>
+
           <div className="mt-6">
             <div className="mb-3 flex h-12 w-fit items-center border" role="group" aria-label={t('quantity')}>
               <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1 || soldOut} aria-label={t('decrease')} className="flex h-full w-12 items-center justify-center hover:bg-muted disabled:opacity-40">
@@ -175,10 +209,10 @@ export function ProductDetail({ id }: { id: string }) {
               </button>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <button type="button" disabled={soldOut} onClick={() => add()} className="h-12 w-full border border-foreground bg-foreground px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-85 disabled:opacity-40 sm:text-xs sm:tracking-[0.16em]">
+              <button type="button" disabled={soldOut || !skinType} onClick={() => add()} className="h-12 w-full border border-foreground bg-foreground px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-85 disabled:opacity-40 sm:text-xs sm:tracking-[0.16em]">
                 {soldOut ? t('outOfStock') : t('addToCart')}
               </button>
-              <button type="button" disabled={soldOut} onClick={() => add(true)} className="h-12 w-full border border-foreground px-3 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background disabled:opacity-40 sm:text-xs sm:tracking-[0.16em]">
+              <button type="button" disabled={soldOut || !skinType} onClick={() => add(true)} className="h-12 w-full border border-foreground px-3 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background disabled:opacity-40 sm:text-xs sm:tracking-[0.16em]">
                 {t('buyNow')}
               </button>
             </div>
