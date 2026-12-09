@@ -48,6 +48,7 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-background/60 md:flex-row md:px-6">
           <p>© 2026 Glowmora. {t('rights')}</p>
           <p>{t('paymentsSecure')}</p>
+          <a href="https://www.exchangerate-api.com" target="_blank" rel="noreferrer" className="hover:text-background">Rates by ExchangeRate-API</a>
         </div>
       </div>
     </footer>
