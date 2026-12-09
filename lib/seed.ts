@@ -348,7 +348,16 @@ export const SEED_PRODUCTS: Product[] = [
   ...SEPHORA_BESTSELLER_PRODUCTS,
   ...GIFT_PACK_PRODUCTS,
   ...SEPHORA_FRANCE_PRODUCTS,
-].map((product) => ({ ...product, ...PRODUCT_ENRICHMENT[product.id] }))
+].map((product) => {
+  const enriched = { ...product, ...PRODUCT_ENRICHMENT[product.id] }
+  // Do not expose partial origin, skin-type or INCI updates on product pages.
+  const hasCompleteMetadata = Boolean(
+    enriched.countryOfOrigin && enriched.skinTypes?.length && enriched.ingredientsINCI,
+  )
+  if (hasCompleteMetadata) return enriched
+  const { countryOfOrigin: _origin, skinTypes: _skinTypes, ingredientsINCI: _inci, ...withoutPartialMetadata } = enriched
+  return withoutPartialMetadata
+})
 
 const r = (
   id: string,

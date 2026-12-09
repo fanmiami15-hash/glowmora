@@ -89,6 +89,8 @@ export interface ShippingInfo {
   city: string
   postalCode: string
   country: string
+  /** Customer-selected skin type captured during checkout. */
+  skinType?: SkinType
 }
 
 export interface Order {
