@@ -51,6 +51,7 @@ export function ProductDetail({ id }: { id: string }) {
   const complementary = isCleanser ? products.filter((p) => p.id !== product.id && p.brand.toLowerCase() === product.brand.toLowerCase() && /moistur|hydrat|cream|lotion|baume/.test(p.name.toLowerCase())) : []
   const related = [...complementary, ...products.filter((p) => p.categoryId === product.categoryId && p.id !== product.id && !complementary.some((c) => c.id === p.id))].slice(0, 4)
   const soldOut = product.stock <= 0
+  const inferredSize = product.name.match(/\b\d+(?:[.,]\d+)?\s?(?:ml|mL|l|g|kg|oz|fl\.?\s?oz|pcs?|pack|unités?)\b/i)?.[0]
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const alternateCandidates = getSecondaryImageCandidates(product)
   const alternateImage = alternateCandidates[alternateImageIndex]
@@ -192,26 +193,53 @@ export function ProductDetail({ id }: { id: string }) {
       </div>
 
 
-      {(product.size || product.skinTypes?.length || product.countryOfOrigin || product.howToUse || product.ingredientsINCI) ? (
-        <section className="mt-16 border-t border-border pt-10">
-          <h2 className="mb-7 font-serif text-3xl">{lang === 'fr' ? 'Détails du produit' : 'Product details'}</h2>
-          <div className="grid gap-8 md:grid-cols-2">
-            <dl className="grid grid-cols-2 gap-x-5 gap-y-5 text-sm">
-              {product.size ? <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">{lang === 'fr' ? 'Format' : 'Size'}</dt><dd className="mt-1 font-medium">{product.size}</dd></div> : null}
-              {product.countryOfOrigin ? <div><dt className="text-xs uppercase tracking-widest text-muted-foreground">{lang === 'fr' ? 'Pays d’origine' : 'Country of origin'}</dt><dd className="mt-1 font-medium">{product.countryOfOrigin}</dd></div> : null}
-              {product.skinTypes?.length ? <div className="col-span-2"><dt className="text-xs uppercase tracking-widest text-muted-foreground">{lang === 'fr' ? 'Types de peau' : 'Skin types'}</dt><dd className="mt-2 flex flex-wrap gap-2">{product.skinTypes.map((type) => <span key={type} className="border border-border bg-muted/50 px-3 py-1.5 text-xs">{({ oily: lang === 'fr' ? 'Grasse' : 'Oily', dry: lang === 'fr' ? 'Sèche' : 'Dry', sensitive: lang === 'fr' ? 'Sensible' : 'Sensitive', combination: lang === 'fr' ? 'Mixte' : 'Combination' })[type]}</span>)}</dd></div> : null}
-            </dl>
-            {product.howToUse ? <div><h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{lang === 'fr' ? 'Conseils d’utilisation' : 'How to use'}</h3><p className="mt-2 text-sm leading-relaxed">{l(product.howToUse)}</p></div> : null}
+      <section className="mt-16 border-t border-border pt-10">
+        <div className="mb-7 max-w-3xl">
+          <h2 className="font-serif text-3xl">{lang === 'fr' ? 'Détails du produit' : 'Product details'}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            {lang === 'fr'
+              ? 'Retrouvez ici les informations disponibles pour cette référence. Les données non confirmées sont signalées clairement : vérifiez toujours l’emballage du produit reçu.'
+              : 'Find the information currently available for this item. Unverified details are clearly identified; always check the packaging of the product you receive.'}
+          </p>
+        </div>
+        <div className="grid gap-8 rounded-sm border border-border bg-card p-5 sm:p-6 md:grid-cols-2">
+          <dl className="grid grid-cols-2 gap-x-5 gap-y-6 text-sm">
+            <div>
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Format' : 'Size'}</dt>
+              <dd className="mt-1 font-medium">{product.size || inferredSize || (lang === 'fr' ? 'Non indiqué' : 'Not specified')}</dd>
+            </div>
+            <div>
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Pays d’origine' : 'Country of origin'}</dt>
+              <dd className="mt-1 font-medium">{product.countryOfOrigin || (lang === 'fr' ? 'Non confirmé' : 'Not confirmed')}</dd>
+            </div>
+            <div>
+              <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Catégorie' : 'Category'}</dt>
+              <dd className="mt-1 font-medium">{category ? l(category.name) : (lang === 'fr' ? 'Beauté' : 'Beauty')}</dd>
+            </div>
+            {product.categoryId === 'skincare' ? (
+              <div className="col-span-2">
+                <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Types de peau' : 'Skin types'}</dt>
+                <dd className="mt-2 flex flex-wrap gap-2">
+                  {product.skinTypes?.length ? product.skinTypes.map((type) => <span key={type} className="border border-border bg-muted/50 px-3 py-1.5 text-xs">{({ oily: lang === 'fr' ? 'Grasse' : 'Oily', dry: lang === 'fr' ? 'Sèche' : 'Dry', sensitive: lang === 'fr' ? 'Sensible' : 'Sensitive', combination: lang === 'fr' ? 'Mixte' : 'Combination' })[type]}</span>) : <span className="text-sm text-muted-foreground">{lang === 'fr' ? 'À confirmer — aucune indication vérifiée pour le moment.' : 'To be confirmed — no verified information available yet.'}</span>}
+                </dd>
+              </div>
+            ) : null}
+          </dl>
+          <div>
+            <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Conseils d’utilisation' : 'How to use'}</h3>
+            <p className="mt-2 text-sm leading-relaxed">
+              {product.howToUse ? l(product.howToUse) : (lang === 'fr' ? 'Les conseils spécifiques à cette référence ne sont pas encore confirmés. Suivez les instructions figurant sur l’emballage.' : 'Product-specific directions have not yet been verified. Follow the instructions on the packaging.')}
+            </p>
           </div>
-          {product.ingredientsINCI ? (
-            <details className="mt-8 border-t border-border pt-5">
-              <summary className="cursor-pointer text-xs font-semibold uppercase tracking-widest">{lang === 'fr' ? 'Liste des ingrédients (INCI)' : 'Ingredients (INCI)'}</summary>
-              <p className="mt-4 text-xs leading-7 text-muted-foreground">{product.ingredientsINCI}</p>
-              {product.ingredientsNote ? <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{l(product.ingredientsNote)}</p> : null}
-            </details>
-          ) : null}
-        </section>
-      ) : null}
+        </div>
+        <details className="mt-5 rounded-sm border border-border px-5 py-4">
+          <summary className="cursor-pointer text-xs font-semibold uppercase tracking-[0.16em]">{lang === 'fr' ? 'Liste des ingrédients (INCI)' : 'Ingredients (INCI)'}</summary>
+          <p className="mt-4 text-sm leading-7 text-muted-foreground">
+            {product.ingredientsINCI || (lang === 'fr' ? 'La liste INCI vérifiée n’est pas encore disponible pour cette référence. Consultez la liste imprimée sur l’emballage avant utilisation.' : 'A verified INCI list is not yet available for this item. Check the ingredient list printed on the packaging before use.')}
+          </p>
+          {product.ingredientsNote ? <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{l(product.ingredientsNote)}</p> : null}
+        </details>
+      </section>
 
       <div className="fixed inset-x-0 bottom-[calc(4.6rem+env(safe-area-inset-bottom))] z-40 border-t border-border bg-background/95 px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,0.10)] backdrop-blur-xl md:hidden">
         <div className="mx-auto flex max-w-xl items-center gap-3">
