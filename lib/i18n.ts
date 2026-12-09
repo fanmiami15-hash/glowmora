@@ -1,11 +1,11 @@
 'use client'
 
 import { useCallback } from 'react'
-import { useDB } from './store'
+import { getCurrencySettings, useDB } from './store'
 import type { Lang, Localized } from './types'
 
 const fr = {
-  topbar: 'Livraison offerte dès 50 $ · Échantillons offerts',
+  topbar: 'Livraison offerte dès {amount} · Échantillons offerts',
   home: 'Accueil',
   shop: 'Boutique',
   allProducts: 'Tous les produits',
@@ -288,7 +288,7 @@ const fr = {
 export type TKey = keyof typeof fr
 
 const en: Record<TKey, string> = {
-  topbar: 'Free shipping on orders over $50 · Free samples',
+  topbar: 'Free shipping on orders over {amount} · Free samples',
   home: 'Home',
   shop: 'Shop',
   allProducts: 'All products',
@@ -584,7 +584,13 @@ export function useT() {
 }
 
 export function formatPrice(value: number, lang: Lang) {
-  return new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: 'EUR' }).format(value)
+  const { currency, exchangeRate } = getCurrencySettings()
+  const locale = lang === 'fr' ? 'fr-FR' : 'en-US'
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: ['JPY', 'KRW', 'VND', 'CLP'].includes(currency) ? 0 : 2,
+  }).format(value * exchangeRate)
 }
 
 export function formatDate(iso: string, lang: Lang) {
