@@ -139,6 +139,30 @@ const PRODUCT_ENRICHMENT: Record<string, Partial<Product>> = {
     howToUse: { fr: 'Appliquer sur le visage et le cou matin et soir, après le sérum. Peut aussi s’utiliser en masque pendant 5 minutes.', en: 'Apply to face and neck morning and evening after serum. It can also be used as a 5-minute mask.' },
     ingredientsNote: { fr: 'Liste correspondant à la formule UK/EU publiée par Boots pour le format 50 ml (ILN48715). Les formules Clinique peuvent varier selon le marché ; vérifier l’emballage reçu.', en: 'List matches the UK/EU formula published by Boots for the 50 ml size (ILN48715). Clinique formulas may vary by market; check the received packaging.' },
   },
+  'the-ordinary-salicylic-acid-2-solution': {
+    skinTypes: ['oily'],
+    ingredientsINCI: 'AQUA (WATER), SACCHARIDE ISOMERATE, COCAMIDOPROPYL DIMETHYLAMINE, SALICYLIC ACID, HYDROXYETHYLCELLULOSE, POLYSORBATE 20, CITRIC ACID, SODIUM CITRATE, SODIUM HYDROXIDE, PHENOXYETHANOL, CHLORPHENESIN.',
+    ingredientsNote: { fr: 'Liste publiée par The Ordinary pour la Solution à l’Acide Salicylique 2 %. La marque indique que les formules peuvent évoluer selon la région et la date d’achat ; vérifier l’emballage reçu.', en: 'List published by The Ordinary for Salicylic Acid 2% Solution. The brand notes formulas may change by region and purchase date; check the received packaging.' },
+    howToUse: { fr: 'Utiliser le soir après le nettoyage, avant la crème hydratante. Commencer progressivement et éviter de l’associer dans la même routine à d’autres acides ou rétinoïdes. Utiliser une protection solaire le jour.', en: 'Use in the evening after cleansing and before moisturizer. Start gradually and avoid combining in the same routine with other acids or retinoids. Use sun protection during the day.' },
+  },
+  'the-ordinary-squalane-cleanser': {
+    skinTypes: ['oily', 'dry', 'sensitive', 'combination'],
+    ingredientsINCI: 'SQUALANE, AQUA (WATER), COCO-CAPRYLATE/CAPRATE, GLYCERIN, SUCROSE STEARATE, ETHYL MACADAMIATE, CAPRYLIC/CAPRIC TRIGLYCERIDE, HYDROGENATED STARCH HYDROLYSATE, SUCROSE LAURATE, POLYACRYLATE CROSSPOLYMER-6, ISO CETETH-20, SODIUM POLYACRYLATE, TOCOPHEROL, HYDROXYMETHOXYPHENYL DECANONE, TRISODIUM ETHYLENEDIAMINE DISUCCINATE, MALIC ACID, ETHYLHEXYLGLYCERIN, CHLORPHENESIN.',
+    ingredientsNote: { fr: 'Liste publiée par The Ordinary pour le Nettoyant au Squalane. La formule peut varier selon la région et la date d’achat ; vérifier l’emballage reçu.', en: 'List published by The Ordinary for Squalane Cleanser. Formula may vary by region and purchase date; check the received packaging.' },
+    howToUse: { fr: 'Faire chauffer une petite quantité entre les mains sèches jusqu’à obtenir une texture huileuse. Masser sur le visage sec puis rincer à l’eau tiède.', en: 'Warm a small amount between dry hands until it becomes an oil-like texture. Massage onto dry face, then rinse with lukewarm water.' },
+  },
+  'the-ordinary-natural-moisturizing-factors-ha': {
+    skinTypes: ['oily', 'dry', 'sensitive', 'combination'],
+    ingredientsINCI: 'AQUA (WATER), CAPRYLIC/CAPRIC TRIGLYCERIDE, CETYL ALCOHOL, PROPANEDIOL, STEARYL ALCOHOL, GLYCERIN, SODIUM HYALURONATE, ARGININE, ASPARTIC ACID, GLYCINE, ALANINE, SERINE, VALINE, ISOLEUCINE, PROLINE, THREONINE, HISTIDINE, PHENYLALANINE, GLUCOSE, MALTOSE, FRUCTOSE, TREHALOSE, SODIUM PCA, PCA, SODIUM LACTATE, UREA, ALLANTOIN, LINOLEIC ACID, OLEIC ACID, PHYTOSTERYL CANOLA GLYCERIDES, PALMITIC ACID, STEARIC ACID, LECITHIN, TRIOLEIN, TOCOPHEROL, CARBOMER, ISO CETETH-20, POLYSORBATE 60, SODIUM CHLORIDE, CITRIC ACID, TRISODIUM ETHYLENEDIAMINE DISUCCINATE, PENTYLENE GLYCOL, TRIETHANOLAMINE, SODIUM HYDROXIDE, PHENOXYETHANOL, CHLORPHENESIN.',
+    ingredientsNote: { fr: 'Liste publiée par The Ordinary pour Facteurs Naturels d’Hydratation + HA. La formule peut varier selon la région et la date d’achat ; vérifier l’emballage reçu.', en: 'List published by The Ordinary for Natural Moisturizing Factors + HA. Formula may vary by region and purchase date; check the received packaging.' },
+    howToUse: { fr: 'Appliquer après les sérums, matin et soir, comme dernière étape hydratante de la routine.', en: 'Apply after serums, morning and evening, as the moisturizing step of the routine.' },
+  },
+  'the-ordinary-multi-peptide-ha-serum': {
+    skinTypes: ['oily', 'dry', 'sensitive', 'combination'],
+    ingredientsINCI: 'AQUA (WATER), GLYCERIN, LACTOCOCCUS FERMENT LYSATE, ACETYL HEXAPEPTIDE-8, PENTAPEPTIDE-18, PALMITOYL TRIPEPTIDE-1, PALMITOYL TETRAPEPTIDE-7, PALMITOYL TRIPEPTIDE-38, DIPEPTIDE DIAMINOBUTYROYL BENZYLAMIDE DIACETATE, ACETYLARGINYLTRYPTOPHYL DIPHENYLGLYCINE, SODIUM HYALURONATE CROSSPOLYMER, SODIUM HYALURONATE, ALLANTOIN, GLYCINE, ALANINE, SERINE, VALINE, ISOLEUCINE, PROLINE, THREONINE, HISTIDINE, PHENYLALANINE, ARGININE, ASPARTIC ACID, TREHALOSE, FRUCTOSE, GLUCOSE, MALTOSE, UREA, SODIUM PCA, PCA, SODIUM LACTATE, CITRIC ACID, HYDROXYPROPYL CYCLODEXTRIN, SODIUM CHLORIDE, SODIUM HYDROXIDE, BUTYLENE GLYCOL, PENTYLENE GLYCOL, ACACIA SENEGAL GUM, XANTHAN GUM, CARBOMER, POLYSORBATE 20, PPG-26-BUTETH-26, PEG-40 HYDROGENATED CASTOR OIL, TRISODIUM ETHYLENEDIAMINE DISUCCINATE, ETHOXYDIGLYCOL, SODIUM BENZOATE, CAPRYLYL GLYCOL, ETHYLHEXYLGLYCERIN, PHENOXYETHANOL, CHLORPHENESIN.',
+    ingredientsNote: { fr: 'Liste publiée par The Ordinary pour Multi-Peptide + HA Serum. La formule peut varier selon la région et la date d’achat ; vérifier l’emballage reçu.', en: 'List published by The Ordinary for Multi-Peptide + HA Serum. Formula may vary by region and purchase date; check the received packaging.' },
+    howToUse: { fr: 'Appliquer quelques gouttes après le nettoyage et le tonique, avant les crèmes hydratantes. Peut être utilisé matin et soir.', en: 'Apply a few drops after cleansing and toning, before moisturizers. Can be used morning and evening.' },
+  },
 }
 
 export const SEED_PRODUCTS: Product[] = [
