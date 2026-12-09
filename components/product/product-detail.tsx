@@ -11,7 +11,7 @@ import { Stars } from '@/components/stars'
 import { ReviewSection } from '@/components/product/review-section'
 import { ProductImage } from '@/components/product/product-image'
 import { formatPrice, useT } from '@/lib/i18n'
-import { getSecondaryImageCandidates } from '@/lib/product-images'
+import { getProductFallbackImage, getSecondaryImageCandidates } from '@/lib/product-images'
 import { addToCart, getDisplayRating, useDB, useHydrated } from '@/lib/store'
 import type { SkinType } from '@/lib/types'
 
@@ -106,6 +106,8 @@ export function ProductDetail({ id }: { id: string }) {
               <ProductImage
                 src={product.image}
                 alt={product.name}
+                fallbackSources={alternateCandidates}
+                fallbackSrc={getProductFallbackImage(product)}
                 className="glow-product-image size-full object-contain p-5 md:p-8"
                 priority
               />
