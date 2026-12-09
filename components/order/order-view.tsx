@@ -18,7 +18,7 @@ export function OrderView({ id, success }: { id: string; success: boolean }) {
 
   if (!hydrated) return <PageLoading />
   const order = db.orders.find((o) => o.id === id)
-  if (!order || !user || (order.userId !== user.id && user.role !== 'admin')) {
+  if (!order || (order.userId !== user?.id && order.userId !== `guest:${order.shippingInfo.email.toLowerCase()}` && user?.role !== 'admin')) {
     return <PageMessage title={t('orderNotFound')} href="/account" cta={t('myOrders')} />
   }
 
