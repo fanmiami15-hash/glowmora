@@ -20,7 +20,7 @@ export function getSecondaryImageCandidates(product: Pick<Product, 'image' | 'se
     const file = path.split('/').pop() || ''
     const variants = [
       'media_1', 'media_1-0', 'media_1-1', 'media_1-2',
-      'media_2', 'media_2-0', 'media_2-1',
+      'media_2', 'media_2-0', 'media_2-1', 'media_3', 'media_4', 'media_5',
       'media_principal', 'media_principal-0', 'media_principal-1',
     ]
     for (const variant of variants) {
@@ -33,7 +33,7 @@ export function getSecondaryImageCandidates(product: Pick<Product, 'image' | 'se
     if (!url.includes('media.ulta.com/i/ulta/')) return
     const [path, query = ''] = url.split('?')
     const suffix = query ? `?${query}` : ''
-    for (const n of ['02', '03', '04']) {
+    for (const n of ['02', '03', '04', '05', '06', '07', '08']) {
       const next = path.replace(/_alt0?\d+$/i, `_alt${n}`)
       if (next !== path) add(next + suffix)
     }
