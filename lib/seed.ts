@@ -106,6 +106,39 @@ const PRODUCT_ENRICHMENT: Record<string, Partial<Product>> = {
     howToUse: { fr: 'Appliquer généreusement le soir sur le visage et le cou, ou selon les conseils de votre professionnel de santé.', en: 'Apply liberally to the face and neck at night, or as directed by your healthcare professional.' },
     ingredientsNote: { fr: 'La formule peut varier selon le pays et le lot. Vérifiez toujours la liste INCI imprimée sur votre emballage.', en: 'Formulas may vary by country and batch. Always check the INCI list printed on your package.' },
   },
+
+  'cerave-sa-smoothing-cleanser-236-ml': {
+    size: '236 ml',
+    countryOfOrigin: 'France (indiqué par Boots pour la référence 236 ml)',
+    skinTypes: ['dry'],
+    ingredientsINCI: 'AQUA/WATER, SODIUM LAUROYL SARCOSINATE, COCAMIDOPROPYL HYDROXYSULTAINE, GLYCERIN, NIACINAMIDE, GLUCONOLACTONE, SODIUM METHYL COCOYL TAURATE, PEG-150 PENTAERYTHRITYL TETRASTEARATE, CERAMIDE NP, CERAMIDE AP, CERAMIDE EOP, CARBOMER, CALCIUM GLUCONATE, SALICYLIC ACID, SODIUM BENZOATE, SODIUM LAUROYL LACTYLATE, CHOLESTEROL, PHENOXYETHANOL, DISODIUM EDTA, TETRASODIUM EDTA, HYDROLYZED HYALURONIC ACID, PHYTOSPHINGOSINE, XANTHAN GUM, ETHYLHEXYLGLYCERIN.',
+    howToUse: { fr: 'Appliquer sur peau humide, masser doucement puis rincer abondamment. Éviter le contact direct avec les yeux.', en: 'Apply to wet skin, massage gently, then rinse thoroughly. Avoid direct contact with eyes.' },
+    ingredientsNote: { fr: 'Liste publiée par CeraVe pour le nettoyant SA 236 ml ; l’emballage reçu reste la référence en cas de mise à jour de formule.', en: 'Ingredient list published by CeraVe for the 236 ml SA cleanser; the received package remains the reference if the formula is updated.' },
+  },
+  'sephora-fr-take-the-day-off-125-ml-4': {
+    size: '125 ml',
+    countryOfOrigin: 'Japon (indiqué par Boots pour le baume 125 ml)',
+    skinTypes: ['oily', 'dry', 'sensitive', 'combination'],
+    ingredientsINCI: 'ETHYLHEXYL PALMITATE, CARTHAMUS TINCTORIUS (SAFFLOWER) SEED OIL, CAPRYLIC/CAPRIC TRIGLYCERIDE, SORBETH-30 TETRAOLEATE, POLYETHYLENE, PEG-5 GLYCERYL TRIISOSTEARATE, WATER/AQUA/EAU, TOCOPHEROL, PHENOXYETHANOL.',
+    howToUse: { fr: 'Sur peau sèche, masser le baume du bout des doigts pour dissoudre le maquillage, puis rincer à l’eau tiède et sécher délicatement.', en: 'Massage the balm over dry skin with fingertips to dissolve makeup, then rinse with warm water and pat dry.' },
+    ingredientsNote: { fr: 'Liste et pays d’origine indiqués par Boots pour Take The Day Off Cleansing Balm 125 ml. Vérifier l’emballage reçu, car les formules peuvent varier.', en: 'Ingredients and country of origin listed by Boots for Take The Day Off Cleansing Balm 125 ml. Check the received packaging because formulas may vary.' },
+  },
+  'sephora-fr-centella-cleansing-oil-180-ml-3': {
+    size: '180 ml',
+    countryOfOrigin: 'Corée du Sud (indiqué par Erborian)',
+    skinTypes: ['oily', 'dry', 'sensitive', 'combination'],
+    ingredientsINCI: 'HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL, ETHYLHEXYL STEARATE, CAPRYLIC/CAPRIC TRIGLYCERIDE, PEG-20 GLYCERYL TRIISOSTEARATE, PRUNUS AMYGDALUS DULCIS (SWEET ALMOND) OIL, PEG-7 GLYCERYL COCOATE, CENTELLA ASIATICA EXTRACT, GLYCINE SOJA (SOYBEAN) OIL, OLUS OIL/VEGETABLE OIL, BISABOLOL, TOCOPHEROL, PARFUM/FRAGRANCE.',
+    howToUse: { fr: 'Masser délicatement sur visage sec, émulsionner avec un peu d’eau puis rincer abondamment. Utiliser le soir comme première étape du double nettoyage.', en: 'Gently massage onto dry face, emulsify with a little water, then rinse thoroughly. Use in the evening as the first step of double cleansing.' },
+    ingredientsNote: { fr: 'Liste INCI et indications de peau publiées sur le site officiel Erborian pour la version 180 ml. La marque met régulièrement à jour ses formules : vérifier l’emballage.', en: 'INCI and skin suitability published on Erborian’s official site for the 180 ml version. The brand regularly updates formulas; check the packaging.' },
+  },
+  'sephora-fr-moisture-surge-50-ml-7': {
+    size: '50 ml',
+    countryOfOrigin: 'Royaume-Uni (indiqué par Boots pour Moisture Surge 100H 50 ml)',
+    skinTypes: ['oily', 'dry', 'sensitive', 'combination'],
+    ingredientsINCI: 'WATER/AQUA/EAU, DIMETHICONE, BUTYLENE GLYCOL, GLYCERIN, TRISILOXANE, TREHALOSE, SUCROSE, AMMONIUM ACRYLOYLDIMETHYLTAURATE/VP COPOLYMER, HYDROXYETHYL UREA, CAMELLIA SINENSIS (GREEN TEA) LEAF EXTRACT, SILYBUM MARIANUM (LADY’S THISTLE) EXTRACT, BETULA ALBA (BIRCH) BARK EXTRACT, SACCHAROMYCES LYSATE EXTRACT, ALOE BARBADENSIS LEAF WATER, ALOE BARBADENSIS LEAF EXTRACT, THERMUS THERMOPHILLUS FERMENT, CAFFEINE, SORBITOL, PALMITOYL HEXAPEPTIDE-12, SODIUM HYALURONATE, CAPRYLYL GLYCOL, OLETH-10, SODIUM POLYASPARTATE, ALOE BARBADENSIS LEAF POLYSACCHARIDES, LACTOBACILLUS FERMENT LYSATE, SACCHARIDE ISOMERATE, HYDROGENATED LECITHIN, TOCOPHERYL ACETATE, ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER, GLYCERYL POLYMETHACRYLATE, TROMETHAMINE, PEG-8, HEXYLENE GLYCOL, MAGNESIUM ASCORBYL PHOSPHATE, CITRIC ACID, BHT, DISODIUM EDTA, SODIUM CITRATE, POTASSIUM SORBATE, SODIUM BENZOATE, PHENOXYETHANOL, CI 14700, CI 19140.',
+    howToUse: { fr: 'Appliquer sur le visage et le cou matin et soir, après le sérum. Peut aussi s’utiliser en masque pendant 5 minutes.', en: 'Apply to face and neck morning and evening after serum. It can also be used as a 5-minute mask.' },
+    ingredientsNote: { fr: 'Liste correspondant à la formule UK/EU publiée par Boots pour le format 50 ml (ILN48715). Les formules Clinique peuvent varier selon le marché ; vérifier l’emballage reçu.', en: 'List matches the UK/EU formula published by Boots for the 50 ml size (ILN48715). Clinique formulas may vary by market; check the received packaging.' },
+  },
 }
 
 export const SEED_PRODUCTS: Product[] = [
