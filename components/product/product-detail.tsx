@@ -24,18 +24,6 @@ export function ProductDetail({ id }: { id: string }) {
   const [alternateImageIndex, setAlternateImageIndex] = useState(0)
   const [deliveryWindow, setDeliveryWindow] = useState('')
 
-  const product = products.find((p) => p.id === id)
-  if (!product) {
-    if (!hydrated) return <PageLoading />
-    return <PageMessage title={t('productNotFound')} href="/shop" cta={t('backToShop')} />
-  }
-
-  const category = categories.find((c) => c.id === product.categoryId)
-  const { avg, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
-  const productName = product.name.toLowerCase()
-  const isCleanser = /cleanser|nettoyant|cleansing|gel lavant/.test(productName)
-  const complementary = isCleanser ? products.filter((p) => p.id !== product.id && p.brand.toLowerCase() === product.brand.toLowerCase() && /moistur|hydrat|cream|lotion|baume/.test(p.name.toLowerCase())) : []
-  const related = [...complementary, ...products.filter((p) => p.categoryId === product.categoryId && p.id !== product.id && !complementary.some((c) => c.id === p.id))].slice(0, 4)
   useEffect(() => {
     const normalized = countryName.toLowerCase()
     const days = /morocco|maroc/.test(normalized) ? [2, 5] : /france|germany|allemagne|spain|espagne|italy|italie|belgium|belgique|netherlands|pays-bas|portugal/.test(normalized) ? [3, 6] : /united kingdom|royaume-uni|uk/.test(normalized) ? [4, 7] : /united states|états-unis|canada/.test(normalized) ? [7, 12] : /united arab emirates|émirats|saudi|arabie saoudite|qatar|kuwait|koweït/.test(normalized) ? [4, 8] : [7, 14]
@@ -48,6 +36,19 @@ export function ProductDetail({ id }: { id: string }) {
     const formatter = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short' })
     setDeliveryWindow(formatter.format(addBusinessDays(new Date(), days[0])) + ' – ' + formatter.format(addBusinessDays(new Date(), days[1])))
   }, [countryName, lang])
+
+  const product = products.find((p) => p.id === id)
+  if (!product) {
+    if (!hydrated) return <PageLoading />
+    return <PageMessage title={t('productNotFound')} href="/shop" cta={t('backToShop')} />
+  }
+
+  const category = categories.find((c) => c.id === product.categoryId)
+  const { avg, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
+  const productName = product.name.toLowerCase()
+  const isCleanser = /cleanser|nettoyant|cleansing|gel lavant/.test(productName)
+  const complementary = isCleanser ? products.filter((p) => p.id !== product.id && p.brand.toLowerCase() === product.brand.toLowerCase() && /moistur|hydrat|cream|lotion|baume/.test(p.name.toLowerCase())) : []
+  const related = [...complementary, ...products.filter((p) => p.categoryId === product.categoryId && p.id !== product.id && !complementary.some((c) => c.id === p.id))].slice(0, 4)
   const soldOut = product.stock <= 0
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const alternateCandidates = getSecondaryImageCandidates(product)
