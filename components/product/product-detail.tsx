@@ -30,7 +30,7 @@ export function ProductDetail({ id }: { id: string }) {
   }
 
   const category = categories.find((c) => c.id === product.categoryId)
-  const { avg, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
+  const { avg, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
   const related = products.filter((p) => p.categoryId === product.categoryId && p.id !== product.id).slice(0, 4)
   const soldOut = product.stock <= 0
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
@@ -121,10 +121,14 @@ export function ProductDetail({ id }: { id: string }) {
           </Link>
           <h1 className="mt-3 font-serif text-4xl leading-tight text-balance md:text-5xl">{product.name}</h1>
           <a href="#reviews" className="mt-4 flex w-fit items-center gap-2 text-sm hover:underline underline-offset-4">
-            <Stars value={avg} label={t('outOf5', { n: avg.toFixed(1) })} />
-            <span className="font-medium tabular-nums">{avg.toFixed(1)}</span>
-            <span className="text-[10px] uppercase tracking-wider">{t('rating')}</span>
-            <span className="text-muted-foreground">· {t('reviewsCount', { n: count })}{isSample ? (lang === 'en' ? ' · sample' : ' · aperçu') : ''}</span>
+            {count > 0 ? (
+              <>
+                <Stars value={avg} label={t('outOf5', { n: avg.toFixed(1) })} />
+                <span className="font-medium tabular-nums">{avg.toFixed(1)}</span>
+                <span className="text-[10px] uppercase tracking-wider">{t('rating')}</span>
+                <span className="text-muted-foreground">· {t('reviewsCount', { n: count })}</span>
+              </>
+            ) : <span className="text-muted-foreground">{t('noReviews')}</span>}
           </a>
 
           <div className="mt-6 flex items-baseline gap-3">
