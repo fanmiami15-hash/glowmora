@@ -22,7 +22,6 @@ export function ProductDetail({ id }: { id: string }) {
   const { products, categories, reviews, countryName, countryCode } = useDB()
   const [qty, setQty] = useState(1)
   const [activeImage, setActiveImage] = useState(0)
-  const [alternateImageIndex, setAlternateImageIndex] = useState(0)
   const [deliveryWindow, setDeliveryWindow] = useState('')
   const [skinType, setSkinType] = useState<SkinType | ''>('')
 
@@ -63,7 +62,6 @@ export function ProductDetail({ id }: { id: string }) {
   const inferredSize = product.name.match(/\b\d+(?:[.,]\d+)?\s?(?:ml|mL|l|g|kg|oz|fl\.?\s?oz|pcs?|pack|unités?)\b/i)?.[0]
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const alternateCandidates = getSecondaryImageCandidates(product)
-  const alternateImage = alternateCandidates[alternateImageIndex]
   const galleryImages = [
     { src: product.image, alt: product.name, label: lang === 'fr' ? 'Emballage' : 'Packaging' },
     ...(product.galleryImages ?? []).map((image) => ({ src: image.src, alt: l(image.alt), label: l(image.label) })),
@@ -75,7 +73,6 @@ export function ProductDetail({ id }: { id: string }) {
   ].filter((image, index, all) => all.findIndex((candidate) => candidate.src === image.src) === index).slice(0, 6)
   const hasAlternate = galleryImages.length > 1
   const selectedImage = galleryImages[Math.min(activeImage, galleryImages.length - 1)] ?? galleryImages[0]
-  const tryNextAlternate = () => setAlternateImageIndex((index) => index + 1 < alternateCandidates.length ? index + 1 : alternateCandidates.length)
 
   const add = (goToCart = false) => {
     if (requiresSkinType && !skinType) {
@@ -117,7 +114,7 @@ export function ProductDetail({ id }: { id: string }) {
                 src={selectedImage.src}
                 referrerPolicy="no-referrer"
                 alt={selectedImage.alt}
-                onError={() => { tryNextAlternate(); setActiveImage(0) }}
+                onError={() => setActiveImage(0)}
                 className="glow-product-image size-full object-contain p-5 md:p-8"
               />
             )}
