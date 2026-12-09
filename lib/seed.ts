@@ -61,6 +61,31 @@ export const SEED_CATEGORIES: Category[] = [
   },
 ]
 
+const PRODUCT_ENRICHMENT: Record<string, Partial<Product>> = {
+  'cerave-hydrating-cleanser': {
+    size: '236 ml',
+    skinTypes: ['dry', 'sensitive'],
+    countryOfOrigin: 'États-Unis (à confirmer sur l’emballage)',
+    ingredientsINCI: 'AQUA/WATER, GLYCERIN, CETEARYL ALCOHOL, PHENOXYETHANOL, STEARYL ALCOHOL, CETYL ALCOHOL, PEG-40 STEARATE, BEHENTRIMONIUM METHOSULFATE, GLYCERYL STEARATE, POLYSORBATE 20, ETHYLHEXYLGLYCERIN, POTASSIUM PHOSPHATE, DISODIUM EDTA, DIPOTASSIUM PHOSPHATE, SODIUM LAUROYL LACTYLATE, CERAMIDE NP, CERAMIDE AP, PHYTOSPHINGOSINE, CHOLESTEROL, SODIUM HYALURONATE, XANTHAN GUM, CARBOMER, TOCOPHEROL, CERAMIDE EOP.',
+    howToUse: { fr: 'Utiliser matin et soir. Appliquer sur les mains mouillées, masser délicatement le visage puis rincer abondamment.', en: 'Use morning and evening. Apply to wet hands, gently massage over the face, then rinse thoroughly.' },
+    ingredientsNote: { fr: 'La formule peut varier selon le pays et le lot. Vérifiez toujours la liste INCI imprimée sur votre emballage.', en: 'Formulas may vary by country and batch. Always check the INCI list printed on your package.' },
+  },
+  'cerave-foaming-facial-cleanser-236-ml': {
+    size: '236 ml',
+    skinTypes: ['oily', 'combination', 'sensitive'],
+    ingredientsINCI: 'AQUA/WATER, GLYCERIN, COCO-BETAINE, PROPYLENE GLYCOL, SODIUM COCOYL GLYCINATE, PEG-120 METHYL GLUCOSE DIOLEATE, SODIUM CHLORIDE, ACRYLATES COPOLYMER, CITRIC ACID, CAPRYLOYL GLYCINE, CAPRYLYL GLYCOL, SODIUM HYDROXIDE, NIACINAMIDE, DISODIUM EDTA, SODIUM HYALURONATE, SODIUM LAUROYL LACTYLATE, CERAMIDE NP, PHENOXYETHANOL, CERAMIDE AP, PHYTOSPHINGOSINE, CHOLESTEROL, XANTHAN GUM, CARBOMER, ETHYLHEXYLGLYCERIN, CERAMIDE EOP.',
+    howToUse: { fr: 'Utiliser matin et soir sur peau humidifiée. Faire mousser délicatement puis rincer à l’eau.', en: 'Use morning and evening on damp skin. Gently lather, then rinse with water.' },
+    ingredientsNote: { fr: 'La formule peut varier selon le pays et le lot. Vérifiez toujours la liste INCI imprimée sur votre emballage.', en: 'Formulas may vary by country and batch. Always check the INCI list printed on your package.' },
+  },
+  'cerave-facial-moisturising-lotion-pm': {
+    size: '52 ml',
+    skinTypes: ['oily', 'sensitive'],
+    ingredientsINCI: 'AQUA/WATER/EAU, GLYCERIN, CAPRYLIC/CAPRIC TRIGLYCERIDE, NIACINAMIDE, CETEARYL ALCOHOL, POTASSIUM PHOSPHATE, CERAMIDE NP, CERAMIDE AP, CERAMIDE EOP, CARBOMER, DIMETHICONE, CETEARETH-20, BEHENTRIMONIUM METHOSULFATE, SODIUM LAUROYL LACTYLATE, SODIUM HYALURONATE, CHOLESTEROL, PHENOXYETHANOL, DISODIUM EDTA, DIPOTASSIUM PHOSPHATE, CAPRYLYL GLYCOL, PHYTOSPHINGOSINE, XANTHAN GUM, POLYGLYCERYL-3 DIISOSTEARATE, ETHYLHEXYLGLYCERIN.',
+    howToUse: { fr: 'Appliquer généreusement le soir sur le visage et le cou, ou selon les conseils de votre professionnel de santé.', en: 'Apply liberally to the face and neck at night, or as directed by your healthcare professional.' },
+    ingredientsNote: { fr: 'La formule peut varier selon le pays et le lot. Vérifiez toujours la liste INCI imprimée sur votre emballage.', en: 'Formulas may vary by country and batch. Always check the INCI list printed on your package.' },
+  },
+}
+
 export const SEED_PRODUCTS: Product[] = [
   {
     id: 'cerave-hydrating-cleanser',
@@ -172,7 +197,7 @@ export const SEED_PRODUCTS: Product[] = [
   ...SEPHORA_BESTSELLER_PRODUCTS,
   ...GIFT_PACK_PRODUCTS,
   ...SEPHORA_FRANCE_PRODUCTS,
-]
+].map((product) => ({ ...product, ...PRODUCT_ENRICHMENT[product.id] }))
 
 const r = (
   id: string,
