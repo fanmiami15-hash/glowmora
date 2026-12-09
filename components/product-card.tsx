@@ -12,7 +12,7 @@ import { getSecondaryImageCandidates } from '@/lib/product-images'
 import type { Product } from '@/lib/types'
 
 export function ProductCard({ product }: { product: Product }) {
-  const { t, l } = useT()
+  const { t, l, lang } = useT()
   const { reviews, categories } = useDB()
   const { avg: displayedRating, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 4.5)
   const category = categories.find((c) => c.id === product.categoryId)
