@@ -90,7 +90,9 @@ export function ProductCard({ product }: { product: Product }) {
             <span className="text-[10px] uppercase tracking-wider">{t('rating')}</span>
             <span>({t('reviewsCount', { n: count })})</span>
           </div>
-        ) : null}
+        ) : (
+          <p className="text-xs text-muted-foreground">{t('noReviews')}</p>
+        )}
         <div className="mt-1 flex items-baseline gap-2">
           <span className="font-semibold">{formatPrice(product.price, lang)}</span>
           {product.oldPrice ? (
