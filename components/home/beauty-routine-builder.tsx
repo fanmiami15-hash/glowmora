@@ -90,7 +90,7 @@ export function BeautyRoutineBuilder() {
     const uniqueProducts = [...new Map(
       [...routine.morning, ...routine.evening]
         .filter((step) => step.product)
-        .map((step) => [step.product!.id, step.product!]),
+        .map((step) => [step.product!.id, step.product!] as const),
     ).values()]
     if (!uniqueProducts.length) {
       toast.error(isFr ? 'Aucun produit disponible à ajouter.' : 'No available products to add.')
