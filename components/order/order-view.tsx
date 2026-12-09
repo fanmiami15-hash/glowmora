@@ -116,7 +116,7 @@ export function OrderView({ id, success }: { id: string; success: boolean }) {
       </article>
 
       <div className="mt-8 flex justify-center gap-6 text-sm print:hidden">
-        <Link href="/account" className="underline underline-offset-4">{t('myOrders')}</Link>
+        <Link href="/track-order" className="underline underline-offset-4">{lang === 'fr' ? 'Suivre ma commande' : 'Track order'}</Link><Link href="/account" className="underline underline-offset-4">{t('myOrders')}</Link>
         <Link href="/shop" className="underline underline-offset-4">{t('continueShopping')}</Link>
       </div>
     </div>
