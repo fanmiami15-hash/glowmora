@@ -10,6 +10,7 @@ import { formatPrice, useT } from '@/lib/i18n'
 import { addToCart, getDisplayRating, useDB } from '@/lib/store'
 import { getProductFallbackImage, getSecondaryImageCandidates } from '@/lib/product-images'
 import type { Product } from '@/lib/types'
+import { getShortProductDescription } from '@/lib/product-copy'
 
 export function ProductCard({ product }: { product: Product }) {
   const { t, l, lang } = useT()
@@ -84,7 +85,7 @@ export function ProductCard({ product }: { product: Product }) {
         <Link href={`/product/${product.id}`} className="font-medium leading-snug hover:underline underline-offset-4">
           {product.name}
         </Link>
-        <p className="mt-1 line-clamp-2 min-h-10 text-xs leading-relaxed text-muted-foreground">{l(product.description)}</p>
+        <p className="mt-1 line-clamp-2 min-h-10 text-xs leading-relaxed text-muted-foreground">{getShortProductDescription(product, lang)}</p>
         {count > 0 ? (
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Stars value={displayedRating} label={t('outOf5', { n: displayedRating.toFixed(1) })} />
