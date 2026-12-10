@@ -15,7 +15,7 @@ import { getShortProductDescription } from '@/lib/product-copy'
 export function ProductCard({ product }: { product: Product }) {
   const { t, l, lang } = useT()
   const { reviews, categories } = useDB()
-  const { avg: displayedRating, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 4.5)
+  const { avg: displayedRating, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 4.5)
   const category = categories.find((c) => c.id === product.categoryId)
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const soldOut = product.stock <= 0
@@ -92,6 +92,7 @@ export function ProductCard({ product }: { product: Product }) {
             <span className="font-medium tabular-nums">{displayedRating.toFixed(1)}</span>
             <span className="text-[10px] uppercase tracking-wider">{t('rating')}</span>
             <span>({t('reviewsCount', { n: count })})</span>
+            {isSample ? <span className="text-[9px] uppercase tracking-wider text-amber-700 dark:text-amber-400">{lang === 'fr' ? 'Avis illustratifs' : 'Sample reviews'}</span> : null}
           </div>
         ) : (
           <p className="text-xs text-muted-foreground">{t('noReviews')}</p>
