@@ -22,6 +22,8 @@ export interface Product {
   name: string
   brand: string
   categoryId: string
+  /** Optional filter inside a multi-discipline collection such as Korean Routine. */
+  subCategory?: 'skincare' | 'haircare'
   price: number
   oldPrice?: number
   description: Localized

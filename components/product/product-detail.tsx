@@ -64,7 +64,7 @@ export function ProductDetail({ id }: { id: string }) {
 
   const category = categories.find((c) => c.id === product.categoryId)
   const hasProductDetails = true
-  const requiresSkinType = product.categoryId === 'skincare'
+  const requiresSkinType = product.categoryId === 'skincare' || (product.categoryId === 'korean-routine' && product.subCategory === 'skincare')
   const { avg, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
   const productName = product.name.toLowerCase()
   const isCleanser = /cleanser|nettoyant|cleansing|gel lavant/.test(productName)
