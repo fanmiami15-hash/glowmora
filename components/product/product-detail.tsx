@@ -12,7 +12,6 @@ import { ReviewSection } from '@/components/product/review-section'
 import { ProductImage } from '@/components/product/product-image'
 import { formatPrice, useT } from '@/lib/i18n'
 import { getProductFallbackImage, getSecondaryImageCandidates } from '@/lib/product-images'
-import { getProductExplanationImages } from '@/lib/product-explanation-images'
 import { addToCart, getDisplayRating, useDB, useHydrated } from '@/lib/store'
 import type { SkinType } from '@/lib/types'
 
@@ -63,14 +62,8 @@ export function ProductDetail({ id }: { id: string }) {
   const inferredSize = product.name.match(/\b\d+(?:[.,]\d+)?\s?(?:ml|mL|l|g|kg|oz|fl\.?\s?oz|pcs?|pack|unités?)\b/i)?.[0]
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const alternateCandidates = getSecondaryImageCandidates(product)
-  const explanationImages = getProductExplanationImages(product, lang).map((image) => ({
-    src: image.src,
-    alt: l(image.alt),
-    label: l(image.label),
-  }))
   const galleryImages = [
     { src: product.image, alt: product.name, label: lang === 'fr' ? 'Emballage' : 'Packaging' },
-    ...explanationImages,
     ...(product.galleryImages ?? []).map((image) => ({ src: image.src, alt: l(image.alt), label: l(image.label) })),
     ...alternateCandidates.map((src, index) => ({
       src,

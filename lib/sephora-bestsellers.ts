@@ -116,6 +116,38 @@ const descriptionFor = (categoryId: string, name: string, brand: string) => {
   return copy[categoryId as keyof typeof copy] ?? copy.makeup
 }
 
+const PRODUCT_IMAGE_OVERRIDES: Record<string, string> = {
+  'charlotte-tilbury-dark-spot-serum': "https://www.sephora.com/productimages/sku/s2841393-main-zoom.jpg",
+  'murad-dark-spot-serum': "https://www.sephora.com/productimages/sku/s2411999-main-zoom.jpg",
+  'glossier-after-baume': "https://uk.glossier.com/cdn/shop/products/glossier-after-baume-carousel-03.png?v=1681498003",
+  'tatcha-water-cream': "https://cdn1.feelunique.com/img/prod/pid/P1000205377/109008_media_principal_extendedaten_gb_extended_19-05-26-08-52-12_main.jpg",
+  'paulas-choice-resist': "https://static.thcdn.com/productimg/original/14942169-1425306470498617.jpg",
+  'laneige-bouncy-firm-serum': "https://buybeautique.com/cdn/shop/files/s2842508-main-zoom.webp?v=1747737919",
+  'glossier-futuredew': "https://www.sephora.com/productimages/sku/s2649507-main-zoom.jpg",
+  'glossier-priming-rich': "https://cdn1.feelunique.com/img/products/175243/glossier_priming_moisturizer_rich_face_cream_with_ceramides_50ml-1692861676.jpg",
+  'tatcha-rice-wash': "https://www.bigw.com.au/medias/sys_master/images/images/ha2/h30/133129991618590.jpg",
+  'tatcha-dewy-cream': "https://www.sephora.com/productimages/sku/s2318475-main-zoom.jpg?imwidth=630",
+  'drjart-ceramidin': "https://images.matas.dk/encode/8809844993101.jpg",
+  'byoma-gel-cream': "https://cdn.mos.cms.futurecdn.net/whowhatwear/posts/308696/byoma-review-308696-1691144076735-main-1600-80.jpg",
+  'supergoop-glowscreen': "https://image-optimizer-hk.production.sephora-asia.net/images/product_images/1_Product_816218026882-Supergoop-Glowscreen-Broad-Spectrum-S_319d75722b2467e732bca91c04b21fe9b42b8ef3_1712730743.png",
+  'dermalogica-microfoliant': "https://images.squarespace-cdn.com/content/v1/5f463b20fd67b837a3355b18/1625278290942-3L6L4HMKGLL6YUF7DHOB/Daily%2BMicrofoliant%2B74g.jpg",
+  'biossance-eye-cream': "https://www.sephora.com/productimages/sku/s2260016-main-zoom.jpg?imwidth=465",
+  'paulas-choice-bha': "https://m.media-amazon.com/images/I/61bLRVPWH7L._SL1500_.jpg",
+  'caudalie-vinoperfect': "https://images.matas.dk/encode/3522930004325_20260423180452.jpg",
+  'fresh-rose-moisturizer': "https://www.sephora.com/productimages/sku/s2450682-main-zoom.jpg?imwidth=630",
+  'tatcha-camellia-oil-cleanser': "https://cdn.mos.cms.futurecdn.net/9UiQQSY4H3YC9meQaC5Zsk.jpg",
+  'laneige-water-bank': "https://www.sephora.com/productimages/sku/s2735843-main-zoom.jpg",
+  'ordinary-multi-antioxidant': "https://www.nordicfeel.com/storage/2E4E5F1EFE609A57AAFC6D111853A4BDB9BC65B2088C7F0B32F6CE492F6FED02/b7420802213244cc89f31ac330cc62e7/jpg/media/2a669feff5cf4e1db770554a79b294f7/W-192177.jpg?fit=bounds&height=1120&quality=75&width=1120",
+  'laneige-lip-sleeping-mask': "https://tumaquillajemexico.com/cdn/shop/files/LANEIGELipSleepingMask_IntenseHydrationLipTreatmentwithVitaminCBerry-TuMaquillajee.webp?v=1766093576&width=2380",
+  'kiehls-ultra-facial': "https://www.dublinandcorkdutyfree.ie/dw/image/v2/BCWC_PRD/on/demandware.static/-/Sites-theloop-master-catalog-ie/default/dwf091743e/images/000055_S0850908_01.jpg?sh=1000&sm=fit&sw=1000",
+  'kiehls-avocado-eye': "https://media.sephora.eu/content/dam/digital/pim/published/K/KIEHL/533957/225613-media_swatch.jpg",
+  'estee-lauder-night-repair': "https://image-optimizer-reg.production.sephora-asia.net/images/product_images/1_Product_887167485471-Estee-Lauder-Advanced-Night-Repair-Synchronized-Multi-Recovery-Comp_83011875ff56c5dc39892067fb3135b4e3c50b4e_1594109746.png",
+  'fenty-hydra-vizor': "https://image-optimizer-reg.production.sephora-asia.net/images/product_images/1_Product_840026647021-Fenty-Skin-Hydra-Vizor-Invisible-Broa_f729d6e3059292836da3c52b0fcee57522574132_1708931223.png",
+  'glow-recipe-guava-serum': "https://www.sephora.com/productimages/sku/s2479228-main-zoom.jpg?imwidth=450",
+  'innisfree-vitc-eye-serum': "https://www.dreamforecast.com/image/main/innisfree/innisfree_500277.jpg",
+  'tatcha-matcha-foam': "https://www.sephora.com/productimages/sku/s2993970-main-zoom.jpg?imwidth=630"
+}
+
 export const SEPHORA_BESTSELLER_PRODUCTS: Product[] = SEPHORA_BESTSELLER_DATA.map((item) => ({
   id: item.id,
   name: item.name,
@@ -123,8 +155,14 @@ export const SEPHORA_BESTSELLER_PRODUCTS: Product[] = SEPHORA_BESTSELLER_DATA.ma
   categoryId: item.categoryId,
   price: item.price,
   description: descriptionFor(item.categoryId, item.name, item.brand),
-  image: `https://www.sephora.com/productimages/sku/s${item.sku}-main-zoom.jpg?imwidth=315`,
-  ...(item.secondaryImage ? { secondaryImage: item.secondaryImage } : {}),
+  image: PRODUCT_IMAGE_OVERRIDES[item.id] ?? `https://www.sephora.com/productimages/sku/s${item.sku}-main-zoom.jpg?imwidth=315`,
+  ...(item.secondaryImage
+    ? { secondaryImage: item.secondaryImage }
+    : PRODUCT_IMAGE_OVERRIDES[item.id] &&
+      !PRODUCT_IMAGE_OVERRIDES[item.id].startsWith(`https://www.sephora.com/productimages/sku/s${item.sku}`) &&
+      item.id !== 'tatcha-dewy-cream'
+      ? { secondaryImage: `https://www.sephora.com/productimages/sku/s${item.sku}-main-zoom.jpg?imwidth=315` }
+      : {}),
   stock: 18,
   isNew: false,
   isBestseller: true,
