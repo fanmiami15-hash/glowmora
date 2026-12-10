@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ChevronRight, Minus, Plus, RotateCcw, ShieldCheck, ShoppingBag, Truck, Sparkles, Droplets } from 'lucide-react'
+import { ChevronRight, Heart, Minus, Plus, RotateCcw, ShieldCheck, ShoppingBag, Truck, Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageLoading, PageMessage } from '@/components/page-state'
 import { ProductCard } from '@/components/product-card'
@@ -26,6 +26,16 @@ export function ProductDetail({ id }: { id: string }) {
   const [activeImage, setActiveImage] = useState(0)
   const [deliveryWindow, setDeliveryWindow] = useState('')
   const [skinType, setSkinType] = useState<SkinType | ''>('')
+  const [isWishlisted, setIsWishlisted] = useState(false)
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem('glowmora_wishlist') || '[]') as string[]
+      setIsWishlisted(saved.includes(id))
+    } catch {
+      setIsWishlisted(false)
+    }
+  }, [id])
 
   useEffect(() => {
     const saved = window.localStorage.getItem('glowmora_skin_type')
@@ -53,7 +63,7 @@ export function ProductDetail({ id }: { id: string }) {
   }
 
   const category = categories.find((c) => c.id === product.categoryId)
-  const hasProductDetails = product.categoryId === 'skincare'
+  const hasProductDetails = true
   const requiresSkinType = product.categoryId === 'skincare'
   const { avg, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
   const productName = product.name.toLowerCase()
@@ -75,6 +85,18 @@ export function ProductDetail({ id }: { id: string }) {
   ].filter((image, index, all) => all.findIndex((candidate) => candidate.src === image.src) === index).slice(0, 6)
   const hasAlternate = galleryImages.length > 1
   const selectedImage = galleryImages[Math.min(activeImage, galleryImages.length - 1)] ?? galleryImages[0]
+
+  const toggleWishlist = () => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem('glowmora_wishlist') || '[]') as string[]
+      const next = isWishlisted ? saved.filter((savedId) => savedId !== product.id) : [...saved.filter((savedId) => savedId !== product.id), product.id]
+      window.localStorage.setItem('glowmora_wishlist', JSON.stringify(next))
+      setIsWishlisted(!isWishlisted)
+      toast.success(lang === 'fr' ? (isWishlisted ? 'Retiré des favoris' : 'Ajouté aux favoris') : (isWishlisted ? 'Removed from wishlist' : 'Added to wishlist'))
+    } catch {
+      toast.error(lang === 'fr' ? 'Impossible de mettre à jour les favoris.' : 'Could not update wishlist.')
+    }
+  }
 
   const add = (goToCart = false) => {
     if (requiresSkinType && !skinType) {
@@ -160,7 +182,12 @@ export function ProductDetail({ id }: { id: string }) {
           <Link href={`/shop?q=${encodeURIComponent(product.brand)}`} className="text-xs uppercase tracking-[0.3em] text-muted-foreground hover:text-foreground">
             {product.brand}
           </Link>
-          <h1 className="mt-3 font-serif text-4xl leading-tight text-balance md:text-5xl">{product.name}</h1>
+          <div className="mt-3 flex items-start justify-between gap-4">
+            <h1 className="font-serif text-4xl leading-tight text-balance md:text-5xl">{product.name}</h1>
+            <button type="button" onClick={toggleWishlist} aria-pressed={isWishlisted} aria-label={lang === 'fr' ? (isWishlisted ? 'Retirer des favoris' : 'Ajouter aux favoris') : (isWishlisted ? 'Remove from wishlist' : 'Add to wishlist')} className="mt-1 inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border transition-colors hover:border-foreground hover:bg-muted">
+              <Heart className={`size-5 transition-colors ${isWishlisted ? 'fill-current text-rose-600' : 'text-foreground'}`} />
+            </button>
+          </div>
           <a href="#reviews" className="mt-4 flex w-fit items-center gap-2 text-sm hover:underline underline-offset-4">
             {count > 0 ? (
               <>
@@ -172,9 +199,10 @@ export function ProductDetail({ id }: { id: string }) {
             ) : <span className="text-muted-foreground">{t('noReviews')}</span>}
           </a>
 
-          <div className="mt-6 flex items-baseline gap-3">
+          <div className="mt-6 flex flex-wrap items-baseline gap-3">
             <span className="text-3xl font-semibold">{formatPrice(product.price, lang)}</span>
             {product.oldPrice ? <span className="text-lg text-muted-foreground line-through">{formatPrice(product.oldPrice, lang)}</span> : null}
+            {product.size || inferredSize ? <span className="border border-border px-2.5 py-1 text-xs text-muted-foreground">{product.size || inferredSize}</span> : null}
           </div>
 
           <p className="mt-6 leading-relaxed text-muted-foreground text-pretty">{getShortProductDescription(product, lang)}</p>
@@ -227,7 +255,7 @@ export function ProductDetail({ id }: { id: string }) {
               <button type="button" disabled={soldOut || (requiresSkinType && !skinType)} onClick={() => add()} className="h-12 w-full border border-foreground bg-foreground px-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-85 disabled:opacity-40 sm:text-xs sm:tracking-[0.16em]">
                 {soldOut ? t('outOfStock') : t('addToCart')}
               </button>
-              <button type="button" disabled={soldOut || !skinType} onClick={() => add(true)} className="h-12 w-full border border-foreground px-3 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background disabled:opacity-40 sm:text-xs sm:tracking-[0.16em]">
+              <button type="button" disabled={soldOut || (requiresSkinType && !skinType)} onClick={() => add(true)} className="h-12 w-full border border-foreground px-3 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background disabled:opacity-40 sm:text-xs sm:tracking-[0.16em]">
                 {t('buyNow')}
               </button>
             </div>
@@ -249,17 +277,19 @@ export function ProductDetail({ id }: { id: string }) {
           <h2 className="font-serif text-3xl">{lang === 'fr' ? 'Détails du produit' : 'Product details'}</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {lang === 'fr'
-              ? 'Découvrez l’objectif de ce soin, son utilisation et les informations confirmées disponibles.'
-              : 'Explore this product’s purpose, directions and confirmed product information.'}
+              ? 'Retrouvez les informations utiles, les conseils d’utilisation et les caractéristiques disponibles pour ce produit.'
+              : 'Find useful product information, directions and the available product characteristics.'}
           </p>
         </div>
-        <div className="mb-6 grid gap-4 sm:grid-cols-[1.2fr_0.8fr]">
-          <article className="rounded-sm border border-[#e8ddcf] bg-[#f8f4ed] p-5 dark:border-[#51483d] dark:bg-[#29251f]">
-            <span className="mb-3 inline-flex size-9 items-center justify-center rounded-full bg-white/80 text-[#987b59] dark:bg-black/20"><Sparkles className="size-4" /></span>
-            <h3 className="text-xs font-semibold uppercase tracking-wider">{lang === 'fr' ? 'Objectif du soin pour la peau' : 'What this product does for skin'}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#5f5144] dark:text-[#e4d8c9]">{getSkincarePurpose(product, lang)}</p>
-          </article>
-        </div>
+        {requiresSkinType ? (
+          <div className="mb-6 grid gap-4 sm:grid-cols-[1.2fr_0.8fr]">
+            <article className="rounded-sm border border-[#e8ddcf] bg-[#f8f4ed] p-5 dark:border-[#51483d] dark:bg-[#29251f]">
+              <span className="mb-3 inline-flex size-9 items-center justify-center rounded-full bg-white/80 text-[#987b59] dark:bg-black/20"><Sparkles className="size-4" /></span>
+              <h3 className="text-xs font-semibold uppercase tracking-wider">{lang === 'fr' ? 'Objectif du soin pour la peau' : 'What this product does for skin'}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#5f5144] dark:text-[#e4d8c9]">{getSkincarePurpose(product, lang)}</p>
+            </article>
+          </div>
+        ) : null}
         <div className="grid gap-8 rounded-sm border border-border bg-card p-5 sm:p-6 md:grid-cols-2">
           <dl className="grid grid-cols-2 gap-x-5 gap-y-6 text-sm">
             {product.size || inferredSize ? <div><dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Format' : 'Size'}</dt><dd className="mt-1 font-medium">{product.size || inferredSize}</dd></div> : null}
@@ -285,7 +315,7 @@ export function ProductDetail({ id }: { id: string }) {
             <span className="block text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Prix</span>
             <span className="block truncate text-lg font-semibold tabular-nums">{formatPrice(product.price, lang)}</span>
           </div>
-          <button type="button" disabled={soldOut} onClick={() => add()} className="inline-flex h-12 min-w-[58%] items-center justify-center gap-2 rounded-sm bg-foreground px-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-background shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-40">
+          <button type="button" disabled={soldOut || (requiresSkinType && !skinType)} onClick={() => add()} className="inline-flex h-12 min-w-[58%] items-center justify-center gap-2 rounded-sm bg-foreground px-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-background shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-40">
             <ShoppingBag className="size-4" aria-hidden="true" />
             {soldOut ? t('outOfStock') : t('addToCart')}
           </button>
