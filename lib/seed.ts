@@ -5,6 +5,7 @@ import { TRENDING_PRODUCTS } from './trending-products'
 import { SEPHORA_BESTSELLER_PRODUCTS } from './sephora-bestsellers'
 import { SEPHORA_FRANCE_PRODUCTS } from './sephora-france-products'
 import { GIFT_PACK_PRODUCTS } from './gift-packs'
+import { KOREAN_ROUTINE_PRODUCTS } from './korean-routine'
 import { createDemoReviews } from './demo-reviews'
 
 export const ADMIN_EMAIL = 'admin@gmail.com'
@@ -46,6 +47,12 @@ export const SEED_CATEGORIES: Category[] = [
     name: { fr: 'Cheveux', en: 'Haircare' },
     description: { fr: 'Soins réparateurs pour des cheveux sublimes.', en: 'Repairing care for beautiful hair.' },
     image: '/images/cat-haircare.png',
+  },
+  {
+    id: 'korean-routine',
+    name: { fr: 'Korean Routine', en: 'Korean Routine' },
+    description: { fr: 'Les soins coréens incontournables pour le visage et les cheveux.', en: 'K-beauty favorites for face and hair care.' },
+    image: 'https://glowbyareum.co.za/cdn/shop/files/SKIN1004_MadagascarCentellaAmpoule55ml_d5da9d7a-5616-482b-839d-48a5c6c663b1.jpg?v=1771788234&width=1445',
   },
   {
     id: 'gift-sets',
@@ -348,6 +355,7 @@ export const SEED_PRODUCTS: Product[] = [
   ...SEPHORA_BESTSELLER_PRODUCTS,
   ...GIFT_PACK_PRODUCTS,
   ...SEPHORA_FRANCE_PRODUCTS,
+  ...KOREAN_ROUTINE_PRODUCTS,
 ].map((product) => {
   const enriched = { ...product, ...PRODUCT_ENRICHMENT[product.id] }
   // Keep each confirmed field visible independently, even when the full profile is not yet available.
