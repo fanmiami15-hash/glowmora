@@ -57,7 +57,7 @@ export function ReviewSection({ productId }: { productId: string }) {
               {verifiedRating.count === 0 && sampleList.length > 0 ? <p className="mt-1 text-[10px] font-medium uppercase tracking-wider text-amber-700 dark:text-amber-400">{lang === 'fr' ? 'Note illustrative' : 'Sample rating'}</p> : null}
             </div>
           </div>
-          {sampleList.length > 0 ? <p className="border border-[#e8ddcf] bg-[#f8f4ed] px-3 py-2 text-xs leading-relaxed text-[#665542] dark:border-[#51483d] dark:bg-[#29251f] dark:text-[#e4d8c9]">{lang === 'fr' ? 'Ces 10 avis sont des exemples de démonstration, pas des témoignages de clients réels. Les avis authentiques seront affichés séparément lorsqu’ils seront publiés.' : 'These 10 reviews are demonstration examples, not testimonials from real customers. Genuine customer reviews will appear separately when submitted.'}</p> : null}
+          {sampleList.length > 0 ? <p className="border border-[#e8ddcf] bg-[#f8f4ed] px-3 py-2 text-xs leading-relaxed text-[#665542] dark:border-[#51483d] dark:bg-[#29251f] dark:text-[#e4d8c9]">{lang === 'fr' ? 'Ces 7 avis sont des exemples de démonstration, pas des témoignages de clients réels. Les avis authentiques seront affichés séparément lorsqu’ils seront publiés.' : 'These 7 reviews are demonstration examples, not testimonials from real customers. Genuine customer reviews will appear separately when submitted.'}</p> : null}
           <ul className="flex flex-col gap-2">
             {distribution.map(({ n, c }) => (
               <li key={n} className="flex items-center gap-3 text-sm">
