@@ -18,9 +18,9 @@ import {
 } from '@/lib/card'
 import { formatPrice, useT, type TKey } from '@/lib/i18n'
 import { getCartTotals, getCurrentUser, placeOrder, useDB, useHydrated } from '@/lib/store'
-import type { ShippingInfo, SkinType } from '@/lib/types'
+import type { ShippingInfo } from '@/lib/types'
 
-type FormState = ShippingInfo & { skinType: SkinType | ''; cardNumber: string; cardName: string; expiry: string; cvc: string }
+type FormState = ShippingInfo & { cardNumber: string; cardName: string; expiry: string; cvc: string }
 type Errors = Partial<Record<keyof FormState, TKey>>
 
 const SHIPPING_FIELDS: { key: keyof ShippingInfo; label: TKey; type?: string; autoComplete: string; wide?: boolean }[] = [
@@ -40,7 +40,6 @@ export function CheckoutView() {
   const db = useDB()
   const user = getCurrentUser(db)
   const { lines, subtotal, shipping, total } = getCartTotals(db)
-  const requiresSkinType = lines.some(({ product }) => product.categoryId === 'skincare')
 
   const countryTouched = useRef(false)
   const [form, setForm] = useState<FormState>(() => ({
@@ -51,7 +50,6 @@ export function CheckoutView() {
     city: '',
     postalCode: '',
     country: db.countryName || 'France',
-    skinType: '',
     cardNumber: '',
     cardName: user?.name ?? '',
     expiry: '',
@@ -61,12 +59,6 @@ export function CheckoutView() {
     if (!countryTouched.current) setForm((current) => ({ ...current, country: db.countryName || current.country }))
   }, [db.countryName])
 
-  useEffect(() => {
-    const savedSkinType = window.localStorage.getItem('glowmora_skin_type')
-    if (savedSkinType === 'oily' || savedSkinType === 'dry' || savedSkinType === 'sensitive' || savedSkinType === 'combination') {
-      setForm((current) => ({ ...current, skinType: savedSkinType }))
-    }
-  }, [])
 
   const [errors, setErrors] = useState<Errors>({})
   const [processing, setProcessing] = useState(false)
@@ -84,7 +76,6 @@ export function CheckoutView() {
   const validate = () => {
     const next: Errors = {}
     for (const f of SHIPPING_FIELDS) if (!form[f.key].trim()) next[f.key] = 'requiredField'
-    if (requiresSkinType && !form.skinType) next.skinType = 'requiredField'
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = 'invalidEmail'
     if (!form.cardName.trim()) next.cardName = 'requiredField'
     if (!luhnValid(form.cardNumber)) next.cardNumber = 'invalidCard'
@@ -104,8 +95,7 @@ export function CheckoutView() {
       toast.error(t('paymentDeclined'))
       return
     }
-    const { cardNumber, cardName: _n, expiry: _e, cvc: _c, skinType, ...shippingFields } = form
-    const shippingInfo: ShippingInfo = { ...shippingFields, ...(requiresSkinType && skinType ? { skinType: skinType as SkinType } : {}) }
+    const { cardNumber, cardName: _n, expiry: _e, cvc: _c, ...shippingInfo }: FormState = form
     const order = placeOrder(shippingInfo, { brand: cardBrand(cardNumber), last4: digitsOnly(cardNumber).slice(-4) })
     if (!order) {
       setProcessing(false)
@@ -142,36 +132,6 @@ export function CheckoutView() {
                   <Input {...inputProps(f.key)} type={f.type ?? 'text'} autoComplete={f.autoComplete} onChange={(e) => { if (f.key === 'country') countryTouched.current = true; set(f.key, e.target.value) }} />
                 </Field>
               ))}
-              {requiresSkinType ? <Field
-                label={lang === 'fr' ? 'Votre type de peau' : 'Your skin type'}
-                htmlFor="co-skinType"
-                error={errors.skinType && t(errors.skinType)}
-                className="sm:col-span-2"
-              >
-                <select
-                  id="co-skinType"
-                  value={form.skinType}
-                  aria-invalid={Boolean(errors.skinType)}
-                  aria-describedby={errors.skinType ? 'co-skinType-error' : undefined}
-                  onChange={(e) => {
-                    set('skinType', e.target.value)
-                    window.localStorage.setItem('glowmora_skin_type', e.target.value)
-                  }}
-                  required
-                  className="h-12 w-full border border-input bg-background px-3 text-sm outline-none transition-colors focus:border-foreground"
-                >
-                  <option value="" disabled>{lang === 'fr' ? 'Sélectionnez votre type de peau' : 'Select your skin type'}</option>
-                  <option value="oily">{lang === 'fr' ? 'Peau grasse' : 'Oily skin'}</option>
-                  <option value="dry">{lang === 'fr' ? 'Peau sèche' : 'Dry skin'}</option>
-                  <option value="combination">{lang === 'fr' ? 'Peau mixte' : 'Combination skin'}</option>
-                  <option value="sensitive">{lang === 'fr' ? 'Peau sensible' : 'Sensitive skin'}</option>
-                </select>
-                <p className="mt-2 text-xs text-muted-foreground">
-                  {lang === 'fr'
-                    ? 'Cette information nous aide à mieux comprendre vos préférences beauté.'
-                    : 'This helps us better understand your beauty preferences.'}
-                </p>
-              </Field> : null}
             </div>
           </fieldset>
 
