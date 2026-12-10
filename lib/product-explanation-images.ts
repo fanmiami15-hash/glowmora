@@ -19,10 +19,12 @@ export function getProductExplanationImages(product: Product, lang: Lang): Produ
   const skinNames = (product.skinTypes ?? []).map((type) => ({ oily: fr ? 'grasse' : 'oily', dry: fr ? 'sèche' : 'dry', sensitive: fr ? 'sensible' : 'sensitive', combination: fr ? 'mixte' : 'combination' })[type])
   const skinInfo = skinNames.length ? (fr ? 'Types de peau indiqués au catalogue : ' : 'Catalogue skin types: ') + skinNames.join(', ') + '.' : (fr ? 'Types de peau : non précisés pour cette référence.' : 'Skin types: not specified for this item.')
   const formulaInfo = product.ingredientsINCI ? (fr ? 'Une liste INCI est disponible dans la fiche détaillée. La formule peut varier selon le pays et le lot : vérifiez l’emballage reçu.' : 'An INCI list is available in the product details. Formulas may vary by country and batch; check the received package.') : (fr ? 'La liste INCI exacte n’est pas disponible pour cette référence. Elle n’est pas inventée : vérifiez la liste imprimée sur l’emballage.' : 'The exact INCI list is not available for this item. It is not fabricated; check the list printed on the packaging.')
+  const originInfo = product.countryOfOrigin ? (fr ? 'Pays d’origine indiqué au catalogue : ' : 'Catalogue country of origin: ') + product.countryOfOrigin + '.' : (fr ? 'Pays d’origine : non communiqué.' : 'Country of origin: not provided.')
+  const sizeInfo = product.size ? (fr ? 'Format : ' : 'Size: ') + product.size + '.' : ''
   const cards = [
     { eyebrow: fr ? 'À DÉCOUVRIR' : 'OVERVIEW', label: fr ? 'Présentation' : 'Overview', body: product.description[lang] || (fr ? 'Description non communiquée.' : 'Description not provided.') },
     { eyebrow: fr ? 'GESTE BEAUTÉ' : 'HOW TO USE', label: fr ? 'Conseils d’utilisation' : 'How to use', body: product.howToUse?.[lang] || (fr ? 'Les instructions propres à cette référence ne sont pas confirmées. Suivez les indications figurant sur l’emballage.' : 'Directions for this exact item are not verified. Follow the instructions on the packaging.') },
-    { eyebrow: fr ? 'COMPOSITION & PEAU' : 'FORMULA & SKIN', label: fr ? 'Composition & types de peau' : 'Formula & skin types', body: skinInfo + ' ' + formulaInfo },
+    { eyebrow: fr ? 'COMPOSITION & PEAU' : 'FORMULA & SKIN', label: fr ? 'Composition & types de peau' : 'Formula & skin types', body: skinInfo + ' ' + originInfo + ' ' + sizeInfo + ' ' + formulaInfo },
   ]
   return cards.map((card, index) => ({ src: visual(product.name, card.eyebrow, card.body, index), alt: { fr: `${product.name} — ${card.label}`, en: `${product.name} — ${card.label}` }, label: { fr: card.label, en: card.label } }))
 }
