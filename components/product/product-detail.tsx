@@ -316,9 +316,9 @@ export function ProductDetail({ id }: { id: string }) {
             <span className="block text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Prix</span>
             <span className="block truncate text-lg font-semibold tabular-nums">{formatPrice(product.price, lang)}</span>
           </div>
-          <button type="button" disabled={soldOut || (requiresSkinType && !skinType)} onClick={() => add()} className="inline-flex h-12 min-w-[58%] items-center justify-center gap-2 rounded-sm bg-foreground px-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-background shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-40">
+          <button type="button" disabled={soldOut || (requiresSkinType && !skinType)} onClick={() => add(true)} className="inline-flex h-12 min-w-[58%] items-center justify-center gap-2 rounded-sm bg-foreground px-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-background shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-40">
             <ShoppingBag className="size-4" aria-hidden="true" />
-            {soldOut ? t('outOfStock') : t('addToCart')}
+            {soldOut ? t('outOfStock') : t('buyNow')}
           </button>
         </div>
       </div>
