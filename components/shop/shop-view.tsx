@@ -36,6 +36,7 @@ export function ShopView({
   const [promoOnly, setPromoOnly] = useState(initialPromo)
   const [sort, setSort] = useState<Sort>(SORTS.includes(initialSort as Sort) ? (initialSort as Sort) : 'featured')
   const [showFilters, setShowFilters] = useState(false)
+  const [koreanType, setKoreanType] = useState<'all' | 'skincare' | 'haircare'>('all')
 
   const allBrands = useMemo(() => Array.from(new Set(products.map((p) => p.brand))).sort(), [products])
 
@@ -54,6 +55,7 @@ export function ShopView({
           if (!haystack.includes(q)) return false
         }
         if (cats.length && !cats.includes(p.categoryId)) return false
+        if (p.categoryId === 'korean-routine' && koreanType !== 'all' && p.subCategory !== koreanType) return false
         if (brands.length && !brands.includes(p.brand)) return false
         if (p.price < min || p.price > max) return false
         if (minRating && rating.avg < minRating) return false
@@ -67,7 +69,7 @@ export function ShopView({
     if (sort === 'newest') sorted.sort((a, b) => b.product.createdAt.localeCompare(a.product.createdAt))
     if (sort === 'featured') sorted.sort((a, b) => Number(b.product.isBestseller) - Number(a.product.isBestseller))
     return sorted.map((r) => r.product)
-  }, [products, reviews, categories, query, cats, brands, minPrice, maxPrice, minRating, promoOnly, sort, exchangeRate])
+  }, [products, reviews, categories, query, cats, brands, minPrice, maxPrice, minRating, promoOnly, sort, exchangeRate, koreanType])
 
   const toggle = (list: string[], value: string, set: (v: string[]) => void) =>
     set(list.includes(value) ? list.filter((v) => v !== value) : [...list, value])
@@ -80,6 +82,7 @@ export function ShopView({
     setMaxPrice('')
     setMinRating(0)
     setPromoOnly(false)
+    setKoreanType('all')
   }
 
   const activeCategory = cats.length === 1 ? categories.find((c) => c.id === cats[0]) : undefined
@@ -204,6 +207,20 @@ export function ShopView({
               </Select>
             </div>
           </div>
+
+          {activeCategory?.id === 'korean-routine' ? (
+            <div className="mb-7 flex flex-wrap items-center gap-2" aria-label={lang === 'fr' ? 'Filtrer Korean Routine' : 'Filter Korean Routine'}>
+              {([
+                { id: 'all', label: lang === 'fr' ? 'Tout voir' : 'All products', count: products.filter((p) => p.categoryId === 'korean-routine').length },
+                { id: 'skincare', label: 'Skincare', count: products.filter((p) => p.categoryId === 'korean-routine' && p.subCategory === 'skincare').length },
+                { id: 'haircare', label: 'Haircare', count: products.filter((p) => p.categoryId === 'korean-routine' && p.subCategory === 'haircare').length },
+              ] as const).map((item) => (
+                <button key={item.id} type="button" onClick={() => setKoreanType(item.id)} aria-pressed={koreanType === item.id} className={cn('inline-flex h-10 items-center gap-2 border px-4 text-xs font-semibold uppercase tracking-[0.14em] transition-colors', koreanType === item.id ? 'border-[#8e765a] bg-[#8e765a] text-white' : 'border-[#d9cdbd] bg-[#f8f5ef] text-[#554737] hover:border-[#8e765a] dark:border-[#574c40] dark:bg-[#29251f] dark:text-[#eee5d9]')}>
+                  {item.label}<span className={cn('text-[10px] tabular-nums', koreanType === item.id ? 'text-white/75' : 'text-muted-foreground')}>{item.count}</span>
+                </button>
+              ))}
+            </div>
+          ) : null}
 
           {results.length === 0 ? (
             <div className="flex flex-col items-center gap-3 py-24 text-center">
