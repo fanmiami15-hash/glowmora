@@ -30,7 +30,8 @@ export function ReviewSection({ productId }: { productId: string }) {
   const [comment, setComment] = useState('')
   const [error, setError] = useState('')
 
-  const distribution = [5, 4, 3, 2, 1].map((n) => ({ n, c: list.filter((r) => r.rating === n).length }))
+  const distributionSource = verifiedList.length ? verifiedList : sampleList
+  const distribution = [5, 4, 3, 2, 1].map((n) => ({ n, c: distributionSource.filter((r) => r.rating === n).length }))
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
