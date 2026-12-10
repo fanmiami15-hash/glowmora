@@ -18,7 +18,7 @@ export function OrderView({ id, success }: { id: string; success: boolean }) {
 
   if (!hydrated) return <PageLoading />
   const order = db.orders.find((o) => o.id === id)
-  if (!order || !user || (order.userId !== user.id && user.role !== 'admin')) {
+  if (!order || (order.userId !== user?.id && order.userId !== `guest:${order.shippingInfo.email.toLowerCase()}` && user?.role !== 'admin')) {
     return <PageMessage title={t('orderNotFound')} href="/account" cta={t('myOrders')} />
   }
 
@@ -116,7 +116,7 @@ export function OrderView({ id, success }: { id: string; success: boolean }) {
       </article>
 
       <div className="mt-8 flex justify-center gap-6 text-sm print:hidden">
-        <Link href="/account" className="underline underline-offset-4">{t('myOrders')}</Link>
+        <Link href="/track-order" className="underline underline-offset-4">{lang === 'fr' ? 'Suivre ma commande' : 'Track order'}</Link><Link href="/account" className="underline underline-offset-4">{t('myOrders')}</Link>
         <Link href="/shop" className="underline underline-offset-4">{t('continueShopping')}</Link>
       </div>
     </div>

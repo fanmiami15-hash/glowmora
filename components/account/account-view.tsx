@@ -31,12 +31,13 @@ export function AccountView() {
             {user.email} · {t('memberSince')} {formatDate(user.createdAt, lang)}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {user.role === 'admin' ? (
             <Link href="/admin" className="inline-flex h-11 items-center gap-2 bg-foreground px-5 text-xs font-semibold uppercase tracking-widest text-background hover:opacity-85">
               <LayoutDashboard className="size-4" aria-hidden="true" /> {t('admin')}
             </Link>
           ) : null}
+          <Link href="/track-order" className="inline-flex h-11 items-center border px-5 text-xs font-semibold uppercase tracking-widest hover:bg-muted">{lang === 'fr' ? 'Suivre une commande' : 'Track an order'}</Link>
           <button
             type="button"
             onClick={() => {

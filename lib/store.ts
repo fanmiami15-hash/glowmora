@@ -374,7 +374,7 @@ export function addReview(productId: string, rating: number, comment: string) {
     const review: Review = {
       id: uid('rev'),
       productId,
-      userId: user.id,
+      userId: user?.id ?? `guest:${shippingInfo.email.trim().toLowerCase()}`,
       userName: user.name,
       rating: Math.max(1, Math.min(5, Math.round(rating))),
       comment: comment.trim().slice(0, 1000),
@@ -443,12 +443,12 @@ export function placeOrder(shippingInfo: ShippingInfo, payment: { brand: string;
   const state = getSnapshot()
   const user = getCurrentUser(state)
   const { lines, subtotal, shipping, total } = getCartTotals(state)
-  if (!user || lines.length === 0) return null
+  if (lines.length === 0 || !shippingInfo.email.trim()) return null
   const now = new Date()
   const order: Order = {
     id: uid('ord'),
     invoiceNumber: `INV-${now.getFullYear()}-${String(state.orders.length + 1).padStart(5, '0')}`,
-    userId: user.id,
+    userId: user?.id ?? `guest:${shippingInfo.email.trim().toLowerCase()}`,
     items: lines.map((l) => ({
       productId: l.product.id,
       name: l.product.name,

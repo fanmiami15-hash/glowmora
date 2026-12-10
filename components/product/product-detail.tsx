@@ -51,7 +51,7 @@ export function ProductDetail({ id }: { id: string }) {
   }
 
   const category = categories.find((c) => c.id === product.categoryId)
-  const hasCompleteProductMetadata = Boolean(product.countryOfOrigin && product.skinTypes?.length && product.ingredientsINCI)
+  const hasProductDetails = Boolean(product.countryOfOrigin || product.skinTypes?.length || product.ingredientsINCI || product.howToUse)
   const requiresSkinType = product.categoryId === 'skincare'
   const { avg, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
   const productName = product.name.toLowerCase()
@@ -241,7 +241,7 @@ export function ProductDetail({ id }: { id: string }) {
       </div>
 
 
-      {hasCompleteProductMetadata ? (
+      {hasProductDetails ? (
       <section className="mt-16 border-t border-border pt-10">
         <div className="mb-7 max-w-3xl">
           <h2 className="font-serif text-3xl">{lang === 'fr' ? 'Détails du produit' : 'Product details'}</h2>
@@ -259,7 +259,7 @@ export function ProductDetail({ id }: { id: string }) {
             </div>
             <div>
               <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Pays d’origine' : 'Country of origin'}</dt>
-              <dd className="mt-1 font-medium">{product.countryOfOrigin}</dd>
+              <dd className="mt-1 font-medium">{product.countryOfOrigin || (lang === 'fr' ? 'Non communiqué' : 'Not provided')}</dd>
             </div>
             <div>
               <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Catégorie' : 'Category'}</dt>
@@ -268,7 +268,7 @@ export function ProductDetail({ id }: { id: string }) {
             <div className="col-span-2">
               <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Types de peau' : 'Skin types'}</dt>
               <dd className="mt-2 flex flex-wrap gap-2">
-                {product.skinTypes!.map((type) => <span key={type} className="border border-border bg-muted/50 px-3 py-1.5 text-xs">{({ oily: lang === 'fr' ? 'Grasse' : 'Oily', dry: lang === 'fr' ? 'Sèche' : 'Dry', sensitive: lang === 'fr' ? 'Sensible' : 'Sensitive', combination: lang === 'fr' ? 'Mixte' : 'Combination' })[type]}</span>)}
+                {(product.skinTypes ?? []).length ? product.skinTypes!.map((type) => <span key={type} className="border border-border bg-muted/50 px-3 py-1.5 text-xs">{({ oily: lang === 'fr' ? 'Grasse' : 'Oily', dry: lang === 'fr' ? 'Sèche' : 'Dry', sensitive: lang === 'fr' ? 'Sensible' : 'Sensitive', combination: lang === 'fr' ? 'Mixte' : 'Combination' })[type]}</span>) : <span className="text-muted-foreground">{lang === 'fr' ? 'Non précisés' : 'Not specified'}</span>}
               </dd>
             </div>
           </dl>
@@ -279,13 +279,13 @@ export function ProductDetail({ id }: { id: string }) {
             </p>
           </div>
         </div>
-        <details className="mt-5 rounded-sm border border-border px-5 py-4">
+        {product.ingredientsINCI ? <details className="mt-5 rounded-sm border border-border px-5 py-4">
           <summary className="cursor-pointer text-xs font-semibold uppercase tracking-[0.16em]">{lang === 'fr' ? 'Liste des ingrédients (INCI)' : 'Ingredients (INCI)'}</summary>
           <p className="mt-4 text-sm leading-7 text-muted-foreground">
-            {product.ingredientsINCI}
+            {product.ingredientsINCI || (lang === 'fr' ? 'La liste INCI de cette référence n’a pas encore été confirmée.' : 'The INCI list for this item has not yet been confirmed.')}
           </p>
           {product.ingredientsNote ? <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{l(product.ingredientsNote)}</p> : null}
-        </details>
+        </details> : null}
       </section>
       ) : null}
 

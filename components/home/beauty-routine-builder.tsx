@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Check, Droplets, Leaf, Moon, Sun, Sparkles } from 'lucide-react'
-import { useDB } from '@/lib/store'
+import { ArrowRight, Check, Droplets, Leaf, Moon, Sun, Sparkles, ShoppingBag } from 'lucide-react'
+import { toast } from 'sonner'
+import { addToCart, useDB } from '@/lib/store'
 import { useT } from '@/lib/i18n'
 import type { Product, SkinType } from '@/lib/types'
 
@@ -83,6 +84,23 @@ export function BeautyRoutineBuilder() {
     ].filter((step) => step.product)
     return { morning, evening }
   }, [skincare, skinType, concerns])
+
+  const addWholeRoutine = () => {
+    if (!routine) return
+    const uniqueProducts = [...new Map(
+      [...routine.morning, ...routine.evening]
+        .filter((step) => step.product)
+        .map((step) => [step.product!.id, step.product!] as const),
+    ).values()]
+    if (!uniqueProducts.length) {
+      toast.error(isFr ? 'Aucun produit disponible à ajouter.' : 'No available products to add.')
+      return
+    }
+    uniqueProducts.forEach((product) => addToCart(product.id, 1))
+    toast.success(isFr ? 'Votre routine a été ajoutée au panier.' : 'Your routine has been added to the cart.', {
+      description: isFr ? `${uniqueProducts.length} produits` : `${uniqueProducts.length} products`,
+    })
+  }
 
   const toggleConcern = (id: Concern) => {
     setConcerns((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id])
@@ -187,6 +205,9 @@ export function BeautyRoutineBuilder() {
                     {routine.evening.length ? renderSteps(routine.evening) : <p className="text-sm text-muted-foreground">{isFr ? 'Aucun soin correspondant trouvé pour le moment.' : 'No matching products found yet.'}</p>}
                   </div>
                 </div>
+                <button type="button" onClick={addWholeRoutine} disabled={!routine.morning.length && !routine.evening.length} className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#a88c69] px-5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#8e7353] disabled:cursor-not-allowed disabled:opacity-40">
+                  <ShoppingBag className="size-4" /> {isFr ? 'Ajouter toute la routine au panier' : 'Add the full routine to cart'}
+                </button>
                 <p className="mt-6 border-t border-[#e6ddcf] pt-4 text-[11px] leading-relaxed text-muted-foreground dark:border-[#51483d]">
                   {isFr ? 'Conseil : introduisez les nouveaux soins progressivement, vérifiez la liste INCI et faites un test cutané. Le matin, terminez par une protection solaire adaptée. Cette sélection est indicative et ne remplace pas un avis dermatologique.' : 'Tip: introduce new products gradually, check the INCI list and patch test first. Finish your morning routine with suitable sun protection. This selection is a guide, not a substitute for dermatological advice.'}
                 </p>
