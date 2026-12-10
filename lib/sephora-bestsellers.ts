@@ -136,7 +136,14 @@ const PRODUCT_IMAGE_OVERRIDES: Record<string, string> = {
   'caudalie-vinoperfect': "https://images.matas.dk/encode/3522930004325_20260423180452.jpg",
   'fresh-rose-moisturizer': "https://www.sephora.com/productimages/sku/s2450682-main-zoom.jpg?imwidth=630",
   'tatcha-camellia-oil-cleanser': "https://cdn.mos.cms.futurecdn.net/9UiQQSY4H3YC9meQaC5Zsk.jpg",
-  'laneige-water-bank': "https://www.sephora.com/productimages/sku/s2735843-main-zoom.jpg"
+  'laneige-water-bank': "https://www.sephora.com/productimages/sku/s2735843-main-zoom.jpg",
+  'ordinary-multi-antioxidant': "https://www.nordicfeel.com/storage/2E4E5F1EFE609A57AAFC6D111853A4BDB9BC65B2088C7F0B32F6CE492F6FED02/b7420802213244cc89f31ac330cc62e7/jpg/media/2a669feff5cf4e1db770554a79b294f7/W-192177.jpg?fit=bounds&height=1120&quality=75&width=1120",
+  'laneige-lip-sleeping-mask': "https://tumaquillajemexico.com/cdn/shop/files/LANEIGELipSleepingMask_IntenseHydrationLipTreatmentwithVitaminCBerry-TuMaquillajee.webp?v=1766093576&width=2380",
+  'kiehls-ultra-facial': "https://www.dublinandcorkdutyfree.ie/dw/image/v2/BCWC_PRD/on/demandware.static/-/Sites-theloop-master-catalog-ie/default/dwf091743e/images/000055_S0850908_01.jpg?sh=1000&sm=fit&sw=1000",
+  'kiehls-avocado-eye': "https://media.sephora.eu/content/dam/digital/pim/published/K/KIEHL/533957/225613-media_swatch.jpg",
+  'estee-lauder-night-repair': "https://image-optimizer-reg.production.sephora-asia.net/images/product_images/1_Product_887167485471-Estee-Lauder-Advanced-Night-Repair-Synchronized-Multi-Recovery-Comp_83011875ff56c5dc39892067fb3135b4e3c50b4e_1594109746.png",
+  'fenty-hydra-vizor': "https://image-optimizer-reg.production.sephora-asia.net/images/product_images/1_Product_840026647021-Fenty-Skin-Hydra-Vizor-Invisible-Broa_f729d6e3059292836da3c52b0fcee57522574132_1708931223.png",
+  'glow-recipe-guava-serum': "https://www.sephora.com/productimages/sku/s2479228-main-zoom.jpg?imwidth=450"
 }
 
 export const SEPHORA_BESTSELLER_PRODUCTS: Product[] = SEPHORA_BESTSELLER_DATA.map((item) => ({
