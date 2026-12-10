@@ -12,6 +12,7 @@ import { ReviewSection } from '@/components/product/review-section'
 import { ProductImage } from '@/components/product/product-image'
 import { formatPrice, useT } from '@/lib/i18n'
 import { getProductFallbackImage, getSecondaryImageCandidates } from '@/lib/product-images'
+import { getProductExplanationImages } from '@/lib/product-explanation-images'
 import { addToCart, getDisplayRating, useDB, useHydrated } from '@/lib/store'
 import type { SkinType } from '@/lib/types'
 
@@ -62,13 +63,19 @@ export function ProductDetail({ id }: { id: string }) {
   const inferredSize = product.name.match(/\b\d+(?:[.,]\d+)?\s?(?:ml|mL|l|g|kg|oz|fl\.?\s?oz|pcs?|pack|unités?)\b/i)?.[0]
   const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0
   const alternateCandidates = getSecondaryImageCandidates(product)
+  const explanationImages = getProductExplanationImages(product, lang).map((image) => ({
+    src: image.src,
+    alt: l(image.alt),
+    label: l(image.label),
+  }))
   const galleryImages = [
     { src: product.image, alt: product.name, label: lang === 'fr' ? 'Emballage' : 'Packaging' },
+    ...explanationImages,
     ...(product.galleryImages ?? []).map((image) => ({ src: image.src, alt: l(image.alt), label: l(image.label) })),
     ...alternateCandidates.map((src, index) => ({
       src,
       alt: `${product.name} — ${lang === 'fr' ? 'vue complémentaire' : 'alternate view'} ${index + 1}`,
-      label: lang === 'fr' ? `Vue ${index + 2}` : `View ${index + 2}`,
+      label: lang === 'fr' ? `Vue complémentaire ${index + 1}` : `Additional view ${index + 1}`,
     })),
   ].filter((image, index, all) => all.findIndex((candidate) => candidate.src === image.src) === index).slice(0, 6)
   const hasAlternate = galleryImages.length > 1
@@ -296,13 +303,17 @@ export function ProductDetail({ id }: { id: string }) {
             </p>
           </div>
         </div>
-        {product.ingredientsINCI ? <details className="mt-5 rounded-sm border border-border px-5 py-4">
+        <details className="mt-5 rounded-sm border border-border px-5 py-4">
           <summary className="cursor-pointer text-xs font-semibold uppercase tracking-[0.16em]">{lang === 'fr' ? 'Liste des ingrédients (INCI)' : 'Ingredients (INCI)'}</summary>
-          <p className="mt-4 text-sm leading-7 text-muted-foreground">
-            {product.ingredientsINCI || (lang === 'fr' ? 'La liste INCI de cette référence n’a pas encore été confirmée.' : 'The INCI list for this item has not yet been confirmed.')}
-          </p>
+          {product.ingredientsINCI ? (
+            <p className="mt-4 text-sm leading-7 text-muted-foreground">{product.ingredientsINCI}</p>
+          ) : (
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              {lang === 'fr' ? 'La liste INCI exacte n’est pas encore disponible pour cette référence. Pour éviter toute information incorrecte, consultez la liste imprimée sur l’emballage ou la fiche officielle de la marque.' : 'The exact INCI list is not yet available for this item. To avoid incorrect information, check the packaging or the brand’s official product page.'}
+            </p>
+          )}
           {product.ingredientsNote ? <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{l(product.ingredientsNote)}</p> : null}
-        </details> : null}
+        </details>
       </section>
       ) : null}
 
