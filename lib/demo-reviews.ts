@@ -27,7 +27,7 @@ const COPY: Record<string, { fr: string[]; en: string[] }> = {
     en: ['A polished presentation that works well as a gift.', 'A lovely assortment to discover.', 'The set is beautifully presented.', 'A practical and elegant gift idea.', 'I like the selection included in this set.', 'A good way to discover several products.', 'A lovely presentation for a special occasion.', 'The set is easy to gift.', 'A selection that invites discovery.', 'A carefully presented set.'],
   },
 }
-const RATINGS = [5, 5, 4, 5, 4, 5, 4, 5, 3, 5]
+const RATING_FLOOR_COUNTS = [0, 1, 2, 3, 4]
 
 function hash(value: string) {
   let result = 2166136261
@@ -44,12 +44,13 @@ export function createDemoReviews(products: Product[]): Review[] {
       : product.categoryId === 'gift-sets' ? 'gifts' : 'body'
     const copy = COPY[category]
     const seed = hash(product.id)
-    return Array.from({ length: 10 }, (_, index) => {
+    const lowerRatingCount = RATING_FLOOR_COUNTS[seed % RATING_FLOOR_COUNTS.length]
+    return Array.from({ length: 7 }, (_, index) => {
       const offset = (seed + index * 7) >>> 0
-      const name = NAMES[offset % NAMES.length]
-      const sentenceIndex = (offset >>> 4) % copy.fr.length
-      const rating = RATINGS[(offset >>> 8) % RATINGS.length]
-      const day = 1 + (offset % 26)
+      const name = NAMES[(seed + index) % NAMES.length]
+      const sentenceIndex = (seed % copy.fr.length + index) % copy.fr.length
+      const rating = index < lowerRatingCount ? 4 : 5
+      const day = 1 + ((offset + index * 3) % 26)
       return {
         id: 'demo-' + product.id + '-' + (index + 1),
         productId: product.id,
