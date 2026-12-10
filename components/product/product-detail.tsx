@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ChevronRight, Minus, Plus, RotateCcw, ShieldCheck, ShoppingBag, Truck, Sparkles, Droplets, Info } from 'lucide-react'
+import { ChevronRight, Minus, Plus, RotateCcw, ShieldCheck, ShoppingBag, Truck, Sparkles, Droplets } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageLoading, PageMessage } from '@/components/page-state'
 import { ProductCard } from '@/components/product-card'
@@ -52,7 +52,7 @@ export function ProductDetail({ id }: { id: string }) {
   }
 
   const category = categories.find((c) => c.id === product.categoryId)
-  const hasProductDetails = true
+  const hasProductDetails = product.categoryId === 'skincare'
   const requiresSkinType = product.categoryId === 'skincare'
   const { avg, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
   const productName = product.name.toLowerCase()
@@ -248,8 +248,8 @@ export function ProductDetail({ id }: { id: string }) {
           <h2 className="font-serif text-3xl">{lang === 'fr' ? 'Détails du produit' : 'Product details'}</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {lang === 'fr'
-              ? 'Informations produit : origine, types de peau et composition INCI.'
-              : 'Product information: origin, skin types and INCI ingredients.'}
+              ? 'Découvrez l’objectif de ce soin, son utilisation et les informations confirmées disponibles.'
+              : 'Explore this product’s purpose, directions and confirmed product information.'}
           </p>
         </div>
         <div className="mb-6 grid gap-4 sm:grid-cols-[1.2fr_0.8fr]">
@@ -258,13 +258,6 @@ export function ProductDetail({ id }: { id: string }) {
             <h3 className="text-xs font-semibold uppercase tracking-wider">{lang === 'fr' ? 'Objectif du soin pour la peau' : 'What this product does for skin'}</h3>
             <p className="mt-2 text-sm leading-relaxed text-[#5f5144] dark:text-[#e4d8c9]">{getSkincarePurpose(product, lang)}</p>
           </article>
-          {product.howToUse ? (
-            <article className="rounded-sm border border-border bg-card p-5">
-              <span className="mb-3 inline-flex size-9 items-center justify-center rounded-full bg-muted text-muted-foreground"><Droplets className="size-4" /></span>
-              <h3 className="text-xs font-semibold uppercase tracking-wider">{lang === 'fr' ? 'Comment l’utiliser' : 'How to use'}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{l(product.howToUse)}</p>
-            </article>
-          ) : null}
         </div>
         <div className="grid gap-8 rounded-sm border border-border bg-card p-5 sm:p-6 md:grid-cols-2">
           <dl className="grid grid-cols-2 gap-x-5 gap-y-6 text-sm">
