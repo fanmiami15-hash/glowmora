@@ -65,7 +65,7 @@ export function ProductDetail({ id }: { id: string }) {
   const category = categories.find((c) => c.id === product.categoryId)
   const hasProductDetails = true
   const requiresSkinType = product.categoryId === 'skincare'
-  const { avg, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
+  const { avg, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
   const productName = product.name.toLowerCase()
   const isCleanser = /cleanser|nettoyant|cleansing|gel lavant/.test(productName)
   const complementary = isCleanser ? products.filter((p) => p.id !== product.id && p.brand.toLowerCase() === product.brand.toLowerCase() && /moistur|hydrat|cream|lotion|baume/.test(p.name.toLowerCase())) : []
@@ -195,6 +195,7 @@ export function ProductDetail({ id }: { id: string }) {
                 <span className="font-medium tabular-nums">{avg.toFixed(1)}</span>
                 <span className="text-[10px] uppercase tracking-wider">{t('rating')}</span>
                 <span className="text-muted-foreground">· {t('reviewsCount', { n: count })}</span>
+                {isSample ? <span className="text-[9px] uppercase tracking-wider text-amber-700 dark:text-amber-400">{lang === 'fr' ? 'Avis illustratifs' : 'Sample reviews'}</span> : null}
               </>
             ) : <span className="text-muted-foreground">{t('noReviews')}</span>}
           </a>
