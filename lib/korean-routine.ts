@@ -1,6 +1,8 @@
 import type { Product, SkinType } from './types'
 
 type KoreanProductSeed = {
+  secondaryImage?: string
+  galleryImages?: { src: string; alt: { fr: string; en: string }; label: { fr: string; en: string } }[]
   id: string
   name: string
   brand: string
@@ -14,7 +16,7 @@ type KoreanProductSeed = {
 }
 
 const skincare: KoreanProductSeed[] = [
-  { id: 'kr-cosrx-low-ph-good-morning-cleanser', name: 'Low pH Good Morning Gel Cleanser', brand: 'COSRX', price: 14.9, size: '150 ml', image: 'https://monperestores.com/cdn/shop/files/cosrx-low-ph-good-morning-gel-cleanser-150ml-1137575426.jpg?v=1741992005&width=1100', fr: 'Gel nettoyant doux au pH légèrement acide, conçu pour nettoyer sans laisser de sensation de tiraillement.', en: 'A gentle, mildly acidic gel cleanser designed to cleanse without leaving skin feeling stripped.', skinTypes: ['oily', 'dry', 'sensitive', 'combination'] },
+  { id: 'kr-cosrx-low-ph-good-morning-cleanser', name: 'Low pH Good Morning Gel Cleanser', brand: 'COSRX', price: 14.9, size: '150 ml', image: 'https://monperestores.com/cdn/shop/files/cosrx-low-ph-good-morning-gel-cleanser-150ml-1137575426.jpg?v=1741992005&width=1100', secondaryImage: 'https://d1flfk77wl2xk4.cloudfront.net/Assets/GalleryImage/67/529/g0224452967_000.png', galleryImages: [{ src: 'https://d1flfk77wl2xk4.cloudfront.net/Assets/GalleryImage/67/529/g0224452967_000.png', alt: { fr: 'Bénéfices du gel nettoyant COSRX Low pH Good Morning', en: 'Benefits of COSRX Low pH Good Morning Gel Cleanser' }, label: { fr: 'Bénéfices', en: 'Benefits' } }, { src: 'https://d1flfk77wl2xk4.cloudfront.net/Assets/GalleryImage/67/529/g0224452967_001.png', alt: { fr: 'Présentation de la formule au pH faible COSRX', en: 'COSRX low-pH formula information' }, label: { fr: 'Formule pH faible', en: 'Low-pH formula' } }, { src: 'https://d1flfk77wl2xk4.cloudfront.net/Assets/GalleryImage/67/529/g0224452967_003.png', alt: { fr: 'Conseils d’utilisation du gel nettoyant COSRX', en: 'How to use COSRX gel cleanser' }, label: { fr: 'Mode d’emploi', en: 'How to use' } }], fr: 'Gel nettoyant doux au pH légèrement acide, conçu pour nettoyer sans laisser de sensation de tiraillement.', en: 'A gentle, mildly acidic gel cleanser designed to cleanse without leaving skin feeling stripped.', skinTypes: ['oily', 'dry', 'sensitive', 'combination'] },
   { id: 'kr-cosrx-advanced-snail-92-cream', name: 'Advanced Snail 92 All In One Cream', brand: 'COSRX', price: 24.9, size: '100 g', image: 'https://medias.watsons.co.th/publishing/WTCTH-BP_306440-front-zoom.jpg', fr: 'Crème hydratante à la mucine d’escargot, pensée pour apporter confort et souplesse à la peau.', en: 'A snail mucin moisturizer designed to leave skin feeling hydrated, comfortable and supple.', skinTypes: ['oily', 'dry', 'sensitive', 'combination'] },
   { id: 'kr-anua-heartleaf-77-toner', name: 'Heartleaf 77% Soothing Toner', brand: 'ANUA', price: 22.9, size: '250 ml', image: 'https://mero.ma/cdn/shop/files/ANUA-Heartleaf77_SoothingToner-250ml10.jpg?v=1754501191&width=1080', fr: 'Tonique apaisant à l’extrait de Heartleaf, pour rafraîchir et réconforter la peau après le nettoyage.', en: 'A soothing heartleaf toner that refreshes and comforts skin after cleansing.', skinTypes: ['oily', 'dry', 'sensitive', 'combination'] },
   { id: 'kr-anua-heartleaf-cleansing-oil', name: 'Heartleaf Pore Control Cleansing Oil', brand: 'ANUA', price: 19.9, size: '200 ml', image: 'https://brunosglam.com/cdn/shop/files/Anua_HeartleafPoreControlCleansingOil_Photo8.jpg?v=1768389994', fr: 'Huile démaquillante qui aide à dissoudre maquillage, écran solaire et impuretés.', en: 'A cleansing oil that helps dissolve makeup, sunscreen and daily impurities.', skinTypes: ['oily', 'dry', 'sensitive', 'combination'] },
@@ -90,6 +92,8 @@ function toProduct(item: KoreanProductSeed, subCategory: 'skincare' | 'haircare'
     size: item.size,
     description: { fr: item.fr, en: item.en },
     image: item.image,
+    ...(item.secondaryImage ? { secondaryImage: item.secondaryImage } : {}),
+    ...(item.galleryImages ? { galleryImages: item.galleryImages } : {}),
     stock: 12,
     isNew: true,
     isBestseller: true,
