@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ChevronRight, Minus, Plus, RotateCcw, ShieldCheck, ShoppingBag, Truck } from 'lucide-react'
+import { ChevronRight, Minus, Plus, RotateCcw, ShieldCheck, ShoppingBag, Truck, Sparkles, Droplets, Info } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageLoading, PageMessage } from '@/components/page-state'
 import { ProductCard } from '@/components/product-card'
@@ -51,7 +51,7 @@ export function ProductDetail({ id }: { id: string }) {
   }
 
   const category = categories.find((c) => c.id === product.categoryId)
-  const hasProductDetails = Boolean(product.countryOfOrigin || product.skinTypes?.length || product.ingredientsINCI || product.howToUse)
+  const hasProductDetails = true
   const requiresSkinType = product.categoryId === 'skincare'
   const { avg, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
   const productName = product.name.toLowerCase()
@@ -250,6 +250,23 @@ export function ProductDetail({ id }: { id: string }) {
               ? 'Informations produit : origine, types de peau et composition INCI.'
               : 'Product information: origin, skin types and INCI ingredients.'}
           </p>
+        </div>
+        <div className="mb-6 grid gap-3 sm:grid-cols-3">
+          <article className="rounded-sm border border-[#e8ddcf] bg-[#f8f4ed] p-4 dark:border-[#51483d] dark:bg-[#29251f]">
+            <span className="mb-3 inline-flex size-9 items-center justify-center rounded-full bg-white/80 text-[#987b59] dark:bg-black/20"><Sparkles className="size-4" /></span>
+            <h3 className="text-xs font-semibold uppercase tracking-wider">{lang === 'fr' ? '01 · Comprendre le produit' : '01 · Product overview'}</h3>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{l(product.description)}</p>
+          </article>
+          <article className="rounded-sm border border-[#e8ddcf] bg-[#f8f4ed] p-4 dark:border-[#51483d] dark:bg-[#29251f]">
+            <span className="mb-3 inline-flex size-9 items-center justify-center rounded-full bg-white/80 text-[#987b59] dark:bg-black/20"><Droplets className="size-4" /></span>
+            <h3 className="text-xs font-semibold uppercase tracking-wider">{lang === 'fr' ? '02 · Conseils d’utilisation' : '02 · How to use'}</h3>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{product.howToUse ? l(product.howToUse) : (lang === 'fr' ? 'Les instructions propres à cette référence ne sont pas confirmées. Consultez l’emballage avant utilisation.' : 'Directions for this exact item are not verified. Check the packaging before use.')}</p>
+          </article>
+          <article className="rounded-sm border border-[#e8ddcf] bg-[#f8f4ed] p-4 dark:border-[#51483d] dark:bg-[#29251f]">
+            <span className="mb-3 inline-flex size-9 items-center justify-center rounded-full bg-white/80 text-[#987b59] dark:bg-black/20"><Info className="size-4" /></span>
+            <h3 className="text-xs font-semibold uppercase tracking-wider">{lang === 'fr' ? '03 · Transparence' : '03 · Product facts'}</h3>
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{lang === 'fr' ? 'Les données non confirmées sont signalées comme telles. Vérifiez toujours l’étiquette du produit.' : 'Unverified details are clearly marked. Always check the product label.'}</p>
+          </article>
         </div>
         <div className="grid gap-8 rounded-sm border border-border bg-card p-5 sm:p-6 md:grid-cols-2">
           <dl className="grid grid-cols-2 gap-x-5 gap-y-6 text-sm">
