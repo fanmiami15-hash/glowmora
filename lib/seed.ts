@@ -49,12 +49,6 @@ export const SEED_CATEGORIES: Category[] = [
     image: '/images/cat-haircare.png',
   },
   {
-    id: 'korean-routine',
-    name: { fr: 'Korean Routine', en: 'Korean Routine' },
-    description: { fr: 'Les soins coréens incontournables pour le visage et les cheveux.', en: 'K-beauty favorites for face and hair care.' },
-    image: 'https://glowbyareum.co.za/cdn/shop/files/SKIN1004_MadagascarCentellaAmpoule55ml_d5da9d7a-5616-482b-839d-48a5c6c663b1.jpg?v=1771788234&width=1445',
-  },
-  {
     id: 'gift-sets',
     name: { fr: 'Pack Cadeaux', en: 'Gift Sets' },
     description: { fr: 'Des coffrets beauté prêts à offrir, pour chaque occasion.', en: 'Gift-ready beauty sets for every occasion.' },
@@ -65,6 +59,12 @@ export const SEED_CATEGORIES: Category[] = [
     name: { fr: 'Bain & Corps', en: 'Bath & Body' },
     description: { fr: 'Rituels de douceur pour le corps.', en: 'Gentle rituals for the body.' },
     image: '/images/cat-body.png',
+  },
+  {
+    id: 'korean-routine',
+    name: { fr: 'Korean Routine', en: 'Korean Routine' },
+    description: { fr: 'Les soins coréens incontournables pour le visage et les cheveux.', en: 'K-beauty favorites for face and hair care.' },
+    image: 'https://glowbyareum.co.za/cdn/shop/files/SKIN1004_MadagascarCentellaAmpoule55ml_d5da9d7a-5616-482b-839d-48a5c6c663b1.jpg?v=1771788234&width=1445',
   },
 ]
 
