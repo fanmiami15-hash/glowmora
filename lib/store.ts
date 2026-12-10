@@ -152,10 +152,8 @@ function loadDB(): DB {
   })
   const savedProductIds = new Set(next.products.map((product) => product.id))
   next.products = [...next.products, ...SEED_PRODUCTS.filter((product) => !savedProductIds.has(product.id))]
-  const demoReviewIds = new Set(SEED_REVIEWS.map((review) => review.id))
-  next.reviews = next.reviews.map((review) => demoReviewIds.has(review.id) ? { ...review, isDemo: true } : review)
-  const savedReviewIds = new Set(next.reviews.map((review) => review.id))
-  next.reviews = [...next.reviews, ...SEED_REVIEWS.filter((review) => !savedReviewIds.has(review.id))]
+  // Replace outdated illustrative reviews on returning visits while preserving every customer-submitted review.
+  next.reviews = [...next.reviews.filter((review) => !review.isDemo), ...SEED_REVIEWS]
   if (!next.users.some((u) => u.role === 'admin')) {
     next.users = [...SEED_USERS, ...next.users]
   }
