@@ -15,6 +15,7 @@ import { getProductFallbackImage, getSecondaryImageCandidates } from '@/lib/prod
 import { addToCart, getDisplayRating, useDB, useHydrated } from '@/lib/store'
 import type { SkinType } from '@/lib/types'
 import { getSkincarePurpose } from '@/lib/skincare-purpose'
+import { getShortProductDescription } from '@/lib/product-copy'
 
 export function ProductDetail({ id }: { id: string }) {
   const { t, l, lang } = useT()
@@ -176,7 +177,7 @@ export function ProductDetail({ id }: { id: string }) {
             {product.oldPrice ? <span className="text-lg text-muted-foreground line-through">{formatPrice(product.oldPrice, lang)}</span> : null}
           </div>
 
-          <p className="mt-6 leading-relaxed text-muted-foreground text-pretty">{l(product.description)}</p>
+          <p className="mt-6 leading-relaxed text-muted-foreground text-pretty">{getShortProductDescription(product, lang)}</p>
 
           <p className="mt-6 text-sm font-medium">
             {soldOut ? (
