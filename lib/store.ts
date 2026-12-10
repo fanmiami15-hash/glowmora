@@ -116,6 +116,11 @@ function loadDB(): DB {
     'cerave-facial-moisturising-lotion-pm',
     'cerave-am-facial-moisturising-lotion-spf-30',
     'cerave-resurfacing-retinol-serum',
+    'kr-skin1004-poremizing-ampoule',
+    'kr-torriden-dive-in-cream',
+    'kr-abib-heartleaf-spot-pad',
+    'kr-cosrx-bha-blackhead-liquid',
+    'kr-moremo-water-treatment',
   ])
   const outdatedCatalogueImages = new Set([
   "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85",
