@@ -143,7 +143,9 @@ const PRODUCT_IMAGE_OVERRIDES: Record<string, string> = {
   'kiehls-avocado-eye': "https://media.sephora.eu/content/dam/digital/pim/published/K/KIEHL/533957/225613-media_swatch.jpg",
   'estee-lauder-night-repair': "https://image-optimizer-reg.production.sephora-asia.net/images/product_images/1_Product_887167485471-Estee-Lauder-Advanced-Night-Repair-Synchronized-Multi-Recovery-Comp_83011875ff56c5dc39892067fb3135b4e3c50b4e_1594109746.png",
   'fenty-hydra-vizor': "https://image-optimizer-reg.production.sephora-asia.net/images/product_images/1_Product_840026647021-Fenty-Skin-Hydra-Vizor-Invisible-Broa_f729d6e3059292836da3c52b0fcee57522574132_1708931223.png",
-  'glow-recipe-guava-serum': "https://www.sephora.com/productimages/sku/s2479228-main-zoom.jpg?imwidth=450"
+  'glow-recipe-guava-serum': "https://www.sephora.com/productimages/sku/s2479228-main-zoom.jpg?imwidth=450",
+  'innisfree-vitc-eye-serum': "https://www.dreamforecast.com/image/main/innisfree/innisfree_500277.jpg",
+  'tatcha-matcha-foam': "https://www.sephora.com/productimages/sku/s2993970-main-zoom.jpg?imwidth=630"
 }
 
 export const SEPHORA_BESTSELLER_PRODUCTS: Product[] = SEPHORA_BESTSELLER_DATA.map((item) => ({
