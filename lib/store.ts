@@ -261,9 +261,15 @@ export function getRating(reviews: Review[], productId: string) {
   return { avg, count: list.length }
 }
 
-export function getDisplayRating(reviews: Review[], productId: string, _fallback = 0) {
-  // Never display generated/demo ratings as genuine customer feedback.
-  return { ...getRating(reviews.filter((review) => !review.isDemo), productId), isSample: false }
+export function getDisplayRating(reviews: Review[], productId: string, fallback = 0) {
+  const verified = getRating(reviews.filter((review) => !review.isDemo), productId)
+  if (verified.count > 0) return { ...verified, isSample: false }
+  const samples = reviews.filter((review) => review.productId === productId && review.isDemo)
+  if (samples.length > 0) {
+    const avg = samples.reduce((sum, review) => sum + review.rating, 0) / samples.length
+    return { avg, count: samples.length, isSample: true }
+  }
+  return { avg: fallback, count: 0, isSample: false }
 }
 
 export const FREE_SHIPPING_THRESHOLD = 50

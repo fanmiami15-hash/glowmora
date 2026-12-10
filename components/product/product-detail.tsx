@@ -65,7 +65,7 @@ export function ProductDetail({ id }: { id: string }) {
   const category = categories.find((c) => c.id === product.categoryId)
   const hasProductDetails = true
   const requiresSkinType = product.categoryId === 'skincare'
-  const { avg, count } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
+  const { avg, count, isSample } = getDisplayRating(reviews, product.id, product.demoRating ?? 0)
   const productName = product.name.toLowerCase()
   const isCleanser = /cleanser|nettoyant|cleansing|gel lavant/.test(productName)
   const complementary = isCleanser ? products.filter((p) => p.id !== product.id && p.brand.toLowerCase() === product.brand.toLowerCase() && /moistur|hydrat|cream|lotion|baume/.test(p.name.toLowerCase())) : []
@@ -195,6 +195,7 @@ export function ProductDetail({ id }: { id: string }) {
                 <span className="font-medium tabular-nums">{avg.toFixed(1)}</span>
                 <span className="text-[10px] uppercase tracking-wider">{t('rating')}</span>
                 <span className="text-muted-foreground">· {t('reviewsCount', { n: count })}</span>
+                {isSample ? <span className="text-[9px] uppercase tracking-wider text-amber-700 dark:text-amber-400">{lang === 'fr' ? 'Avis illustratifs' : 'Sample reviews'}</span> : null}
               </>
             ) : <span className="text-muted-foreground">{t('noReviews')}</span>}
           </a>
@@ -315,9 +316,9 @@ export function ProductDetail({ id }: { id: string }) {
             <span className="block text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Prix</span>
             <span className="block truncate text-lg font-semibold tabular-nums">{formatPrice(product.price, lang)}</span>
           </div>
-          <button type="button" disabled={soldOut || (requiresSkinType && !skinType)} onClick={() => add()} className="inline-flex h-12 min-w-[58%] items-center justify-center gap-2 rounded-sm bg-foreground px-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-background shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-40">
+          <button type="button" disabled={soldOut || (requiresSkinType && !skinType)} onClick={() => add(true)} className="inline-flex h-12 min-w-[58%] items-center justify-center gap-2 rounded-sm bg-foreground px-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-background shadow-sm transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-40">
             <ShoppingBag className="size-4" aria-hidden="true" />
-            {soldOut ? t('outOfStock') : t('addToCart')}
+            {soldOut ? t('outOfStock') : t('buyNow')}
           </button>
         </div>
       </div>

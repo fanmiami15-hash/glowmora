@@ -5,7 +5,7 @@ import { TRENDING_PRODUCTS } from './trending-products'
 import { SEPHORA_BESTSELLER_PRODUCTS } from './sephora-bestsellers'
 import { SEPHORA_FRANCE_PRODUCTS } from './sephora-france-products'
 import { GIFT_PACK_PRODUCTS } from './gift-packs'
-import { TRENDING_REVIEWS } from './trending-reviews'
+import { createDemoReviews } from './demo-reviews'
 
 export const ADMIN_EMAIL = 'admin@gmail.com'
 // SHA-256 of the demo admin password
@@ -354,23 +354,5 @@ export const SEED_PRODUCTS: Product[] = [
   return enriched
 })
 
-const r = (
-  id: string,
-  productId: string,
-  userName: string,
-  rating: number,
-  comment: string,
-  createdAt: string,
-): Review => ({ id, productId, userId: `seed-${userName}`, userName, rating, comment, createdAt, isDemo: true })
 
-const BASE_SEED_REVIEWS: Review[] = [
-  r('r1', 'cerave-hydrating-cleanser', 'Camille', 5, 'Nettoie en douceur sans laisser la peau sèche.', '2026-09-02T10:00:00.000Z'),
-  r('r2', 'la-roche-posay-anthelios-uvmune', 'Sarah', 5, 'Texture légère et protection facile à appliquer.', '2026-09-20T10:00:00.000Z'),
-  r('r3', 'chanel-coco-mademoiselle-edp', 'Emily', 5, 'Un parfum élégant et reconnaissable.', '2026-10-05T10:00:00.000Z'),
-  r('r4', 'dior-addict-lip-glow-001', 'Inès', 5, 'Une jolie teinte rose naturelle.', '2026-10-30T10:00:00.000Z'),
-  r('r5', 'the-ordinary-niacinamide-zinc', 'Léa', 5, 'Sérum facile à intégrer à ma routine.', '2026-07-14T10:00:00.000Z'),
-  r('r6', 'rare-beauty-soft-pinch-blush', 'Yasmine', 5, 'Très joli rendu et bonne pigmentation.', '2026-08-01T10:00:00.000Z'),
-  ...TRENDING_REVIEWS,
-]
-
-export const SEED_REVIEWS: Review[] = BASE_SEED_REVIEWS
+export const SEED_REVIEWS: Review[] = createDemoReviews(SEED_PRODUCTS)
