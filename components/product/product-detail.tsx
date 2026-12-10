@@ -14,6 +14,7 @@ import { formatPrice, useT } from '@/lib/i18n'
 import { getProductFallbackImage, getSecondaryImageCandidates } from '@/lib/product-images'
 import { addToCart, getDisplayRating, useDB, useHydrated } from '@/lib/store'
 import type { SkinType } from '@/lib/types'
+import { getSkincarePurpose } from '@/lib/skincare-purpose'
 
 export function ProductDetail({ id }: { id: string }) {
   const { t, l, lang } = useT()
@@ -251,62 +252,36 @@ export function ProductDetail({ id }: { id: string }) {
               : 'Product information: origin, skin types and INCI ingredients.'}
           </p>
         </div>
-        <div className="mb-6 grid gap-3 sm:grid-cols-3">
-          <article className="rounded-sm border border-[#e8ddcf] bg-[#f8f4ed] p-4 dark:border-[#51483d] dark:bg-[#29251f]">
+        <div className="mb-6 grid gap-4 sm:grid-cols-[1.2fr_0.8fr]">
+          <article className="rounded-sm border border-[#e8ddcf] bg-[#f8f4ed] p-5 dark:border-[#51483d] dark:bg-[#29251f]">
             <span className="mb-3 inline-flex size-9 items-center justify-center rounded-full bg-white/80 text-[#987b59] dark:bg-black/20"><Sparkles className="size-4" /></span>
-            <h3 className="text-xs font-semibold uppercase tracking-wider">{lang === 'fr' ? '01 · Comprendre le produit' : '01 · Product overview'}</h3>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{l(product.description)}</p>
+            <h3 className="text-xs font-semibold uppercase tracking-wider">{lang === 'fr' ? 'Objectif du soin pour la peau' : 'What this product does for skin'}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#5f5144] dark:text-[#e4d8c9]">{getSkincarePurpose(product, lang)}</p>
           </article>
-          <article className="rounded-sm border border-[#e8ddcf] bg-[#f8f4ed] p-4 dark:border-[#51483d] dark:bg-[#29251f]">
-            <span className="mb-3 inline-flex size-9 items-center justify-center rounded-full bg-white/80 text-[#987b59] dark:bg-black/20"><Droplets className="size-4" /></span>
-            <h3 className="text-xs font-semibold uppercase tracking-wider">{lang === 'fr' ? '02 · Conseils d’utilisation' : '02 · How to use'}</h3>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{product.howToUse ? l(product.howToUse) : (lang === 'fr' ? 'Les instructions propres à cette référence ne sont pas confirmées. Consultez l’emballage avant utilisation.' : 'Directions for this exact item are not verified. Check the packaging before use.')}</p>
-          </article>
-          <article className="rounded-sm border border-[#e8ddcf] bg-[#f8f4ed] p-4 dark:border-[#51483d] dark:bg-[#29251f]">
-            <span className="mb-3 inline-flex size-9 items-center justify-center rounded-full bg-white/80 text-[#987b59] dark:bg-black/20"><Info className="size-4" /></span>
-            <h3 className="text-xs font-semibold uppercase tracking-wider">{lang === 'fr' ? '03 · Transparence' : '03 · Product facts'}</h3>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{lang === 'fr' ? 'Les données non confirmées sont signalées comme telles. Vérifiez toujours l’étiquette du produit.' : 'Unverified details are clearly marked. Always check the product label.'}</p>
-          </article>
+          {product.howToUse ? (
+            <article className="rounded-sm border border-border bg-card p-5">
+              <span className="mb-3 inline-flex size-9 items-center justify-center rounded-full bg-muted text-muted-foreground"><Droplets className="size-4" /></span>
+              <h3 className="text-xs font-semibold uppercase tracking-wider">{lang === 'fr' ? 'Comment l’utiliser' : 'How to use'}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{l(product.howToUse)}</p>
+            </article>
+          ) : null}
         </div>
         <div className="grid gap-8 rounded-sm border border-border bg-card p-5 sm:p-6 md:grid-cols-2">
           <dl className="grid grid-cols-2 gap-x-5 gap-y-6 text-sm">
-            <div>
-              <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Format' : 'Size'}</dt>
-              <dd className="mt-1 font-medium">{product.size || inferredSize || (lang === 'fr' ? 'Non indiqué' : 'Not specified')}</dd>
-            </div>
-            <div>
-              <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Pays d’origine' : 'Country of origin'}</dt>
-              <dd className="mt-1 font-medium">{product.countryOfOrigin || (lang === 'fr' ? 'Non communiqué' : 'Not provided')}</dd>
-            </div>
-            <div>
-              <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Catégorie' : 'Category'}</dt>
-              <dd className="mt-1 font-medium">{category ? l(category.name) : (lang === 'fr' ? 'Beauté' : 'Beauty')}</dd>
-            </div>
-            <div className="col-span-2">
-              <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Types de peau' : 'Skin types'}</dt>
-              <dd className="mt-2 flex flex-wrap gap-2">
-                {(product.skinTypes ?? []).length ? product.skinTypes!.map((type) => <span key={type} className="border border-border bg-muted/50 px-3 py-1.5 text-xs">{({ oily: lang === 'fr' ? 'Grasse' : 'Oily', dry: lang === 'fr' ? 'Sèche' : 'Dry', sensitive: lang === 'fr' ? 'Sensible' : 'Sensitive', combination: lang === 'fr' ? 'Mixte' : 'Combination' })[type]}</span>) : <span className="text-muted-foreground">{lang === 'fr' ? 'Non précisés' : 'Not specified'}</span>}
-              </dd>
-            </div>
+            {product.size || inferredSize ? <div><dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Format' : 'Size'}</dt><dd className="mt-1 font-medium">{product.size || inferredSize}</dd></div> : null}
+            {product.countryOfOrigin ? <div><dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Pays d’origine' : 'Country of origin'}</dt><dd className="mt-1 font-medium">{product.countryOfOrigin}</dd></div> : null}
+            <div><dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Catégorie' : 'Category'}</dt><dd className="mt-1 font-medium">{category ? l(category.name) : (lang === 'fr' ? 'Beauté' : 'Beauty')}</dd></div>
+            {product.skinTypes?.length ? <div className="col-span-2"><dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Types de peau' : 'Skin types'}</dt><dd className="mt-2 flex flex-wrap gap-2">{product.skinTypes.map((type) => <span key={type} className="border border-border bg-muted/50 px-3 py-1.5 text-xs">{({ oily: lang === 'fr' ? 'Grasse' : 'Oily', dry: lang === 'fr' ? 'Sèche' : 'Dry', sensitive: lang === 'fr' ? 'Sensible' : 'Sensitive', combination: lang === 'fr' ? 'Mixte' : 'Combination' })[type]}</span>)}</dd></div> : null}
           </dl>
-          <div>
-            <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Conseils d’utilisation' : 'How to use'}</h3>
-            <p className="mt-2 text-sm leading-relaxed">
-              {product.howToUse ? l(product.howToUse) : (lang === 'fr' ? 'Les conseils spécifiques à cette référence ne sont pas encore confirmés. Suivez les instructions figurant sur l’emballage.' : 'Product-specific directions have not yet been verified. Follow the instructions on the packaging.')}
-            </p>
-          </div>
+          {product.howToUse ? <div><h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{lang === 'fr' ? 'Conseils d’utilisation' : 'How to use'}</h3><p className="mt-2 text-sm leading-relaxed">{l(product.howToUse)}</p></div> : null}
         </div>
-        <details className="mt-5 rounded-sm border border-border px-5 py-4">
-          <summary className="cursor-pointer text-xs font-semibold uppercase tracking-[0.16em]">{lang === 'fr' ? 'Liste des ingrédients (INCI)' : 'Ingredients (INCI)'}</summary>
-          {product.ingredientsINCI ? (
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">{product.ingredientsINCI}</p>
-          ) : (
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              {lang === 'fr' ? 'La liste INCI exacte n’est pas encore disponible pour cette référence. Pour éviter toute information incorrecte, consultez la liste imprimée sur l’emballage ou la fiche officielle de la marque.' : 'The exact INCI list is not yet available for this item. To avoid incorrect information, check the packaging or the brand’s official product page.'}
-            </p>
-          )}
-          {product.ingredientsNote ? <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{l(product.ingredientsNote)}</p> : null}
-        </details>
+        {product.ingredientsINCI ? (
+          <details className="mt-5 rounded-sm border border-border px-5 py-4">
+            <summary className="cursor-pointer text-xs font-semibold uppercase tracking-[0.16em]">{lang === 'fr' ? 'Liste des ingrédients (INCI)' : 'Ingredients (INCI)'}</summary>
+            <p className="mt-4 break-words text-sm leading-7 text-muted-foreground">{product.ingredientsINCI}</p>
+            {product.ingredientsNote ? <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{l(product.ingredientsNote)}</p> : null}
+          </details>
+        ) : null}
       </section>
       ) : null}
 
