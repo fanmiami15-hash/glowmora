@@ -13,7 +13,7 @@ import { ProductImage } from '@/components/product/product-image'
 import { formatPrice, useT } from '@/lib/i18n'
 import { getProductFallbackImage, getSecondaryImageCandidates } from '@/lib/product-images'
 import { addToCart, getDisplayRating, useDB, useHydrated } from '@/lib/store'
-import type { SkinType } from '@/lib/types'
+import type { Product, ProductGalleryImage, SkinType } from '@/lib/types'
 import { getSkincarePurpose } from '@/lib/skincare-purpose'
 import { getShortProductDescription } from '@/lib/product-copy'
 
@@ -27,6 +27,41 @@ export function ProductDetail({ id }: { id: string }) {
   const [deliveryWindow, setDeliveryWindow] = useState('')
   const [skinType, setSkinType] = useState<SkinType | ''>('')
   const [isWishlisted, setIsWishlisted] = useState(false)
+  const [databaseProduct, setDatabaseProduct] = useState<Product | null>(null)
+
+  useEffect(() => {
+    let active = true
+    fetch(`/api/catalog/products?id=${encodeURIComponent(id)}`, { cache: 'no-store' })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Product lookup failed')
+        return response.json()
+      })
+      .then((rows: Array<Record<string, unknown>>) => {
+        const row = Array.isArray(rows) ? rows[0] : null
+        if (!active || !row) return
+        const description = (row.description && typeof row.description === 'object' ? row.description : {}) as { fr?: string; en?: string }
+        const gallery = Array.isArray(row.gallery_images) ? row.gallery_images : []
+        const galleryImages: ProductGalleryImage[] = gallery.map((item, index) => {
+          if (typeof item === 'string') return { src: item, alt: { fr: String(row.name || ''), en: String(row.name || '') }, label: { fr: `Image ${index + 3}`, en: `Image ${index + 3}` } }
+          const image = item as Record<string, unknown>
+          return { src: String(image.src || ''), alt: (image.alt as ProductGalleryImage['alt']) || { fr: String(row.name || ''), en: String(row.name || '') }, label: (image.label as ProductGalleryImage['label']) || { fr: 'Détail', en: 'Detail' } }
+        }).filter((image) => image.src)
+        setDatabaseProduct({
+          id: String(row.id), name: String(row.name || ''), brand: String(row.brand || ''), categoryId: String(row.category_id || ''),
+          subCategory: row.sub_category === 'skincare' || row.sub_category === 'haircare' ? row.sub_category : undefined,
+          price: Number(row.price || 0), oldPrice: row.old_price == null ? undefined : Number(row.old_price),
+          description: { fr: String(description.fr || ''), en: String(description.en || description.fr || '') },
+          image: String(row.image || '/placeholder.svg'), secondaryImage: row.secondary_image ? String(row.secondary_image) : undefined,
+          galleryImages, ingredientsINCI: row.ingredients_inci ? String(row.ingredients_inci) : undefined,
+          ingredientsNote: row.ingredients_note as Product['ingredientsNote'], skinTypes: Array.isArray(row.skin_types) ? row.skin_types as Product['skinTypes'] : [],
+          size: row.size ? String(row.size) : undefined, countryOfOrigin: row.country_of_origin ? String(row.country_of_origin) : undefined,
+          howToUse: row.how_to_use as Product['howToUse'], stock: Number(row.stock || 0), isNew: Boolean(row.is_new), isBestseller: Boolean(row.is_bestseller),
+          createdAt: String(row.created_at || new Date(0).toISOString()),
+        })
+      })
+      .catch(() => {})
+    return () => { active = false }
+  }, [id])
 
   useEffect(() => {
     try {
@@ -56,7 +91,7 @@ export function ProductDetail({ id }: { id: string }) {
     setDeliveryWindow(formatter.format(addBusinessDays(new Date(), days[0])) + ' – ' + formatter.format(addBusinessDays(new Date(), days[1])))
   }, [countryName, countryCode, lang])
 
-  const product = products.find((p) => p.id === id)
+  const product = products.find((p) => p.id === id) ?? databaseProduct
   if (!product) {
     if (!hydrated) return <PageLoading />
     return <PageMessage title={t('productNotFound')} href="/shop" cta={t('backToShop')} />
