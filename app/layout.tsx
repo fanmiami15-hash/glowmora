@@ -2,9 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
 import { Providers } from '@/components/providers'
-import { SiteHeader } from '@/components/site-header'
-import { SiteFooter } from '@/components/site-footer'
-import { MobileBottomNav } from '@/components/mobile-bottom-nav'
+import { SiteChrome } from '@/components/site-chrome'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -60,10 +58,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="fr" suppressHydrationWarning className={`${inter.variable} ${playfair.variable}`}>
       <body className="flex min-h-dvh flex-col pb-20 antialiased md:pb-0">
         <Providers>
-          <SiteHeader />
+          <SiteChrome />
           <main className="flex-1">{children}</main>
-          <SiteFooter />
-          <MobileBottomNav />
         </Providers>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
