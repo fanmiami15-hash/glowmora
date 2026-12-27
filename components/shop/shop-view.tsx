@@ -8,6 +8,7 @@ import { Stars } from '@/components/stars'
 import { useT } from '@/lib/i18n'
 import { getRating, useDB } from '@/lib/store'
 import { cn } from '@/lib/utils'
+import type { Product, ProductGalleryImage } from '@/lib/types'
 
 type Sort = 'featured' | 'price-asc' | 'price-desc' | 'rating' | 'newest'
 const SORTS: Sort[] = ['featured', 'price-asc', 'price-desc', 'rating', 'newest']
@@ -26,7 +27,51 @@ export function ShopView({
   initialSort: string
 }) {
   const { t, l, lang } = useT()
-  const { products, categories, reviews, exchangeRate, currency } = useDB()
+  const { products: localProducts, categories, reviews, exchangeRate, currency } = useDB()
+  const [databaseProducts, setDatabaseProducts] = useState<Product[] | null>(null)
+
+  useEffect(() => {
+    let active = true
+    fetch('/api/catalog/products', { cache: 'no-store' })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Catalogue indisponible')
+        return response.json()
+      })
+      .then((rows: Array<Record<string, unknown>>) => {
+        if (!active || !Array.isArray(rows)) return
+        const mapped = rows.map((row): Product => {
+          const description = (row.description && typeof row.description === 'object' ? row.description : {}) as { fr?: string; en?: string }
+          const gallery = Array.isArray(row.gallery_images) ? row.gallery_images : []
+          const galleryImages: ProductGalleryImage[] = gallery.map((item, index) => {
+            if (typeof item === 'string') return { src: item, alt: { fr: String(row.name || ''), en: String(row.name || '') }, label: { fr: `Image ${index + 3}`, en: `Image ${index + 3}` } }
+            const image = item as Record<string, unknown>
+            return { src: String(image.src || ''), alt: (image.alt as ProductGalleryImage['alt']) || { fr: String(row.name || ''), en: String(row.name || '') }, label: (image.label as ProductGalleryImage['label']) || { fr: 'Détail', en: 'Detail' } }
+          }).filter((image) => image.src)
+          const createdAt = String(row.created_at || new Date(0).toISOString())
+          return {
+            id: String(row.id), name: String(row.name || ''), brand: String(row.brand || ''),
+            categoryId: String(row.category_id || ''), subCategory: row.sub_category === 'skincare' || row.sub_category === 'haircare' ? row.sub_category : undefined,
+            price: Number(row.price || 0), oldPrice: row.old_price == null ? undefined : Number(row.old_price),
+            description: { fr: String(description.fr || ''), en: String(description.en || description.fr || '') },
+            image: String(row.image || '/placeholder.svg'), secondaryImage: row.secondary_image ? String(row.secondary_image) : undefined,
+            galleryImages, ingredientsINCI: row.ingredients_inci ? String(row.ingredients_inci) : undefined,
+            ingredientsNote: row.ingredients_note as Product['ingredientsNote'], skinTypes: Array.isArray(row.skin_types) ? row.skin_types as Product['skinTypes'] : [],
+            size: row.size ? String(row.size) : undefined, countryOfOrigin: row.country_of_origin ? String(row.country_of_origin) : undefined,
+            howToUse: row.how_to_use as Product['howToUse'], stock: Number(row.stock || 0),
+            isNew: Boolean(row.is_new), isBestseller: Boolean(row.is_bestseller), createdAt,
+          }
+        }).filter((product) => product.id && product.name)
+        const byId = new Map(localProducts.map((product) => [product.id, product]))
+        for (const product of mapped) byId.set(product.id, product)
+        setDatabaseProducts([...byId.values()])
+      })
+      .catch(() => {
+        if (active) setDatabaseProducts(localProducts)
+      })
+    return () => { active = false }
+  }, [localProducts])
+
+  const products = databaseProducts ?? localProducts
   const [query, setQuery] = useState(initialQuery)
   const [cats, setCats] = useState<string[]>(initialCategory ? [initialCategory] : [])
   const [brands, setBrands] = useState<string[]>(initialBrand ? [initialBrand] : [])
