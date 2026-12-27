@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
-export async function GET() {
+export async function GET(request: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, '')
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
   if (!url || !key) {
@@ -11,8 +11,12 @@ export async function GET() {
   }
 
   try {
+    const productId = new URL(request.url).searchParams.get('id')
+    const query = productId
+      ? `?select=*&id=eq.${encodeURIComponent(productId)}&limit=1`
+      : '?select=*&order=created_at.desc'
     const response = await fetch(
-      `${url}/rest/v1/products?select=*&order=created_at.desc`,
+      `${url}/rest/v1/products${query}`,
       { headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: 'no-store' },
     )
     const body = await response.text()
