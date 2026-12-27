@@ -191,7 +191,7 @@ returns void
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $func$
 begin
   if not (select public.is_admin()) then
     raise exception 'admin access required' using errcode = '42501';
@@ -201,7 +201,7 @@ begin
   end if;
   delete from auth.users where id = target_user_id;
 end;
-$;
+$func$;
 
 grant execute on function public.is_admin() to anon, authenticated;
 grant execute on function public.admin_delete_user(uuid) to authenticated;
