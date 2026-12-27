@@ -1,86 +1,117 @@
 'use client'
 
-import { useState } from 'react'
-import { BarChart3, FolderTree, MessageSquare, Package, RotateCcw, ShoppingCart } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { Activity, Boxes, CircleDollarSign, ClipboardList, LogOut, Package, ShieldCheck, ShoppingBag, Users } from 'lucide-react'
 import { toast } from 'sonner'
-import { PageLoading, PageMessage } from '@/components/page-state'
-import { AdminCategories } from '@/components/admin/admin-categories'
-import { AdminDashboard } from '@/components/admin/admin-dashboard'
-import { AdminOrders } from '@/components/admin/admin-orders'
-import { AdminProducts } from '@/components/admin/admin-products'
-import { AdminReviews } from '@/components/admin/admin-reviews'
-import { useT, type TKey } from '@/lib/i18n'
-import { getCurrentUser, resetDemoData, useDB, useHydrated } from '@/lib/store'
-import { cn } from '@/lib/utils'
+import { getMyProfile, supabaseLogout, supabaseRequest, type Profile } from '@/lib/supabase-browser'
 
-const TABS: { id: string; label: TKey; icon: typeof BarChart3 }[] = [
-  { id: 'dashboard', label: 'dashboard', icon: BarChart3 },
-  { id: 'products', label: 'products', icon: Package },
-  { id: 'categories', label: 'categories', icon: FolderTree },
-  { id: 'orders', label: 'orders', icon: ShoppingCart },
-  { id: 'reviews', label: 'reviews', icon: MessageSquare },
-]
+type ProductRow = { id: string; name: string; brand: string; price: number; stock: number; image: string; category_id: string | null }
+type OrderRow = { id: string; invoice_number: string; customer_name: string; customer_email: string; total: number; status: string; created_at: string }
+type Stats = { profiles: Profile[]; products: ProductRow[]; orders: OrderRow[] }
+
+const money = (value: number) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(Number(value || 0))
+const date = (value: string) => new Date(value).toLocaleDateString('fr-FR')
 
 export function AdminView() {
-  const { t } = useT()
-  const hydrated = useHydrated()
-  const db = useDB()
-  const user = getCurrentUser(db)
-  const [tab, setTab] = useState('dashboard')
+  const router = useRouter()
+  const [profile, setProfile] = useState<Profile | null>(null)
+  const [data, setData] = useState<Stats>({ profiles: [], products: [], orders: [] })
+  const [tab, setTab] = useState('overview')
+  const [loading, setLoading] = useState(true)
+  const [busy, setBusy] = useState(false)
+  const [productDraft, setProductDraft] = useState({ id: '', name: '', brand: '', price: '', stock: '', image: '' })
 
-  if (!hydrated) return <PageLoading />
-  if (!user || user.role !== 'admin') {
-    return <PageMessage title={t('accessDenied')} text={t('accessDeniedHint')} href="/login?redirect=/admin" cta={t('login')} />
+  async function refresh() {
+    setLoading(true)
+    try {
+      const me = await getMyProfile()
+      if (!me || me.role !== 'admin') { setProfile(null); return }
+      setProfile(me)
+      const [profiles, products, orders] = await Promise.all([
+        supabaseRequest<Profile[]>('profiles?select=id,email,full_name,role,created_at&order=created_at.desc'),
+        supabaseRequest<ProductRow[]>('products?select=id,name,brand,price,stock,image,category_id&order=created_at.desc'),
+        supabaseRequest<OrderRow[]>('orders?select=id,invoice_number,customer_name,customer_email,total,status,created_at&order=created_at.desc'),
+      ])
+      setData({ profiles, products, orders })
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Erreur de connexion Supabase')
+    } finally { setLoading(false) }
   }
 
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-10 md:px-6">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">{user.email}</p>
-          <h1 className="mt-2 font-serif text-4xl">{t('adminTitle')}</h1>
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            if (window.confirm(t('resetConfirm'))) {
-              resetDemoData()
-              toast.success(t('saved'))
-            }
-          }}
-          className="inline-flex h-10 items-center gap-2 border px-4 text-xs font-semibold uppercase tracking-widest hover:bg-muted"
-        >
-          <RotateCcw className="size-4" aria-hidden="true" /> {t('resetData')}
-        </button>
-      </div>
+  useEffect(() => { void refresh() }, [])
 
-      <div role="tablist" aria-label={t('adminTitle')} className="mb-8 flex gap-1 overflow-x-auto border-b">
-        {TABS.map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            role="tab"
-            id={`tab-${id}`}
-            aria-selected={tab === id}
-            aria-controls={`panel-${id}`}
-            onClick={() => setTab(id)}
-            className={cn(
-              '-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium transition-colors',
-              tab === id ? 'border-foreground text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
-            )}
-          >
-            <Icon className="size-4" aria-hidden="true" />
-            {t(label)}
-          </button>
-        ))}
-      </div>
+  const revenue = useMemo(() => data.orders.filter(o => o.status !== 'cancelled').reduce((sum, o) => sum + Number(o.total || 0), 0), [data.orders])
+  const pending = data.orders.filter(o => ['paid', 'processing'].includes(o.status)).length
+  const lowStock = data.products.filter(p => Number(p.stock) < 10).length
 
-      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="animate-in fade-in duration-300">
-        {tab === 'dashboard' && <AdminDashboard />}
-        {tab === 'products' && <AdminProducts />}
-        {tab === 'categories' && <AdminCategories />}
-        {tab === 'orders' && <AdminOrders />}
-        {tab === 'reviews' && <AdminReviews />}
-      </div>
+  async function saveProduct(event: React.FormEvent) {
+    event.preventDefault()
+    if (!productDraft.name.trim() || !productDraft.brand.trim()) return toast.error('Nom et marque obligatoires.')
+    setBusy(true)
+    try {
+      const body = { name: productDraft.name.trim(), brand: productDraft.brand.trim(), price: Number(productDraft.price), stock: Math.max(0, Number(productDraft.stock) || 0), image: productDraft.image }
+      if (productDraft.id) await supabaseRequest(`products?id=eq.${encodeURIComponent(productDraft.id)}`, { method: 'PATCH', body: JSON.stringify(body) })
+      else await supabaseRequest('products', { method: 'POST', body: JSON.stringify({ ...body, id: `admin-${crypto.randomUUID()}` }) })
+      setProductDraft({ id: '', name: '', brand: '', price: '', stock: '', image: '' })
+      await refresh(); toast.success('Produit enregistré.')
+    } catch (error) { toast.error(error instanceof Error ? error.message : 'Erreur') } finally { setBusy(false) }
+  }
+
+  async function deleteProduct(id: string) {
+    if (!window.confirm('Supprimer ce produit ?')) return
+    try { await supabaseRequest(`products?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' }); await refresh(); toast.success('Produit supprimé.') }
+    catch (error) { toast.error(error instanceof Error ? error.message : 'Erreur') }
+  }
+
+  async function changeOrder(id: string, status: string) {
+    try { await supabaseRequest(`orders?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify({ status }) }); await refresh(); toast.success('Commande mise à jour.') }
+    catch (error) { toast.error(error instanceof Error ? error.message : 'Erreur') }
+  }
+
+  async function changeRole(id: string, role: 'admin' | 'customer') {
+    try { await supabaseRequest(`profiles?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify({ role }) }); await refresh(); toast.success('Rôle mis à jour.') }
+    catch (error) { toast.error(error instanceof Error ? error.message : 'Erreur') }
+  }
+
+  async function deleteUser(id: string) {
+    if (!window.confirm('Supprimer ce compte utilisateur ? Cette action est définitive.')) return
+    try { await supabaseRequest('rpc/admin_delete_user', { method: 'POST', body: JSON.stringify({ target_user_id: id }) }); await refresh(); toast.success('Utilisateur supprimé.') }
+    catch (error) { toast.error(error instanceof Error ? error.message : 'Erreur') }
+  }
+
+  if (loading) return <div className="mx-auto max-w-7xl px-6 py-20 text-sm text-muted-foreground">Chargement sécurisé du tableau de bord…</div>
+  if (!profile) return <div className="mx-auto max-w-xl px-6 py-24 text-center"><ShieldCheck className="mx-auto mb-4 size-10 text-muted-foreground"/><h1 className="font-serif text-3xl">Connexion administrateur requise</h1><p className="mt-3 text-sm text-muted-foreground">Connectez-vous avec le compte Supabase autorisé pour accéder à Glowmora Admin.</p><button onClick={() => router.push('/login?redirect=/admin')} className="mt-6 bg-foreground px-6 py-3 text-xs uppercase tracking-widest text-background">Se connecter</button></div>
+
+  const nav = [
+    { id: 'overview', label: 'Vue générale', icon: Activity },
+    { id: 'products', label: 'Produits', icon: Package },
+    { id: 'orders', label: 'Commandes', icon: ShoppingBag },
+    { id: 'users', label: 'Utilisateurs', icon: Users },
+  ]
+
+  return <div className="min-h-[85vh] bg-[#f7f5f0] text-[#29251f]">
+    <div className="mx-auto flex max-w-[1500px] flex-col md:flex-row">
+      <aside className="w-full shrink-0 border-b border-[#e8e2d8] bg-[#24211d] p-5 text-white md:min-h-[85vh] md:w-64 md:border-0">
+        <div className="mb-9"><p className="text-xs uppercase tracking-[.35em] text-[#cbb99d]">Glowmora</p><h2 className="mt-2 font-serif text-2xl">Administration</h2></div>
+        <nav className="flex gap-2 overflow-x-auto md:flex-col">{nav.map(item => { const Icon = item.icon; return <button key={item.id} onClick={() => setTab(item.id)} className={`flex shrink-0 items-center gap-3 px-4 py-3 text-left text-sm transition ${tab === item.id ? 'bg-[#c9b99f] text-[#29251f]' : 'text-white/75 hover:bg-white/10'}`}><Icon className="size-4"/>{item.label}</button> })}</nav>
+        <div className="mt-8 border-t border-white/15 pt-5"><p className="truncate text-xs text-white/70">{profile.email}</p><button onClick={() => { supabaseLogout(); router.push('/login?redirect=/admin') }} className="mt-4 flex items-center gap-2 text-xs uppercase tracking-widest text-white/80"><LogOut className="size-4"/>Déconnexion</button></div>
+      </aside>
+      <main className="min-w-0 flex-1 p-5 md:p-9">
+        <header className="mb-8 flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs uppercase tracking-[.25em] text-[#8b7960]">Espace sécurisé · Supabase</p><h1 className="mt-2 font-serif text-4xl">{nav.find(n => n.id === tab)?.label}</h1></div><button onClick={() => void refresh()} className="border border-[#d8d0c3] bg-white px-4 py-2 text-xs uppercase tracking-widest">Actualiser</button></header>
+        {tab === 'overview' && <>
+          <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[
+            { label: "Chiffre d'affaires", value: money(revenue), icon: CircleDollarSign },
+            { label: 'Commandes', value: data.orders.length, icon: ClipboardList },
+            { label: 'Produits', value: data.products.length, icon: Boxes },
+            { label: 'Clients / admins', value: data.profiles.length, icon: Users },
+          ].map(card => { const Icon = card.icon; return <article key={card.label} className="border border-[#e8e2d8] bg-white p-5"><Icon className="size-5 text-[#9a8566]"/><p className="mt-5 text-2xl font-semibold">{card.value}</p><p className="mt-1 text-xs uppercase tracking-wider text-[#81786d]">{card.label}</p></article> })}</section>
+          <section className="mt-6 grid gap-5 xl:grid-cols-[1.5fr_1fr]"><article className="border border-[#e8e2d8] bg-white p-6"><div className="flex items-center justify-between"><h2 className="font-serif text-xl">Commandes récentes</h2><span className="text-xs text-[#81786d]">{pending} à traiter</span></div><div className="mt-4 overflow-x-auto"><table className="w-full min-w-[520px] text-left text-sm"><thead className="text-xs uppercase text-[#81786d]"><tr><th className="py-3">Référence</th><th>Client</th><th>Total</th><th>Statut</th></tr></thead><tbody className="divide-y divide-[#eee9e1]">{data.orders.slice(0,7).map(o=><tr key={o.id}><td className="py-3">{o.invoice_number}</td><td>{o.customer_name}</td><td>{money(o.total)}</td><td className="capitalize">{o.status}</td></tr>)}</tbody></table>{!data.orders.length && <p className="py-8 text-sm text-[#81786d]">Aucune commande enregistrée.</p>}</div></article><article className="border border-[#e8e2d8] bg-white p-6"><h2 className="font-serif text-xl">État du catalogue</h2><div className="mt-6 space-y-5"><div><div className="flex justify-between text-sm"><span>Stock faible (&lt; 10)</span><strong>{lowStock}</strong></div><div className="mt-2 h-2 bg-[#eee9e1]"><div className="h-full bg-[#b59c79]" style={{width:`${data.products.length ? lowStock/data.products.length*100 : 0}%`}}/></div></div><div><div className="flex justify-between text-sm"><span>Commandes à traiter</span><strong>{pending}</strong></div><div className="mt-2 h-2 bg-[#eee9e1]"><div className="h-full bg-[#b59c79]" style={{width:`${data.orders.length ? pending/data.orders.length*100 : 0}%`}}/></div></div><p className="flex items-center gap-2 text-xs text-[#81786d]"><Activity className="size-4"/>Données chargées depuis la base Supabase.</p></div></article></section>
+        </>}
+        {tab === 'products' && <section className="border border-[#e8e2d8] bg-white p-5"><h2 className="font-serif text-xl">Gestion des produits</h2><form onSubmit={saveProduct} className="mt-5 grid gap-3 md:grid-cols-6"><input className="border p-3 text-sm md:col-span-2" placeholder="Nom du produit" value={productDraft.name} onChange={e=>setProductDraft(v=>({...v,name:e.target.value}))}/><input className="border p-3 text-sm" placeholder="Marque" value={productDraft.brand} onChange={e=>setProductDraft(v=>({...v,brand:e.target.value}))}/><input className="border p-3 text-sm" type="number" min="0" step=".01" placeholder="Prix (€)" value={productDraft.price} onChange={e=>setProductDraft(v=>({...v,price:e.target.value}))}/><input className="border p-3 text-sm" type="number" min="0" placeholder="Stock" value={productDraft.stock} onChange={e=>setProductDraft(v=>({...v,stock:e.target.value}))}/><button disabled={busy} className="bg-[#29251f] px-4 py-3 text-xs uppercase tracking-widest text-white disabled:opacity-50">Enregistrer</button><input className="border p-3 text-sm md:col-span-6" placeholder="URL de l'image principale" value={productDraft.image} onChange={e=>setProductDraft(v=>({...v,image:e.target.value}))}/></form><div className="mt-6 overflow-x-auto"><table className="w-full min-w-[650px] text-left text-sm"><thead className="text-xs uppercase text-[#81786d]"><tr><th className="py-3">Produit</th><th>Marque</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead><tbody className="divide-y divide-[#eee9e1]">{data.products.map(p=><tr key={p.id}><td className="py-3">{p.name}</td><td>{p.brand}</td><td>{money(p.price)}</td><td>{p.stock}</td><td className="space-x-3"><button className="underline" onClick={()=>setProductDraft({id:p.id,name:p.name,brand:p.brand,price:String(p.price),stock:String(p.stock),image:p.image||''})}>Modifier</button><button className="text-red-700 underline" onClick={()=>void deleteProduct(p.id)}>Supprimer</button></td></tr>)}</tbody></table></div></section>}
+        {tab === 'orders' && <section className="overflow-x-auto border border-[#e8e2d8] bg-white p-5"><h2 className="font-serif text-xl">Gestion des commandes</h2><table className="mt-5 w-full min-w-[700px] text-left text-sm"><thead className="text-xs uppercase text-[#81786d]"><tr><th className="py-3">Référence</th><th>Client</th><th>Email</th><th>Total</th><th>Date</th><th>Statut</th></tr></thead><tbody className="divide-y divide-[#eee9e1]">{data.orders.map(o=><tr key={o.id}><td className="py-3">{o.invoice_number}</td><td>{o.customer_name}</td><td>{o.customer_email}</td><td>{money(o.total)}</td><td>{date(o.created_at)}</td><td><select className="border p-2" value={o.status} onChange={e=>void changeOrder(o.id,e.target.value)}>{['paid','processing','shipped','delivered','cancelled'].map(s=><option key={s} value={s}>{s}</option>)}</select></td></tr>)}</tbody></table></section>}
+        {tab === 'users' && <section className="overflow-x-auto border border-[#e8e2d8] bg-white p-5"><h2 className="font-serif text-xl">Gestion des utilisateurs</h2><p className="mt-2 text-xs text-[#81786d]">Les comptes Auth sont gérés de façon sécurisée. Ici, vous gérez leur rôle et leur suppression.</p><table className="mt-5 w-full min-w-[650px] text-left text-sm"><thead className="text-xs uppercase text-[#81786d]"><tr><th className="py-3">Nom</th><th>Email</th><th>Rôle</th><th>Actions</th></tr></thead><tbody className="divide-y divide-[#eee9e1]">{data.profiles.map(p=><tr key={p.id}><td className="py-3">{p.full_name || '—'}</td><td>{p.email}</td><td><select className="border p-2" value={p.role} onChange={e=>void changeRole(p.id,e.target.value as 'admin'|'customer')} disabled={p.id===profile.id}>{['customer','admin'].map(r=><option key={r} value={r}>{r}</option>)}</select></td><td><button className="text-red-700 underline" disabled={p.id===profile.id} onClick={()=>void deleteUser(p.id)}>Supprimer</button></td></tr>)}</tbody></table></section>}
+      </main>
     </div>
-  )
+  </div>
 }
