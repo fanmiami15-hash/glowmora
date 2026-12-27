@@ -164,6 +164,11 @@ create policy "Read order items with order access" on public.order_items
     exists (select 1 from public.orders o where o.id = order_id
       and (o.user_id = (select auth.uid()) or (select public.is_admin())))
   );
+drop policy if exists "Customers add items to own orders" on public.order_items;
+create policy "Customers add items to own orders" on public.order_items
+  for insert to authenticated with check (
+    exists (select 1 from public.orders o where o.id = order_id and o.user_id = (select auth.uid()))
+  );
 drop policy if exists "Admins manage order items" on public.order_items;
 create policy "Admins manage order items" on public.order_items
   for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
@@ -181,7 +186,25 @@ create policy "Admins manage reviews" on public.reviews
 grant usage on schema public to anon, authenticated;
 grant select on public.categories, public.products, public.reviews to anon, authenticated;
 grant select, insert, update, delete on public.profiles, public.categories, public.products, public.orders, public.order_items, public.reviews to authenticated;
+create or replace function public.admin_delete_user(target_user_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  if not (select public.is_admin()) then
+    raise exception 'admin access required' using errcode = '42501';
+  end if;
+  if target_user_id = (select auth.uid()) then
+    raise exception 'cannot delete the currently signed-in administrator';
+  end if;
+  delete from auth.users where id = target_user_id;
+end;
+$;
+
 grant execute on function public.is_admin() to anon, authenticated;
+grant execute on function public.admin_delete_user(uuid) to authenticated;
 
 -- IMPORTANT: promote the first administrator manually after creating that account:
 -- update public.profiles set role = 'admin' where email = 'YOUR_LOGIN_EMAIL';
