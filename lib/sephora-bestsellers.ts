@@ -2,7 +2,9 @@ import type { Product } from './types'
 
 // Curated from Sephora bestseller and popular-category listings.
 // Every image uses a distinct Sephora product SKU image.
-const SEPHORA_BESTSELLER_DATA = [
+type BestsellerItem = { id: string; name: string; brand: string; categoryId: string; price: number; sku: number; secondaryImage?: string };
+
+const SEPHORA_BESTSELLER_DATA: BestsellerItem[] = [
   { id: "huda-easy-bake-powder", name: "Easy Bake Loose Baking & Setting Powder", brand: "HUDA BEAUTY", categoryId: "makeup", price: 36, sku: 2881845 },
   { id: "ct-airbrush-setting-spray", name: "Airbrush Flawless Setting Spray", brand: "Charlotte Tilbury", categoryId: "makeup", price: 35, sku: 2891372 },
   { id: "sephora-fluff-fix-brow-wax", name: "Fluff & Fix 12HR Brow Wax", brand: "SEPHORA COLLECTION", categoryId: "makeup", price: 15, sku: 2761575 },
