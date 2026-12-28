@@ -89,7 +89,14 @@ export async function POST(request: Request) {
       `${supabaseUrl}/rest/v1/products?select=id,name,brand,price,stock&id=in.(${productQuery})`,
       { headers, cache: 'no-store' },
     )
-    if (!productsResponse.ok) return jsonError('Impossible de vérifier les produits dans Supabase.', 502)
+    if (!productsResponse.ok) {
+      const details = await productsResponse.text()
+      console.error('Supabase product verification failed', {
+        status: productsResponse.status,
+        body: details.slice(0, 500),
+      })
+      return jsonError('Impossible de vérifier les produits dans Supabase.', 502)
+    }
     const products = await productsResponse.json() as { id: string; name: string; brand: string; price: number; stock: number }[]
     if (products.length !== ids.length) return jsonError('Un ou plusieurs produits ne sont plus disponibles.', 409)
 
