@@ -30,6 +30,23 @@ export async function supabaseLogin(email: string, password: string) {
   return data.user as SupabaseUser
 }
 
+export async function supabaseRegister(fullName: string, email: string, password: string) {
+  const { url, key } = config()
+  const response = await fetch(`${url}/auth/v1/signup`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: key },
+    body: JSON.stringify({
+      email: email.trim().toLowerCase(),
+      password,
+      data: { full_name: fullName.trim() },
+    }),
+  })
+  const data = await response.json()
+  if (!response.ok) throw new Error(data.msg || data.message || data.error_description || 'Création du compte impossible.')
+  if (data.access_token) localStorage.setItem(TOKEN_KEY, data.access_token)
+  return { user: data.user as SupabaseUser | undefined, session: Boolean(data.access_token) }
+}
+
 export function supabaseLogout() {
   if (typeof window !== 'undefined') localStorage.removeItem(TOKEN_KEY)
 }
