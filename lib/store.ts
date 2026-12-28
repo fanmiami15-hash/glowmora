@@ -383,7 +383,7 @@ export function addReview(productId: string, rating: number, comment: string) {
     const review: Review = {
       id: uid('rev'),
       productId,
-      userId: user?.id ?? `guest:${shippingInfo.email.trim().toLowerCase()}`,
+      userId: user.id,
       userName: user.name,
       rating: Math.max(1, Math.min(5, Math.round(rating))),
       comment: comment.trim().slice(0, 1000),
