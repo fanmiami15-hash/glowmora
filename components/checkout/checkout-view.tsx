@@ -60,7 +60,7 @@ export function CheckoutView() {
   const validate = () => {
     const next: Errors = {}
     for (const field of SHIPPING_FIELDS) {
-      if (!form[field.key].trim()) next[field.key] = 'requiredField'
+      if (!(form[field.key] ?? '').trim()) next[field.key] = 'requiredField'
     }
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = 'invalidEmail'
     setErrors(next)

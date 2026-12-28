@@ -32,7 +32,7 @@ export async function downloadInvoice(order: Order, lang: Lang) {
   doc.text(`${t('invoiceNumber')}: ${order.invoiceNumber}`, right, y, { align: 'right' })
   doc.text(`${t('date')}: ${new Date(order.createdAt).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB')}`, right, y + 5, { align: 'right' })
   doc.text(`${t('orderNumber')}: ${order.id}`, right, y + 10, { align: 'right' })
-  doc.text(`${t('status')}: ${t(`status_${order.status}`)}`, right, y + 15, { align: 'right' })
+  doc.text(`${t('status')}: ${t((`status_${order.status}`) as Parameters<typeof translate>[1])}`, right, y + 15, { align: 'right' })
 
   doc.text('Sephora Beauté', left, y)
   doc.text('75008 Paris, France', left, y + 5)

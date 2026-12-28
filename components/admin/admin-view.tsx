@@ -7,7 +7,7 @@ import { toast } from 'sonner'
 import { getAccessToken, getMyProfile, supabaseLogout, supabaseRequest, type Profile } from '@/lib/supabase-browser'
 import { useDB } from '@/lib/store'
 
-type ProductRow = { id: string; name: unknown; brand: unknown; price: number; stock: number; image: string; secondary_image?: string | null; gallery_images?: Array<string | { src?: string }>; category_id: string | null }
+type ProductRow = { id: string; name: string; brand: string; price: number; stock: number; image: string; secondary_image?: string | null; gallery_images?: Array<string | { src?: string }>; category_id: string | null }
 type CategoryRow = { id: string; name: unknown }
 
 // Supabase may return translated fields as { en, fr }; React cannot render that object directly.
