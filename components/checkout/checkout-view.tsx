@@ -7,21 +7,12 @@ import { toast } from 'sonner'
 import { OrderSummary } from '@/components/cart/order-summary'
 import { Field, Input } from '@/components/field'
 import { PageLoading, PageMessage } from '@/components/page-state'
-import {
-  DECLINED_TEST_CARD,
-  cardBrand,
-  digitsOnly,
-  expiryValid,
-  formatCardNumber,
-  formatExpiry,
-  luhnValid,
-} from '@/lib/card'
 import { formatPrice, useT, type TKey } from '@/lib/i18n'
-import { getCartTotals, getCurrentUser, placeOrder, useDB, useHydrated } from '@/lib/store'
+import { getCartTotals, getCurrentUser, useDB, useHydrated } from '@/lib/store'
+import { getAccessToken } from '@/lib/supabase-browser'
 import type { ShippingInfo } from '@/lib/types'
 
-type FormState = ShippingInfo & { cardNumber: string; cardName: string; expiry: string; cvc: string }
-type Errors = Partial<Record<keyof FormState, TKey>>
+type Errors = Partial<Record<keyof ShippingInfo, TKey>>
 
 const SHIPPING_FIELDS: { key: keyof ShippingInfo; label: TKey; type?: string; autoComplete: string; wide?: boolean }[] = [
   { key: 'fullName', label: 'fullName', autoComplete: 'name', wide: true },
@@ -42,7 +33,7 @@ export function CheckoutView() {
   const { lines, subtotal, shipping, total } = getCartTotals(db)
 
   const countryTouched = useRef(false)
-  const [form, setForm] = useState<FormState>(() => ({
+  const [form, setForm] = useState<ShippingInfo>({
     fullName: user?.name ?? '',
     email: user?.email ?? '',
     phone: '',
@@ -50,15 +41,10 @@ export function CheckoutView() {
     city: '',
     postalCode: '',
     country: db.countryName || 'France',
-    cardNumber: '',
-    cardName: user?.name ?? '',
-    expiry: '',
-    cvc: '',
-  }))
+  })
   useEffect(() => {
     if (!countryTouched.current) setForm((current) => ({ ...current, country: db.countryName || current.country }))
   }, [db.countryName])
-
 
   const [errors, setErrors] = useState<Errors>({})
   const [processing, setProcessing] = useState(false)
@@ -68,44 +54,50 @@ export function CheckoutView() {
     return <PageMessage title={t('cartEmpty')} text={t('cartEmptyHint')} href="/shop" cta={t('continueShopping')} />
   }
 
-  const set = (key: keyof FormState, value: string) => {
-    setForm((f) => ({ ...f, [key]: value }))
-    if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }))
+  const set = (key: keyof ShippingInfo, value: string) => {
+    setForm((current) => ({ ...current, [key]: value }))
+    if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }))
   }
 
   const validate = () => {
     const next: Errors = {}
-    for (const f of SHIPPING_FIELDS) if (!form[f.key].trim()) next[f.key] = 'requiredField'
+    for (const field of SHIPPING_FIELDS) {
+      if (!form[field.key].trim()) next[field.key] = 'requiredField'
+    }
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) next.email = 'invalidEmail'
-    if (!form.cardName.trim()) next.cardName = 'requiredField'
-    if (!luhnValid(form.cardNumber)) next.cardNumber = 'invalidCard'
-    if (!expiryValid(form.expiry)) next.expiry = 'invalidExpiry'
-    if (!/^\d{3,4}$/.test(form.cvc)) next.cvc = 'invalidCvc'
     setErrors(next)
     return Object.keys(next).length === 0
   }
 
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault()
     if (processing || !validate()) return
     setProcessing(true)
-    await new Promise((r) => setTimeout(r, 1800))
-    if (digitsOnly(form.cardNumber) === DECLINED_TEST_CARD) {
+    try {
+      const token = getAccessToken()
+      const response = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          shippingInfo: form,
+          items: lines.map(({ product, quantity }) => ({ productId: product.id, quantity })),
+        }),
+      })
+      const result = await response.json()
+      if (!response.ok || !result.url) {
+        throw new Error(result.error || 'Impossible de démarrer le paiement.')
+      }
+      window.location.assign(result.url)
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Le paiement est momentanément indisponible.')
       setProcessing(false)
-      toast.error(t('paymentDeclined'))
-      return
     }
-    const { cardNumber, cardName: _n, expiry: _e, cvc: _c, ...shippingInfo }: FormState = form
-    const order = placeOrder(shippingInfo, { brand: cardBrand(cardNumber), last4: digitsOnly(cardNumber).slice(-4) })
-    if (!order) {
-      setProcessing(false)
-      return
-    }
-    toast.success(t('paymentSuccess'))
-    router.push(`/order/${order.id}?success=1`)
   }
 
-  const inputProps = (key: keyof FormState) => ({
+  const inputProps = (key: keyof ShippingInfo) => ({
     id: `co-${key}`,
     value: form[key],
     'aria-invalid': Boolean(errors[key]),
@@ -115,9 +107,15 @@ export function CheckoutView() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-14">
       <h1 className="mb-3 font-serif text-4xl md:text-5xl">{t('checkoutTitle')}</h1>
-      <p className="mb-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t('currencyNotice')}</p>
+      <p className="mb-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        {lang === 'fr'
+          ? 'Vos informations de livraison sont enregistrées dans Supabase. Le paiement par carte est effectué sur la page sécurisée de Stripe.'
+          : 'Your shipping details are saved in Supabase. Card payment takes place on Stripe’s secure hosted checkout.'}
+      </p>
       <p className="mb-10 max-w-2xl rounded-md border border-[#e8ddcf] bg-[#f8f4ed] px-4 py-3 text-sm text-[#655544] dark:border-[#51483d] dark:bg-[#29251f] dark:text-[#e8ddcf]">
-        {lang === 'fr' ? 'Commande invité disponible : aucun compte n’est nécessaire. Un récapitulatif sera associé à votre adresse e-mail.' : 'Guest checkout is available: no account is required. Your order summary will be associated with your email address.'}
+        {lang === 'fr'
+          ? 'Commande invité disponible : aucun compte n’est nécessaire. Le paiement test est activé. Le montant Stripe sera débité en EUR.'
+          : 'Guest checkout is available: no account is required. Test payments are enabled. Stripe will charge the amount in EUR.'}
       </p>
       <form onSubmit={submit} noValidate className="grid gap-10 lg:grid-cols-[1fr_400px]">
         <div className="flex flex-col gap-10">
@@ -127,48 +125,37 @@ export function CheckoutView() {
               {t('shippingInfo')}
             </legend>
             <div className="grid gap-4 sm:grid-cols-2">
-              {SHIPPING_FIELDS.map((f) => (
-                <Field key={f.key} label={t(f.label)} htmlFor={`co-${f.key}`} error={errors[f.key] && t(errors[f.key]!)} className={f.wide ? 'sm:col-span-2' : ''}>
-                  <Input {...inputProps(f.key)} type={f.type ?? 'text'} autoComplete={f.autoComplete} onChange={(e) => { if (f.key === 'country') countryTouched.current = true; set(f.key, e.target.value) }} />
+              {SHIPPING_FIELDS.map((field) => (
+                <Field key={field.key} label={t(field.label)} htmlFor={`co-${field.key}`} error={errors[field.key] && t(errors[field.key]!)} className={field.wide ? 'sm:col-span-2' : ''}>
+                  <Input {...inputProps(field.key)} type={field.type ?? 'text'} autoComplete={field.autoComplete} onChange={(event) => {
+                    if (field.key === 'country') countryTouched.current = true
+                    set(field.key, event.target.value)
+                  }} />
                 </Field>
               ))}
             </div>
           </fieldset>
 
-          <fieldset disabled={processing} className="flex flex-col gap-5">
-            <legend className="mb-5 flex w-full items-center justify-between gap-3 font-serif text-2xl">
-              <span className="flex items-center gap-3">
-                <span className="flex size-8 items-center justify-center rounded-full bg-foreground font-sans text-sm text-background">2</span>
-                {t('payment')}
-              </span>
-              <span className="rounded-full border border-amber-500/50 bg-amber-500/10 px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">
+          <section className="border p-5 md:p-6">
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="flex items-center gap-2 text-sm font-medium">
+                <CreditCard className="size-4" aria-hidden="true" />
+                {lang === 'fr' ? 'Paiement sécurisé par Stripe' : 'Secure payment by Stripe'}
+              </h2>
+              <span className="rounded-full border border-amber-500/50 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">
                 {t('testMode')}
               </span>
-            </legend>
-            <div className="border p-5 md:p-6">
-              <div className="mb-5 flex items-center justify-between">
-                <span className="flex items-center gap-2 text-sm font-medium">
-                  <CreditCard className="size-4" aria-hidden="true" /> {lang === 'fr' ? 'Paiement de démonstration' : 'Demo payment'}
-                </span>
-                <span className="text-xs font-semibold tracking-wider text-muted-foreground">{cardBrand(form.cardNumber)}</span>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label={t('cardNumber')} htmlFor="co-cardNumber" error={errors.cardNumber && t(errors.cardNumber)} className="sm:col-span-2">
-                  <Input {...inputProps('cardNumber')} inputMode="numeric" autoComplete="cc-number" placeholder="4242 4242 4242 4242" onChange={(e) => set('cardNumber', formatCardNumber(e.target.value))} />
-                </Field>
-                <Field label={t('cardName')} htmlFor="co-cardName" error={errors.cardName && t(errors.cardName)} className="sm:col-span-2">
-                  <Input {...inputProps('cardName')} autoComplete="cc-name" onChange={(e) => set('cardName', e.target.value)} />
-                </Field>
-                <Field label={t('expiry')} htmlFor="co-expiry" error={errors.expiry && t(errors.expiry)}>
-                  <Input {...inputProps('expiry')} inputMode="numeric" autoComplete="cc-exp" placeholder="MM/AA" onChange={(e) => set('expiry', formatExpiry(e.target.value))} />
-                </Field>
-                <Field label={t('cvc')} htmlFor="co-cvc" error={errors.cvc && t(errors.cvc)}>
-                  <Input {...inputProps('cvc')} inputMode="numeric" autoComplete="cc-csc" placeholder="123" onChange={(e) => set('cvc', digitsOnly(e.target.value).slice(0, 4))} />
-                </Field>
-              </div>
-              <p className="mt-5 bg-muted p-3 text-xs leading-relaxed text-muted-foreground">{t('testCardHint')}</p>
             </div>
-          </fieldset>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {lang === 'fr'
+                ? 'Vous serez redirigé vers Stripe pour saisir vos coordonnées bancaires. Glowmora ne reçoit et ne stocke jamais votre numéro de carte ni votre CVC.'
+                : 'You will be redirected to Stripe to enter your card details. Glowmora never receives or stores your card number or CVC.'}
+            </p>
+            <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
+              <Lock className="size-4" aria-hidden="true" />
+              {t('secureNote')}
+            </div>
+          </section>
         </div>
 
         <div className="flex flex-col gap-4 lg:sticky lg:top-44 lg:self-start">
@@ -194,12 +181,16 @@ export function CheckoutView() {
               ) : (
                 <>
                   <Lock className="size-4" aria-hidden="true" />
-                  {t('payNow', { amount: formatPrice(total, lang) })}
+                  {lang === 'fr' ? 'Continuer vers Stripe' : 'Continue to Stripe'}
                 </>
               )}
             </button>
             <p className="text-center text-xs text-muted-foreground">{t('secureNote')}</p>
-            <p className="text-center text-[11px] leading-relaxed text-muted-foreground">{lang === 'fr' ? 'Les taxes éventuelles et frais de douane dépendent de la destination et doivent être confirmés avant tout paiement réel.' : 'Any applicable taxes and customs charges depend on destination and must be confirmed before a real payment.'}</p>
+            <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
+              {lang === 'fr'
+                ? 'Les prix sont vérifiés côté serveur depuis Supabase. La devise de paiement est EUR ; les taxes et droits éventuels ne sont pas inclus.'
+                : 'Prices are verified server-side from Supabase. Payment currency is EUR; any applicable taxes or duties are not included.'}
+            </p>
           </OrderSummary>
         </div>
       </form>
