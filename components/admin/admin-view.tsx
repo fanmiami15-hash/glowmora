@@ -69,6 +69,7 @@ export function AdminView() {
   const filteredProducts = data.products.filter(p => `${p.name} ${p.brand}`.toLowerCase().includes(productSearch.toLowerCase()) && (productCategory === 'all' || p.category_id === productCategory))
   const productPageCount = Math.max(1, Math.ceil(filteredProducts.length / productsPerPage))
   const paginatedProducts = filteredProducts.slice((productPage - 1) * productsPerPage, productPage * productsPerPage)
+  useEffect(() => { if (productPage > productPageCount) setProductPage(productPageCount) }, [productPage, productPageCount])
 
   async function saveProduct(event: React.FormEvent) {
     event.preventDefault()
