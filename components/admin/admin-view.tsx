@@ -185,6 +185,6 @@ export function AdminView() {
           {roleTarget && <div className="py-3"><p className="text-[10px] uppercase tracking-[.25em] text-[#8b7960]">Modification du compte</p><h2 className="mt-2 font-serif text-2xl">Confirmer le rôle</h2><p className="mt-3 text-sm text-[#665e54]">Changer le rôle de {roleTarget.email} en « {roleTarget.role} » ?</p><div className="mt-6 flex justify-end gap-3"><button type="button" onClick={()=>setRoleTarget(null)} className="border border-[#d8d0c3] px-5 py-3 text-xs uppercase tracking-widest">Annuler</button><button type="button" onClick={()=>{const target=roleTarget;setRoleTarget(null);void changeRole(target.id,target.role)}} className="bg-[#29251f] px-5 py-3 text-xs uppercase tracking-widest text-white">Confirmer</button></div></div>}
           {deleteTarget && <div className="py-3"><p className="text-[10px] uppercase tracking-[.25em] text-[#8b7960]">Confirmation</p><h2 className="mt-2 font-serif text-2xl">Confirmer la suppression</h2><p className="mt-3 text-sm text-[#665e54]">Voulez-vous vraiment supprimer « {deleteTarget.label} » ? Cette action est définitive.</p><div className="mt-6 flex justify-end gap-3"><button type="button" onClick={()=>setDeleteTarget(null)} className="border border-[#d8d0c3] px-5 py-3 text-xs uppercase tracking-widest">Annuler</button><button type="button" onClick={()=>void confirmDelete()} className="bg-[#8e3028] px-5 py-3 text-xs uppercase tracking-widest text-white">Supprimer</button></div></div>}
         </div>
-      </div>
+      </div>}
   </div>
 }
