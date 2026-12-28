@@ -6,8 +6,7 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 import { Field, Input } from '@/components/field'
 import { useT, type TKey } from '@/lib/i18n'
-import { login, register } from '@/lib/store'
-import { supabaseLogin } from '@/lib/supabase-browser'
+import { supabaseLogin, supabaseRegister } from '@/lib/supabase-browser'
 
 export function AuthForm({ mode, redirect }: { mode: 'login' | 'register'; redirect: string }) {
   const { t } = useT()
@@ -37,10 +36,14 @@ export function AuthForm({ mode, redirect }: { mode: 'login' | 'register'; redir
         toast.success('Connexion réussie.')
         router.push(safeRedirect || '/account')
       } else {
-        const res = await register(name, email, password)
-        if (!res.ok) { setError('error' in res ? res.error : 'invalidCredentials'); return }
-        toast.success(t('accountCreated'))
-        router.push('/account')
+        const result = await supabaseRegister(name, email, password)
+        if (result.session) {
+          toast.success(t('accountCreated'))
+          router.push('/account')
+        } else {
+          toast.success('Compte créé. Vérifiez votre email, puis connectez-vous.')
+          router.push('/login')
+        }
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Identifiants invalides.')
