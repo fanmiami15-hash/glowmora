@@ -20,11 +20,19 @@ export async function POST(request: Request) {
     if (!authResponse.ok) return NextResponse.json({ error: 'Session invalide.' }, { status: 401 })
     const authUser = await authResponse.json()
 
+    // Verify the caller with their own access token and the public key.
+    // This avoids using a service-role JWT for ordinary profile reads and
+    // lets the existing is_admin() RLS policy decide whether this user is admin.
+    const publicKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+    if (!publicKey) return NextResponse.json({ error: 'Configuration Supabase publique manquante.' }, { status: 503 })
     const profileResponse = await fetch(
       `${supabaseUrl}/rest/v1/profiles?select=role&id=eq.${encodeURIComponent(authUser.id)}&limit=1`,
-      { headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}` }, cache: 'no-store' },
+      { headers: { apikey: publicKey, Authorization: `Bearer ${accessToken}` }, cache: 'no-store' },
     )
-    if (!profileResponse.ok) return NextResponse.json({ error: 'Impossible de vérifier les droits.' }, { status: 500 })
+    if (!profileResponse.ok) {
+      const details = await profileResponse.text()
+      return NextResponse.json({ error: 'Impossible de vérifier les droits.', details }, { status: profileResponse.status })
+    }
     const profiles = await profileResponse.json()
     if (profiles[0]?.role !== 'admin') return NextResponse.json({ error: 'Accès administrateur refusé.' }, { status: 403 })
 
