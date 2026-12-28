@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
 import { CreditCard, Lock } from 'lucide-react'
 import { toast } from 'sonner'
 import { OrderSummary } from '@/components/cart/order-summary'
@@ -26,7 +25,6 @@ const SHIPPING_FIELDS: { key: keyof ShippingInfo; label: TKey; type?: string; au
 
 export function CheckoutView() {
   const { t, lang } = useT()
-  const router = useRouter()
   const hydrated = useHydrated()
   const db = useDB()
   const user = getCurrentUser(db)
