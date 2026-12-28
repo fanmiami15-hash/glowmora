@@ -39,13 +39,26 @@ export async function POST(request: Request) {
 
   try {
     const event = JSON.parse(payload)
-    if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(event.type)) {
-      return NextResponse.json({ received: true })
-    }
-
     const session = event.data?.object
     const orderId = session?.metadata?.order_id
+    if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.expired', 'checkout.session.async_payment_failed'].includes(event.type)) {
+      return NextResponse.json({ received: true })
+    }
     if (!orderId || !session?.id) return NextResponse.json({ error: 'Stripe session is missing its order reference.' }, { status: 400 })
+
+    if (event.type === 'checkout.session.expired' || event.type === 'checkout.session.async_payment_failed') {
+      const cancelResponse = await fetch(
+        `${supabaseUrl}/rest/v1/orders?id=eq.${encodeURIComponent(orderId)}&checkout_session_id=eq.${encodeURIComponent(session.id)}&status=eq.pending`,
+        {
+          method: 'PATCH',
+          headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ status: 'cancelled' }),
+          cache: 'no-store',
+        },
+      )
+      if (!cancelResponse.ok) return NextResponse.json({ error: 'Unable to update expired order.' }, { status: 500 })
+      return NextResponse.json({ received: true, order: 'cancelled' })
+    }
     if (session.payment_status !== 'paid') return NextResponse.json({ received: true, payment: 'not_paid' })
 
     const response = await fetch(`${supabaseUrl}/rest/v1/rpc/complete_paid_order`, {
