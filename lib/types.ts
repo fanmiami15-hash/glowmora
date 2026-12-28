@@ -73,7 +73,7 @@ export interface CartItem {
   quantity: number
 }
 
-export type OrderStatus = 'paid' | 'processing' | 'shipped' | 'delivered' | 'cancelled'
+export type OrderStatus = 'pending' | 'paid' | 'processing' | 'shipped' | 'delivered' | 'cancelled'
 
 export interface OrderItem {
   productId: string
