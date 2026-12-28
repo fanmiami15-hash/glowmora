@@ -194,6 +194,7 @@ const fr = {
   status_shipped: 'Expédiée',
   status_delivered: 'Livrée',
   status_cancelled: 'Annulée',
+  status_pending: 'En attente',
 
   loginTitle: 'Bon retour parmi nous',
   loginSubtitle: 'Connectez-vous pour accéder à votre compte.',
@@ -233,7 +234,6 @@ const fr = {
   totalProducts: 'Produits',
   customers: 'Clientes',
   avgRating: 'Note moyenne',
-  lowStock: 'Stock faible',
   recentOrders: 'Commandes récentes',
   topProducts: 'Meilleures ventes',
   salesByCategory: 'Ventes par catégorie',
@@ -478,6 +478,7 @@ const en: Record<TKey, string> = {
   status_shipped: 'Shipped',
   status_delivered: 'Delivered',
   status_cancelled: 'Cancelled',
+  status_pending: 'Pending',
 
   loginTitle: 'Welcome back',
   loginSubtitle: 'Sign in to access your account.',
@@ -517,7 +518,6 @@ const en: Record<TKey, string> = {
   totalProducts: 'Products',
   customers: 'Customers',
   avgRating: 'Average rating',
-  lowStock: 'Low stock',
   recentOrders: 'Recent orders',
   topProducts: 'Top sellers',
   salesByCategory: 'Sales by category',
