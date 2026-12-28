@@ -7,14 +7,15 @@ export async function POST(request: Request) {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
   const accessToken = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '')
 
-  if (!supabaseUrl || !serviceKey) {
-    return NextResponse.json({ error: 'Configuration serveur manquante : SUPABASE_SERVICE_ROLE_KEY.' }, { status: 503 })
+  const publicKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  if (!supabaseUrl || !serviceKey || !publicKey) {
+    return NextResponse.json({ error: 'Configuration serveur manquante : vérifiez SUPABASE_SERVICE_ROLE_KEY et la clé publique Supabase.' }, { status: 503 })
   }
   if (!accessToken) return NextResponse.json({ error: 'Authentification requise.' }, { status: 401 })
 
   try {
     const authResponse = await fetch(`${supabaseUrl}/auth/v1/user`, {
-      headers: { apikey: serviceKey, Authorization: `Bearer ${accessToken}` },
+      headers: { apikey: publicKey, Authorization: `Bearer ${accessToken}` },
       cache: 'no-store',
     })
     if (!authResponse.ok) return NextResponse.json({ error: 'Session invalide.' }, { status: 401 })
@@ -23,8 +24,6 @@ export async function POST(request: Request) {
     // Verify the caller with their own access token and the public key.
     // This avoids using a service-role JWT for ordinary profile reads and
     // lets the existing is_admin() RLS policy decide whether this user is admin.
-    const publicKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-    if (!publicKey) return NextResponse.json({ error: 'Configuration Supabase publique manquante.' }, { status: 503 })
     const profileResponse = await fetch(
       `${supabaseUrl}/rest/v1/profiles?select=role&id=eq.${encodeURIComponent(authUser.id)}&limit=1`,
       { headers: { apikey: publicKey, Authorization: `Bearer ${accessToken}` }, cache: 'no-store' },
